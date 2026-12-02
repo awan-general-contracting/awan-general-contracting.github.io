@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوان للمقاولات العامة · نظام الإدارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1F3A; --muted:#555555; --line:#DEDCD5; --bg:#F6F5F1; --card:#fff; --grey:#A2AAB4;
+  --navy:#0B1F3A; --amber:#E4572E; --amber-soft:#FCE9E3; --green:#1f7a55; --green-soft:#e3f1ea;
+  --red:#c2410c; --red-soft:#fdeee6; --r:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',system-ui,sans-serif;font-size:15px;line-height:1.6}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.top{background:var(--navy);color:#fff;padding:14px 20px 0;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;max-width:1150px;margin:0 auto}
+.logo{width:46px;height:46px;flex:none;display:block}
+.divider{width:1px;height:40px;background:#3a4a63}
+.brand h1{margin:0;font-size:20px;font-weight:700;line-height:1.3}
+.brand h1 small{font-size:13px;font-weight:500;color:#E4E7EC;margin-inline-start:6px}
+.sub{margin:0;font-size:12.5px;opacity:.75}
+nav{display:flex;gap:4px;max-width:1150px;margin:12px auto 0;overflow-x:auto}
+nav button{background:none;border:0;color:#cfd5e3;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--navy);box-shadow:inset 0 3px 0 var(--amber)}
+main{max-width:1150px;margin:0 auto;padding:22px 20px 60px}
+h2{font-size:21px;margin:0 0 4px;font-weight:800}
+h3{font-size:16px;margin:0 0 12px;font-weight:700}
+.lead{color:var(--muted);margin:0 0 18px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.kpi b{display:block;font-size:24px;font-weight:600;color:var(--navy);font-family:'Sora',sans-serif}
+.kpi span{color:var(--muted);font-size:13px}
+.kpi.hl{background:var(--amber-soft);border-color:#f5c4b5}
+.kpi.hl b{color:var(--amber)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:right;background:var(--navy);color:#fff;font-weight:600;font-size:12.5px;padding:9px 10px;white-space:nowrap}
+.tbl thead th:first-child{border-start-start-radius:8px}.tbl thead th:last-child{border-start-end-radius:8px}
+.tbl tbody tr:nth-child(even) td{background:var(--bg)}
+.tbl td{padding:9px 10px;border-bottom:1px solid #f0eee8;vertical-align:middle}
+.tbl tr.click{cursor:pointer}
+.tbl tr.click:hover td{background:#faf8f2}
+.tbl tfoot td{font-weight:700;border-top:2px solid var(--amber);border-bottom:0}
+.n{font-family:'Sora',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.bar{height:8px;background:#eceae3;border-radius:99px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:var(--amber);border-radius:99px}
+.pct{font-size:12.5px;color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.b-act{background:var(--amber-soft);color:#b33c17}
+.b-done{background:var(--green-soft);color:var(--green)}
+.b-sub{background:#eef0f6;color:var(--navy)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.amber{background:var(--amber);color:#fff}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--red);border:1px solid #f3c9b3}
+.btn.danger.armed{background:var(--red);color:#fff}
+.btn.sm{padding:4px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+label input,label select,label textarea{display:block;width:100%;margin-top:4px}
+input,select,textarea{border:1px solid #d8d4c8;border-radius:9px;padding:8px 10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);border-color:transparent}
+textarea{min-height:70px;resize:vertical}
+.span2{grid-column:1/-1}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;transition:.15s}
+.pcard:hover{border-color:var(--amber);transform:translateY(-1px)}
+.pcard h4{margin:0 0 2px;font-size:16px}
+.meta{color:var(--muted);font-size:13px}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.back{background:none;border:0;color:var(--navy);font-weight:700;cursor:pointer;padding:0;margin-bottom:10px}
+.entry{border-right:4px solid var(--amber);background:var(--card);border-radius:10px;padding:12px 16px;margin-bottom:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.entry .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.entry p{margin:6px 0 0;white-space:pre-wrap}
+.sumbox{background:var(--amber-soft);border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.sumbox div span{display:block;font-size:12.5px;color:var(--muted)}
+.sumbox div b{font-size:17px}
+.note{background:#eef0f6;color:var(--navy);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.qty{width:110px}
+.userbox{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#E4E7EC}
+.userbox button{background:transparent;border:1px solid #3a4a63;color:#fff;border-radius:8px;padding:3px 12px;cursor:pointer}
+.login{max-width:420px;margin:40px auto}
+.login input{direction:ltr;text-align:left}
+nav[hidden]{display:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+.detail > td{background:#fff !important;padding:12px}
+h3{color:var(--navy)}
+h3::before{content:"";display:inline-block;width:4px;height:14px;background:var(--amber);border-radius:2px;margin-inline-end:8px;vertical-align:-1px}
+@media (max-width:600px){main{padding:16px 12px 50px}.top{padding:12px 12px 0}h2{font-size:19px}.kpi b{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" id="awanLogo" viewBox="0 0 100 100" aria-label="شعار أوان"></svg>
+    <span class="divider"></span>
+    <div><h1>أوان <small>للمقاولات العامة</small></h1><p class="sub" id="syncNote">جاري التحميل…</p></div>
+    <div class="userbox" id="userBox"></div>
+  </div>
+  <nav id="tabs">
+    <button data-view="dash" class="on">لوحة التحكم</button>
+    <button data-view="projects">المشاريع</button>
+    <button data-view="daily">يومية الموقع</button>
+    <button data-view="claims">المستخلصات</button>
+    <button data-view="users" id="usersTab" hidden>المستخدمين</button>
+  </nav>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+// Supabase settings: Project Settings > API Keys
+// The anon key is meant to be public; the database rules protect the data.
+window.AWAN_CONFIG = {
+  url: "https://yccuezfhtuikifryunbo.supabase.co",
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InljY3VlemZodHVpa2lmcnl1bmJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjQ2MTYsImV4cCI6MjExMTgwMDYxNn0.fTNzUsJ7My4jxKGiIcWAGoYEZm1Z263YZVJwv6V9OUw"
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const COLS = ['projects','boq','dailies','claims'];
+const S = {projects:[], boq:[], dailies:[], claims:[]};
+let view = 'dash', curProject = null, mode = 'loading', dbRef = null, readOnly = false;
+let showProjectForm = false, showClaimForm = false, openClaim = null;
+let dailyProject = '', claimProject = '';
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+const money = v => num(v).toLocaleString('en-US', {maximumFractionDigits: 2});
+const qfmt = v => num(v).toLocaleString('en-US', {maximumFractionDigits: 3});
+const sum = (arr, f) => arr.reduce((s, x) => s + num(f(x)), 0);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const today = () => new Date().toISOString().slice(0, 10);
+const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
+}
+function setNote(t){ $('#syncNote').textContent = t; }
+
+/* ---------- storage (Supabase) ---------- */
+const CFG = window.AWAN_CONFIG || {};
+const configured = !!(CFG.url && CFG.anonKey && !/YOUR_/.test(CFG.url + CFG.anonKey));
+const sb = configured && window.supabase ? window.supabase.createClient(CFG.url, CFG.anonKey) : null;
+let session = null, profile = null, profiles = [], channel = null;
+let needPassword = /type=(invite|recovery)/.test(location.hash);
+const ROLES = {admin: 'مدير', member: 'عضو (يضيف ويعدل)', viewer: 'مشاهدة فقط'};
+const MAP = {
+  projects: {name:'name', client:'client', location:'location', value:'value', start:'start_date', end:'end_date', status:'status', created:'created'},
+  boq:      {projectId:'project_id', code:'code', desc:'description', unit:'unit', qty:'qty', rate:'rate', created:'created'},
+  dailies:  {projectId:'project_id', date:'entry_date', workers:'workers', equip:'equip', cost:'cost', work:'work', notes:'notes', created:'created'},
+  claims:   {projectId:'project_id', type:'type', sub:'sub', no:'no', date:'claim_date', period:'period', lines:'lines', cum:'cum', prev:'prev',
+             current:'current_value', retPct:'ret_pct', retention:'retention', net:'net', created:'created'}
+};
+const DATES = new Set(['start_date', 'end_date', 'entry_date', 'claim_date']);
+function toDb(col, o){
+  const m = MAP[col], r = {};
+  Object.keys(o).forEach(k => { if (!m[k]) return; let v = o[k]; if ((DATES.has(m[k]) || k === 'workers') && (v === '' || v == null)) v = null; r[m[k]] = v; });
+  return r;
+}
+function fromDb(col, row){
+  const m = MAP[col], r = {id: row.id};
+  Object.keys(m).forEach(k => r[k] = row[m[k]] == null ? '' : row[m[k]]);
+  return r;
+}
+async function reload(col){
+  const {data, error} = await sb.from(col).select('*').order('created', {ascending: true});
+  if (error) throw error;
+  S[col] = (data || []).map(r => fromDb(col, r));
+}
+const loadAll = () => Promise.all(COLS.map(reload));
+async function loadProfiles(){
+  const {data, error} = await sb.from('profiles').select('*').order('created_at', {ascending: true});
+  if (!error) profiles = data || [];
+}
+const denied = e => e && (e.code === '42501' || /row-level security|permission/i.test(e.message || ''));
+async function write(fn){
+  try { await fn(); render(); }
+  catch(e){ toast(denied(e) ? 'مش مسموح لك تعدل البيانات' : 'حصلت مشكلة في الحفظ، اتأكد من الإنترنت وجرّب تاني'); }
+}
+function add(col, data){
+  return write(async () => { const {error} = await sb.from(col).insert(toDb(col, data)); if (error) throw error; await reload(col); });
+}
+function upd(col, id, data){
+  return write(async () => { const {error} = await sb.from(col).update(toDb(col, data)).eq('id', id); if (error) throw error; await reload(col); });
+}
+function del(col, id){
+  return write(async () => { const {error} = await sb.from(col).delete().eq('id', id); if (error) throw error; await reload(col); });
+}
+const liveTimers = {};
+function startLive(){
+  if (channel) return;
+  channel = sb.channel('awan-live').on('postgres_changes', {event: '*', schema: 'public'}, pl => {
+    const t = pl.table; if (!COLS.includes(t)) return;
+    clearTimeout(liveTimers[t]);
+    liveTimers[t] = setTimeout(async () => { try { await reload(t); render(); } catch(e){} }, 300);
+  }).subscribe();
+}
+function stopLive(){ if (channel) { sb.removeChannel(channel); channel = null; } }
+
+/* ---------- domain ---------- */
+const proj = id => S.projects.find(p => p.id === id);
+const projectsSorted = () => S.projects.slice().sort((a, b) => (a.status === 'done') - (b.status === 'done') || String(b.start || '').localeCompare(String(a.start || '')));
+const boqOf = pid => S.boq.filter(b => b.projectId === pid).sort((a, b) => String(a.code || '').localeCompare(String(b.code || ''), 'en', {numeric: true}) || num(a.created) - num(b.created));
+function claimsOf(pid, type, sub){
+  return S.claims.filter(c => c.projectId === pid && (!type || c.type === type) && (type !== 'sub' || (c.sub || '') === (sub || '')))
+    .sort((a, b) => num(a.no) - num(b.no) || String(a.date).localeCompare(String(b.date)));
+}
+const lastOf = (pid, type, sub) => { const cs = claimsOf(pid, type, sub); return cs[cs.length - 1] || null; };
+const cumOf = c => sum(c.lines || [], l => num(l.qty) * num(l.rate));
+const boqTotal = pid => sum(boqOf(pid), b => num(b.qty) * num(b.rate));
+const contractValue = p => num(p.value) || boqTotal(p.id);
+const clientCum = pid => { const c = lastOf(pid, 'client'); return c ? num(c.cum) : 0; };
+function progress(p){ const v = contractValue(p); return v ? Math.min(100, clientCum(p.id) / v * 100) : 0; }
+function prevQty(pid, type, sub, boqId){
+  const c = lastOf(pid, type, sub); if (!c) return 0;
+  const l = (c.lines || []).find(x => x.boqId === boqId); return l ? num(l.qty) : 0;
+}
+const statusBadge = p => p.status === 'done' ? '<span class="badge b-done">منتهي</span>' : '<span class="badge b-act">جاري</span>';
+const bar = pct => `<div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${pct.toFixed(1)}%"></i></div><span class="pct n">${pct.toFixed(0)}%</span></div>`;
+function projectOptions(selected){
+  return projectsSorted().map(p => `<option value="${esc(p.id)}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)}${p.status === 'done' ? ' (منتهي)' : ''}</option>`).join('');
+}
+function defaultProject(cur){
+  if (cur && proj(cur)) return cur;
+  if (curProject && proj(curProject)) return curProject;
+  const a = projectsSorted()[0]; return a ? a.id : '';
+}
+function noProjects(){
+  return `<div class="card empty"><b>لسه مفيش مشاريع</b>ابدأ بإضافة أول مشروع من صفحة المشاريع.<div style="margin-top:14px"><button class="btn amber" data-act="goNewProject">إضافة مشروع</button></div></div>`;
+}
+
+/* ---------- views ---------- */
+function vDash(){
+  const act = S.projects.filter(p => p.status !== 'done'), done = S.projects.filter(p => p.status === 'done');
+  const totalVal = sum(S.projects, contractValue), claimed = sum(S.projects, p => clientCum(p.id));
+  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+  const recent = S.dailies.filter(d => String(d.date) >= weekAgo).length;
+  let h = `<h2>لوحة التحكم</h2><p class="lead">صورة سريعة عن كل المشاريع والمستخلصات.</p>
+  <div class="kpis">
+    <div class="kpi"><b class="n">${act.length}</b><span>مشاريع جارية</span></div>
+    <div class="kpi"><b class="n">${done.length}</b><span>مشاريع منتهية</span></div>
+    <div class="kpi"><b class="n">${money(totalVal)}</b><span>إجمالي قيمة العقود (جنيه)</span></div>
+    <div class="kpi hl"><b class="n">${money(claimed)}</b><span>إجمالي المنفذ المستخلص للعملاء</span></div>
+    <div class="kpi"><b class="n">${recent}</b><span>يوميات موقع آخر 7 أيام</span></div>
+  </div>`;
+  if (!S.projects.length) return h + noProjects();
+  h += `<div class="card"><h3>المشاريع ونسبة التنفيذ</h3><div class="scroll"><table class="tbl"><thead><tr>
+    <th>المشروع</th><th>العميل</th><th>قيمة العقد</th><th>المستخلص للعميل</th><th>المتبقي</th><th style="min-width:150px">نسبة التنفيذ</th><th>الحالة</th></tr></thead><tbody>`;
+  projectsSorted().forEach(p => {
+    const v = contractValue(p), c = clientCum(p.id);
+    h += `<tr class="click" data-act="openProject" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b></td><td>${esc(p.client)}</td>
+      <td class="n">${money(v)}</td><td class="n">${money(c)}</td><td class="n">${money(v - c)}</td><td>${bar(progress(p))}</td><td>${statusBadge(p)}</td></tr>`;
+  });
+  return h + `</tbody></table></div></div>`;
+}
+
+function projectForm(){
+  return `<div class="card"><h3>مشروع جديد</h3><div class="grid">
+    <label>اسم المشروع *<input id="p_name" placeholder="مثال: عمارة سكنية - الحي السابع"></label>
+    <label>العميل<input id="p_client"></label>
+    <label>الموقع<input id="p_loc"></label>
+    <label>قيمة العقد (جنيه)<input id="p_value" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label>تاريخ البداية<input id="p_start" type="date" value="${today()}"></label>
+    <label>تاريخ النهاية المتوقع<input id="p_end" type="date"></label>
+  </div><div class="row" style="margin-top:14px"><button class="btn amber" data-act="saveProject">حفظ المشروع</button><button class="btn ghost" data-act="cancelProject">إلغاء</button></div></div>`;
+}
+
+function vProjects(){
+  const p = curProject && proj(curProject);
+  if (p) return vProjectDetail(p);
+  let h = `<div class="row spread"><div><h2>المشاريع</h2><p class="lead">كل المشاريع الجارية والمنتهية.</p></div>
+    ${readOnly || showProjectForm ? '' : '<button class="btn amber" data-act="newProject">+ مشروع جديد</button>'}</div>`;
+  if (showProjectForm && !readOnly) h += projectForm();
+  if (!S.projects.length) return h + (showProjectForm ? '' : noProjects());
+  h += '<div class="pcards">';
+  projectsSorted().forEach(p => {
+    h += `<div class="pcard" data-act="openProject" data-id="${esc(p.id)}">
+      <div class="row spread"><h4>${esc(p.name)}</h4>${statusBadge(p)}</div>
+      <div class="meta">${esc(p.client || 'بدون عميل')}${p.location ? ' · ' + esc(p.location) : ''}</div>
+      <div class="meta n" style="margin:8px 0">قيمة العقد: ${money(contractValue(p))} جنيه</div>${bar(progress(p))}</div>`;
+  });
+  return h + '</div>';
+}
+
+function vProjectDetail(p){
+  const items = boqOf(p.id), last = lastOf(p.id, 'client');
+  const v = contractValue(p), c = clientCum(p.id);
+  let h = `<button class="back" data-act="backProjects">→ كل المشاريع</button>
+  <div class="row spread"><div><h2>${esc(p.name)} ${statusBadge(p)}</h2>
+  <p class="lead">${esc(p.client || 'بدون عميل')}${p.location ? ' · ' + esc(p.location) : ''}${p.start ? ' · من ' + esc(p.start) : ''}${p.end ? ' إلى ' + esc(p.end) : ''}</p></div>
+  ${readOnly ? '' : `<div class="row"><button class="btn ghost sm" data-act="toggleStatus" data-id="${esc(p.id)}">${p.status === 'done' ? 'إرجاع لجاري' : 'تحديد كمنتهي'}</button>
+  <button class="btn danger sm" data-act="delProject" data-id="${esc(p.id)}">حذف المشروع</button></div>`}</div>
+  <div class="kpis">
+    <div class="kpi"><b class="n">${money(v)}</b><span>قيمة العقد</span></div>
+    <div class="kpi"><b class="n">${money(boqTotal(p.id))}</b><span>إجمالي المقايسة</span></div>
+    <div class="kpi hl"><b class="n">${money(c)}</b><span>المنفذ المستخلص</span></div>
+    <div class="kpi"><b class="n">${progress(p).toFixed(1)}%</b><span>نسبة التنفيذ</span></div>
+  </div>
+  <div class="card"><h3>بنود العقد (المقايسة)</h3>`;
+  if (items.length){
+    h += `<div class="scroll"><table class="tbl"><thead><tr><th>الكود</th><th>البند</th><th>الوحدة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>المنفذ</th><th style="min-width:120px">التنفيذ</th>${readOnly ? '' : '<th></th>'}</tr></thead><tbody>`;
+    items.forEach(b => {
+      const done = last ? prevQty(p.id, 'client', '', b.id) : 0, pct = num(b.qty) ? Math.min(100, done / num(b.qty) * 100) : 0;
+      h += `<tr><td class="n">${esc(b.code)}</td><td>${esc(b.desc)}</td><td>${esc(b.unit)}</td><td class="n">${qfmt(b.qty)}</td><td class="n">${money(b.rate)}</td>
+        <td class="n">${money(num(b.qty) * num(b.rate))}</td><td class="n">${qfmt(done)}</td><td>${bar(pct)}</td>
+        ${readOnly ? '' : `<td><button class="btn danger sm" data-act="delBoq" data-id="${esc(b.id)}">حذف</button></td>`}</tr>`;
+    });
+    h += `</tbody><tfoot><tr><td colspan="5">الإجمالي</td><td class="n">${money(boqTotal(p.id))}</td><td colspan="${readOnly ? 2 : 3}"></td></tr></tfoot></table></div>`;
+  } else h += `<p class="meta">مفيش بنود لسه. ضيف بنود المقايسة عشان تقدر تعمل مستخلصات وتتابع نسبة التنفيذ.</p>`;
+  if (!readOnly) h += `<div class="grid" style="margin-top:16px;grid-template-columns:90px 2fr 90px 1fr 1fr auto;align-items:end">
+      <label>الكود<input id="b_code" placeholder="1-1"></label>
+      <label>وصف البند<input id="b_desc" placeholder="خرسانة مسلحة للأسقف"></label>
+      <label>الوحدة<input id="b_unit" placeholder="م3"></label>
+      <label>الكمية<input id="b_qty" type="number" step="any" min="0" inputmode="decimal"></label>
+      <label>سعر الوحدة<input id="b_rate" type="number" step="any" min="0" inputmode="decimal"></label>
+      <button class="btn" data-act="addBoq" data-id="${esc(p.id)}">+ إضافة بند</button></div>`;
+  h += `</div><div class="row"><button class="btn ghost" data-act="goDaily" data-id="${esc(p.id)}">يومية الموقع للمشروع</button><button class="btn ghost" data-act="goClaims" data-id="${esc(p.id)}">مستخلصات المشروع</button></div>`;
+  return h;
+}
+
+function vDaily(){
+  let h = `<h2>يومية الموقع</h2><p class="lead">اللي اتعمل في الموقع كل يوم: الأعمال والعمالة والمعدات.</p>`;
+  if (!S.projects.length) return h + noProjects();
+  dailyProject = defaultProject(dailyProject);
+  h += `<div class="card"><label style="max-width:360px">المشروع<select id="d_proj" data-change="dailyProject">${projectOptions(dailyProject)}</select></label></div>`;
+  if (!readOnly) h += `<div class="card"><h3>يومية جديدة</h3><div class="grid">
+      <label>التاريخ<input id="d_date" type="date" value="${today()}"></label>
+      <label>عدد العمال<input id="d_workers" type="number" min="0" inputmode="numeric"></label>
+      <label>المعدات<input id="d_equip" placeholder="لودر، خلاطة…"></label>
+      <label>تكلفة اليوم (جنيه)<input id="d_cost" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label class="span2">الأعمال المنفذة *<textarea id="d_work" placeholder="صب سقف الدور الثاني…"></textarea></label>
+      <label class="span2">ملاحظات ومشاكل<textarea id="d_notes" style="min-height:50px"></textarea></label>
+    </div><div style="margin-top:14px"><button class="btn amber" data-act="saveDaily">حفظ اليومية</button></div></div>`;
+  const list = S.dailies.filter(d => d.projectId === dailyProject).sort((a, b) => String(b.date).localeCompare(String(a.date)) || num(b.created) - num(a.created));
+  if (!list.length) return h + `<div class="card empty"><b>مفيش يوميات للمشروع ده</b>أول يومية هتظهر هنا.</div>`;
+  h += `<div class="row spread" style="margin-bottom:10px"><h3 style="margin:0">اليوميات (${list.length})</h3><span class="meta n">إجمالي تكلفة اليوميات: ${money(sum(list, d => d.cost))} جنيه</span></div>`;
+  list.forEach(d => {
+    h += `<div class="entry"><div class="head"><span class="n">${esc(d.date)}</span><span class="meta">
+      ${d.workers ? 'عمال: ' + esc(d.workers) : ''}${d.equip ? ' · معدات: ' + esc(d.equip) : ''}${num(d.cost) ? ' · تكلفة: ' + money(d.cost) : ''}
+      ${readOnly ? '' : ` <button class="btn danger sm" data-act="delDaily" data-id="${esc(d.id)}">حذف</button>`}</span></div>
+      <p>${esc(d.work)}</p>${d.notes ? `<p class="meta">ملاحظات: ${esc(d.notes)}</p>` : ''}</div>`;
+  });
+  return h;
+}
+
+function claimForm(pid){
+  const items = boqOf(pid);
+  if (!items.length) return `<div class="card empty"><b>مفيش بنود مقايسة للمشروع ده</b>ضيف البنود الأول من صفحة المشروع.<div style="margin-top:12px"><button class="btn" data-act="openProject" data-id="${esc(pid)}">فتح المشروع</button></div></div>`;
+  let h = `<div class="card"><h3>مستخلص جديد</h3><div class="grid">
+    <label>النوع<select id="c_type" data-change="claimType"><option value="client">مستخلص للعميل</option><option value="sub">مستخلص مقاول باطن</option></select></label>
+    <label id="c_subWrap" style="display:none">اسم مقاول الباطن<input id="c_sub" list="subsList"></label>
+    <label>التاريخ<input id="c_date" type="date" value="${today()}"></label>
+    <label>الفترة<input id="c_period" placeholder="من 1/11 إلى 30/11"></label>
+    <label>نسبة المحتجز (التأمين) %<input id="c_ret" type="number" min="0" max="100" step="any" value="5" data-input="claimCalc"></label>
+  </div><datalist id="subsList">${[...new Set(S.claims.filter(c => c.type === 'sub' && c.sub).map(c => c.sub))].map(s => `<option value="${esc(s)}">`).join('')}</datalist>
+  <p class="meta" style="margin:14px 0 8px">اكتب الكمية <b>التراكمية</b> المنفذة لكل بند حتى تاريخ المستخلص. السابق بيتحسب تلقائي.</p>
+  <div class="scroll"><table class="tbl"><thead><tr><th>البند</th><th>الوحدة</th><th>كمية العقد</th><th>السابق</th><th>التراكمي حتى الآن</th><th>سعر الوحدة</th><th>القيمة التراكمية</th></tr></thead><tbody>`;
+  items.forEach(b => {
+    const prev = prevQty(pid, 'client', '', b.id);
+    h += `<tr><td>${esc(b.code ? b.code + ' - ' : '')}${esc(b.desc)}</td><td>${esc(b.unit)}</td><td class="n">${qfmt(b.qty)}</td><td class="n" id="prev_${esc(b.id)}">${qfmt(prev)}</td>
+      <td><input class="qty" id="q_${esc(b.id)}" type="number" min="0" step="any" inputmode="decimal" value="${prev || ''}" data-input="claimCalc"></td>
+      <td class="n">${money(b.rate)}</td><td class="n" id="v_${esc(b.id)}">0</td></tr>`;
+  });
+  h += `</tbody></table></div><div class="sumbox" id="c_sum" style="margin-top:14px"></div>
+  <div class="row" style="margin-top:14px"><button class="btn amber" data-act="saveClaim" data-id="${esc(pid)}">حفظ المستخلص</button><button class="btn ghost" data-act="cancelClaim">إلغاء</button></div></div>`;
+  return h;
+}
+
+function claimTotals(pid){
+  const type = val('c_type') || 'client', sub = val('c_sub');
+  const items = boqOf(pid), last = lastOf(pid, type, sub);
+  let cum = 0;
+  const lines = items.map(b => {
+    const q = num(val('q_' + b.id)); const v = q * num(b.rate); cum += v;
+    return {boqId: b.id, code: b.code || '', desc: b.desc || '', unit: b.unit || '', rate: num(b.rate), qty: q, value: v};
+  });
+  const prev = last ? num(last.cum) : 0, current = cum - prev, retPct = num(val('c_ret'));
+  const retention = current * retPct / 100;
+  return {type, sub, lines, cum, prev, current, retPct, retention, net: current - retention, no: claimsOf(pid, type, sub).length + 1};
+}
+
+function claimCalc(){
+  const pid = claimProject; if (!pid || !document.getElementById('c_sum')) return;
+  const t = claimTotals(pid);
+  boqOf(pid).forEach(b => {
+    const pv = document.getElementById('prev_' + b.id); if (pv) pv.textContent = qfmt(prevQty(pid, t.type, t.sub, b.id));
+    const vv = document.getElementById('v_' + b.id); if (vv) vv.textContent = money(num(val('q_' + b.id)) * num(b.rate));
+  });
+  $('#c_sum').innerHTML = `<div><span>رقم المستخلص</span><b class="n">${t.no}</b></div>
+    <div><span>إجمالي الأعمال التراكمية</span><b class="n">${money(t.cum)}</b></div>
+    <div><span>المستخلصات السابقة</span><b class="n">${money(t.prev)}</b></div>
+    <div><span>قيمة المستخلص الحالي</span><b class="n">${money(t.current)}</b></div>
+    <div><span>المحتجز ${t.retPct}%</span><b class="n">${money(t.retention)}</b></div>
+    <div><span>الصافي المستحق</span><b class="n">${money(t.net)}</b></div>`;
+}
+
+function vClaims(){
+  let h = `<div class="row spread"><div><h2>المستخلصات</h2><p class="lead">مستخلصات العملاء ومقاولي الباطن بالكميات التراكمية.</p></div></div>`;
+  if (!S.projects.length) return h + noProjects();
+  claimProject = defaultProject(claimProject);
+  h += `<div class="card row spread"><label style="min-width:260px;flex:1;max-width:360px">المشروع<select id="c_proj" data-change="claimProject">${projectOptions(claimProject)}</select></label>
+    ${readOnly || showClaimForm ? '' : '<button class="btn amber" data-act="newClaim">+ مستخلص جديد</button>'}</div>`;
+  if (showClaimForm && !readOnly) h += claimForm(claimProject);
+  const list = claimsOf(claimProject).sort((a, b) => (a.type === b.type ? 0 : a.type === 'client' ? -1 : 1) || String(a.sub || '').localeCompare(String(b.sub || '')) || num(a.no) - num(b.no));
+  if (!list.length) return h + (showClaimForm ? '' : `<div class="card empty"><b>مفيش مستخلصات للمشروع ده</b>اضغط "مستخلص جديد" عشان تعمل أول واحد.</div>`);
+  h += `<div class="card"><h3>المستخلصات المسجلة</h3><div class="scroll"><table class="tbl"><thead><tr><th>رقم</th><th>النوع</th><th>التاريخ</th><th>الفترة</th><th>التراكمي</th><th>السابق</th><th>الحالي</th><th>المحتجز</th><th>الصافي</th>${readOnly ? '' : '<th></th>'}</tr></thead><tbody>`;
+  list.forEach(c => {
+    const open = openClaim === c.id;
+    h += `<tr class="click" data-act="toggleClaim" data-id="${esc(c.id)}"><td class="n"><b>${esc(c.no)}</b></td>
+      <td>${c.type === 'sub' ? `<span class="badge b-sub">باطن: ${esc(c.sub)}</span>` : '<span class="badge b-act">عميل</span>'}</td>
+      <td class="n">${esc(c.date)}</td><td>${esc(c.period)}</td><td class="n">${money(c.cum)}</td><td class="n">${money(c.prev)}</td>
+      <td class="n"><b>${money(c.current)}</b></td><td class="n">${money(c.retention)}</td><td class="n"><b>${money(c.net)}</b></td>
+      ${readOnly ? '' : `<td><button class="btn danger sm" data-act="delClaim" data-id="${esc(c.id)}">حذف</button></td>`}</tr>`;
+    if (open){
+      h += `<tr class="detail"><td colspan="${readOnly ? 9 : 10}"><table class="tbl"><thead><tr><th>البند</th><th>الوحدة</th><th>الكمية التراكمية</th><th>سعر الوحدة</th><th>القيمة</th></tr></thead><tbody>
+        ${(c.lines || []).filter(l => num(l.qty)).map(l => `<tr><td>${esc(l.code ? l.code + ' - ' : '')}${esc(l.desc)}</td><td>${esc(l.unit)}</td><td class="n">${qfmt(l.qty)}</td><td class="n">${money(l.rate)}</td><td class="n">${money(l.value)}</td></tr>`).join('') || '<tr><td colspan="5" class="meta">مفيش كميات</td></tr>'}
+        </tbody></table></td></tr>`;
+    }
+  });
+  const cl = list.filter(c => c.type === 'client');
+  h += `</tbody></table></div><p class="meta n" style="margin:12px 0 0">إجمالي المستخلص للعميل: ${money(sum(cl, c => c.current))} · المحتجز: ${money(sum(cl, c => c.retention))} · الصافي: ${money(sum(cl, c => c.net))}</p></div>`;
+  return h;
+}
+
+function vSetup(){
+  return `<div class="card login"><h3>النظام محتاج إعداد</h3><p>اكتب رابط مشروع Supabase والمفتاح العام (anon key) في ملف <b>config.js</b>، وبعدين ارفع الملفات تاني. الخطوات كلها في ملف دليل التشغيل.</p></div>`;
+}
+function vLogin(){
+  return `<div class="card login"><h3>تسجيل الدخول</h3><div class="grid" style="grid-template-columns:1fr">
+    <label>الإيميل<input id="l_email" type="email" autocomplete="username"></label>
+    <label>كلمة السر<input id="l_pass" type="password" autocomplete="current-password"></label></div>
+    <div class="row" style="margin-top:14px"><button class="btn amber" data-act="login">دخول</button><button class="btn ghost" data-act="forgot">نسيت كلمة السر</button></div>
+    <p class="meta" style="margin:12px 0 0">الحسابات بيعملها مدير النظام بس. لو مالكش حساب كلّم المدير.</p></div>`;
+}
+function vSetPassword(){
+  return `<div class="card login"><h3>اختار كلمة سر</h3><div class="grid" style="grid-template-columns:1fr">
+    <label>كلمة السر الجديدة (8 حروف على الأقل)<input id="n_pass1" type="password" autocomplete="new-password"></label>
+    <label>اكتبها تاني<input id="n_pass2" type="password" autocomplete="new-password"></label></div>
+    <div style="margin-top:14px"><button class="btn amber" data-act="setPass">حفظ ودخول</button></div></div>`;
+}
+function vUsers(){
+  if (!profile || profile.role !== 'admin') return `<div class="card empty"><b>الصفحة دي للمدير بس</b></div>`;
+  let h = `<h2>المستخدمين والصلاحيات</h2><p class="lead">إضافة مستخدم جديد بتتم من لوحة Supabase (دعوة بالإيميل)، وبعدين تحدد صلاحيته هنا.</p>
+  <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>الاسم</th><th>الإيميل</th><th>الصلاحية</th></tr></thead><tbody>`;
+  profiles.forEach(u => {
+    h += `<tr><td>${esc(u.full_name)}</td><td class="n" dir="ltr" style="text-align:right">${esc(u.email)}</td><td>
+      <select data-change="role" data-id="${esc(u.id)}" ${u.id === session.user.id ? 'disabled title="مش هتقدر تغيّر صلاحيتك"' : ''}>
+      ${Object.keys(ROLES).map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLES[r]}</option>`).join('')}</select></td></tr>`;
+  });
+  return h + `</tbody></table></div></div>`;
+}
+
+/* ---------- render (keeps what the user typed) ---------- */
+function render(){
+  const app = $('#app');
+  const keep = {}; app.querySelectorAll('input[id],select[id],textarea[id]').forEach(el => keep[el.id] = el.value);
+  const focus = document.activeElement && document.activeElement.id;
+  let html;
+  if (mode === 'setup') html = vSetup();
+  else if (mode === 'login') html = vLogin();
+  else if (mode === 'password') html = vSetPassword();
+  else if (mode === 'loading') html = `<div class="card empty"><b>جاري التحميل…</b></div>`;
+  else html = (readOnly ? '<div class="note">عندك صلاحية عرض بس، مش هتقدر تضيف أو تعدل.</div>' : '') +
+    ({dash: vDash, projects: vProjects, daily: vDaily, claims: vClaims, users: vUsers}[view] || vDash)();
+  app.innerHTML = html;
+  Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el) el.value = keep[id]; });
+  if (document.getElementById('c_type')) { $('#c_subWrap').style.display = val('c_type') === 'sub' ? '' : 'none'; claimCalc(); }
+  if (focus) { const f = document.getElementById(focus); if (f) f.focus(); }
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+  $('#tabs').hidden = mode !== 'db';
+  $('#usersTab').hidden = !(profile && profile.role === 'admin');
+  const ub = $('#userBox');
+  ub.innerHTML = session && mode !== 'password' ? `<span>${esc((profile && profile.full_name) || session.user.email)} · ${esc(ROLES[profile && profile.role] || '')}</span><button data-act="logout">خروج</button>` : '';
+}
+function go(v){ view = v; window.scrollTo(0, 0); render(); }
+
+/* ---------- events ---------- */
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-view]'); if (!b) return;
+  if (b.dataset.view === 'projects') curProject = null;
+  go(b.dataset.view);
+});
+
+function confirmTwice(btn){
+  if (btn.classList.contains('armed')) return true;
+  btn.classList.add('armed'); const old = btn.textContent; btn.textContent = 'متأكد؟ اضغط تاني';
+  setTimeout(() => { if (btn.isConnected) { btn.classList.remove('armed'); btn.textContent = old; } }, 3000);
+  return false;
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id;
+  if (b.tagName === 'BUTTON' && b.closest('tr.click') && act !== 'toggleClaim') e.stopPropagation();
+  switch (act){
+    case 'login': {
+      const email = val('l_email'), password = document.getElementById('l_pass').value;
+      if (!email || !password) { toast('اكتب الإيميل وكلمة السر'); return; }
+      b.disabled = true;
+      const {error} = await sb.auth.signInWithPassword({email, password});
+      b.disabled = false;
+      if (error) toast('الإيميل أو كلمة السر غلط'); break;
+    }
+    case 'forgot': {
+      const email = val('l_email'); if (!email) { toast('اكتب الإيميل الأول'); return; }
+      const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
+      toast(error ? 'مش قادر أبعت الإيميل دلوقتي' : 'اتبعتلك لينك على الإيميل'); break;
+    }
+    case 'setPass': {
+      const p1 = document.getElementById('n_pass1').value, p2 = document.getElementById('n_pass2').value;
+      if (p1.length < 8) { toast('كلمة السر لازم تكون 8 حروف على الأقل'); return; }
+      if (p1 !== p2) { toast('الكلمتين مش زي بعض'); return; }
+      const {error} = await sb.auth.updateUser({password: p1});
+      if (error) { toast('مش قادر أحفظ كلمة السر، جرّب تاني'); return; }
+      needPassword = false; history.replaceState(null, '', location.pathname); toast('اتحفظت كلمة السر'); start(); break;
+    }
+    case 'logout': await sb.auth.signOut(); break;
+    case 'goNewProject': curProject = null; showProjectForm = true; go('projects'); break;
+    case 'newProject': showProjectForm = true; render(); break;
+    case 'cancelProject': showProjectForm = false; render(); break;
+    case 'saveProject': {
+      const name = val('p_name'); if (!name) { toast('اكتب اسم المشروع'); return; }
+      await add('projects', {name, client: val('p_client'), location: val('p_loc'), value: num(val('p_value')), start: val('p_start'), end: val('p_end'), status: 'active', created: Date.now()});
+      showProjectForm = false; ['p_name','p_client','p_loc','p_value','p_end'].forEach(i => { const el = document.getElementById(i); if (el) el.value = ''; });
+      toast('اتحفظ المشروع'); render(); break;
+    }
+    case 'openProject': curProject = id; go('projects'); break;
+    case 'backProjects': curProject = null; go('projects'); break;
+    case 'toggleStatus': { const p = proj(id); if (p) await upd('projects', id, {status: p.status === 'done' ? 'active' : 'done'}); break; }
+    case 'delProject': {
+      if (!confirmTwice(b)) return;
+      await del('projects', id); curProject = null; toast('اتحذف المشروع وكل بياناته'); go('projects'); break;
+    }
+    case 'addBoq': {
+      const desc = val('b_desc'); if (!desc) { toast('اكتب وصف البند'); return; }
+      await add('boq', {projectId: id, code: val('b_code'), desc, unit: val('b_unit'), qty: num(val('b_qty')), rate: num(val('b_rate')), created: Date.now()});
+      ['b_code','b_desc','b_unit','b_qty','b_rate'].forEach(i => { const el = document.getElementById(i); if (el) el.value = ''; });
+      render(); const f = document.getElementById('b_code'); if (f) f.focus(); break;
+    }
+    case 'delBoq': if (confirmTwice(b)) await del('boq', id); break;
+    case 'goDaily': dailyProject = id; go('daily'); break;
+    case 'goClaims': claimProject = id; showClaimForm = false; go('claims'); break;
+    case 'saveDaily': {
+      const work = val('d_work'); if (!work) { toast('اكتب الأعمال المنفذة'); return; }
+      await add('dailies', {projectId: dailyProject, date: val('d_date') || today(), workers: num(val('d_workers')) || '', equip: val('d_equip'), cost: num(val('d_cost')), work, notes: val('d_notes'), created: Date.now()});
+      ['d_workers','d_equip','d_cost','d_work','d_notes'].forEach(i => { const el = document.getElementById(i); if (el) el.value = ''; });
+      toast('اتحفظت اليومية'); render(); break;
+    }
+    case 'delDaily': if (confirmTwice(b)) await del('dailies', id); break;
+    case 'newClaim': showClaimForm = true; render(); break;
+    case 'cancelClaim': showClaimForm = false; render(); break;
+    case 'saveClaim': {
+      const t = claimTotals(id);
+      if (t.type === 'sub' && !t.sub) { toast('اكتب اسم مقاول الباطن'); return; }
+      if (!t.cum) { toast('اكتب كميات منفذة'); return; }
+      if (t.current < 0) { toast('التراكمي أقل من المستخلص السابق، راجع الكميات'); return; }
+      await add('claims', {projectId: id, type: t.type, sub: t.type === 'sub' ? t.sub : '', no: t.no, date: val('c_date') || today(), period: val('c_period'),
+        lines: t.lines, cum: t.cum, prev: t.prev, current: t.current, retPct: t.retPct, retention: t.retention, net: t.net, created: Date.now()});
+      showClaimForm = false; toast('اتحفظ المستخلص رقم ' + t.no); render(); break;
+    }
+    case 'toggleClaim': if (e.target.closest('button')) return; openClaim = openClaim === id ? null : id; render(); break;
+    case 'delClaim': if (confirmTwice(b)) await del('claims', id); break;
+  }
+});
+
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.change; if (!k) return;
+  if (k === 'dailyProject') { dailyProject = e.target.value; render(); }
+  if (k === 'claimProject') { claimProject = e.target.value; showClaimForm = false; openClaim = null; render(); }
+  if (k === 'role') {
+    const id = e.target.dataset.id, role = e.target.value;
+    sb.from('profiles').update({role}).eq('id', id).then(({error}) => { toast(error ? 'مش قادر أغيّر الصلاحية' : 'اتغيرت الصلاحية'); loadProfiles().then(render); });
+  }
+  if (k === 'claimType') { $('#c_subWrap').style.display = e.target.value === 'sub' ? '' : 'none'; claimCalc(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset && e.target.dataset.input === 'claimCalc') claimCalc();
+  if (e.target.id === 'c_sub') claimCalc();
+});
+
+/* ---------- Awan logo (A as a road) ---------- */
+(function(){
+  const leg = (fill, op) => `<g transform="translate(8,98) rotate(-68.39)">${fill}</g>`;
+  const mirror = g => `<g transform="translate(100,0) scale(-1,1)">${g}</g>`;
+  const edges = '<rect x="0" y="-7.3" width="114" height="2.8" fill="#FFFFFF" fill-opacity="0.38"/><rect x="0" y="4.5" width="114" height="2.8" fill="#FFFFFF" fill-opacity="0.38"/>';
+  const road = '<rect x="0" y="-4.5" width="114" height="9" fill="#FFFFFF"/>';
+  let dash = ''; for (let x = 4; x <= 114; x += 10) dash += `<rect x="${x}" y="-0.6" width="5" height="1.2" fill="#E4572E"/>`;
+  let mid = ''; for (let x = 23; x <= 73; x += 10) mid += `<rect x="${x}" y="67.4" width="5" height="1.2" fill="#E4572E"/>`;
+  document.getElementById('awanLogo').innerHTML = `<defs><clipPath id="awc"><rect x="0" y="6" width="100" height="92"/></clipPath></defs><g clip-path="url(#awc)">
+    ${leg(edges)}${mirror(leg(edges))}<rect x="19.9" y="60.7" width="60.2" height="2.8" fill="#FFFFFF" fill-opacity="0.38"/><rect x="19.9" y="72.5" width="60.2" height="2.8" fill="#FFFFFF" fill-opacity="0.38"/>
+    ${leg(road)}${mirror(leg(road))}<rect x="19.9" y="63.5" width="60.2" height="9" fill="#FFFFFF"/>${leg(dash)}${mirror(leg(dash))}${mid}</g>`;
+})();
+
+/* ---------- start ---------- */
+async function start(){
+  if (!session) { mode = 'login'; profile = null; readOnly = false; stopLive(); setNote('سجّل دخولك عشان تكمل'); render(); return; }
+  if (needPassword) { mode = 'password'; setNote('خطوة أخيرة'); render(); return; }
+  mode = 'loading'; render();
+  try {
+    const {data: p} = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+    profile = p; readOnly = !p || p.role === 'viewer';
+    await loadAll();
+    if (p && p.role === 'admin') await loadProfiles();
+    mode = 'db'; setNote('متصل: كل الفريق شايف نفس البيانات'); startLive();
+  } catch(e){ mode = 'db'; setNote('مش قادر أوصل للبيانات، اتأكد من الإنترنت'); }
+  render();
+}
+render();
+if (!sb) { mode = 'setup'; setNote('النظام محتاج إعداد'); render(); }
+else {
+  sb.auth.onAuthStateChange((event, s) => {
+    if (event === 'PASSWORD_RECOVERY') needPassword = true;
+    const changed = (session && session.user.id) !== (s && s.user.id);
+    session = s;
+    if (event === 'INITIAL_SESSION' || changed || event === 'PASSWORD_RECOVERY') setTimeout(start, 0);
+  });
+}
+})();
+</script>
+</body>
+</html>
