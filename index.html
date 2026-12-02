@@ -19,8 +19,18 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .top{background:var(--navy);color:#fff;padding:14px 20px 0;position:sticky;top:0;z-index:5}
 .top.solo{padding-bottom:14px}
 .brand{display:flex;align-items:center;gap:12px;max-width:1250px;margin:0 auto}
-.logo{width:46px;height:46px;flex:none;display:block}
-.divider{width:1px;height:40px;background:#3a4a63}
+.logo{width:60px;height:60px;flex:none;display:block}
+.sub .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px rgba(46,204,113,.25);margin-inline-end:6px;vertical-align:middle}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+@media (max-width:900px){.charts{grid-template-columns:1fr}}
+.chart svg text{font-family:'Readex Pro',sans-serif}
+.charts .card{margin:0}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.dinp{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:14px}
+.dinp label{max-width:280px}
+.divider{width:1px;height:48px;background:#3a4a63}
 .brand h1{margin:0;font-size:20px;font-weight:700;line-height:1.3}
 .brand h1 small{font-size:13px;font-weight:500;color:#E4E7EC;margin-inline-start:6px}
 .sub{margin:0;font-size:12.5px;opacity:.75}
@@ -137,7 +147,7 @@ nav[hidden],#tabs[hidden]{display:none}
     <div class="userbox" id="userBox"></div>
   </div>
   <nav id="tabs" hidden>
-    <button data-view="dash" class="on">لوحة التحكم</button>
+    <button data-view="dash" class="on">Dashboard</button>
     <button data-view="projects">المشاريع</button>
     <button data-view="accounts">الحسابات</button>
     <button data-view="reports">التقرير اليومي</button>
@@ -177,7 +187,7 @@ const st = v => { if (v === '' || v == null) return ''; const n = Math.round(num
 const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const monthName = s => { const d = parseIso(s); return MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800); }
-function setNote(t){ $('#syncNote').textContent = t; }
+function setNote(t, ok){ $('#syncNote').innerHTML = (ok ? '<span class="dot"></span>' : '') + esc(t); }
 
 /* ================= state ================= */
 const S = {projects: [], entries: [], reports: []};
@@ -270,7 +280,8 @@ const WORK_TYPES = ['طرق سريعة', 'حفر وردم', 'بنية تحتية
 const INFO_FIELDS = [
   ['contractNo', 'رقم العقد / أمر الإسناد', 'text'], ['workType', 'نوع الأعمال', 'type'], ['mainContractor', 'المقاول الرئيسي', 'text'],
   ['consultant', 'الاستشاري', 'text'], ['fromSt', 'من محطة (بالمتر)', 'num'], ['toSt', 'إلى محطة (بالمتر)', 'num'],
-  ['engineer', 'مهندس الموقع', 'text'], ['phone', 'رقم التواصل', 'text'], ['retention', 'نسبة المحتجز (%)', 'num']
+  ['engineer', 'مهندس الموقع', 'text'], ['phone', 'رقم التواصل', 'text'], ['retention', 'نسبة المحتجز (%)', 'num'],
+  ['executed', 'قيمة المنفذ حتى الآن من المقاول الرئيسي (ج)', 'num']
 ];
 function noProjects(){ return `<div class="card empty"><b>لا توجد مشاريع بعد</b>ابدأ بإضافة أول مشروع.<div style="margin-top:14px"><button class="btn amber" data-act="newProject">+ مشروع جديد</button></div></div>`; }
 
@@ -291,8 +302,7 @@ const KD = {
   gift:       {t: 'بند مراضيات', f: [['date','التاريخ','date'], ['item','البند','text',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['days','عدد الأيام','num',{def:1}], ['amount','المبلغ (ج)','num'], ['extra','إضافي (ج)','num'], ['notes','ملاحظات','text']]},
   employee:   {t: 'موظف', f: [['name','اسم الموظف','text',{req:1}], ['job','الوظيفة','text'], ['salary','المرتب الشهري (ج)','num'], ['notes','ملاحظات','text']]},
   salary:     {t: 'مرتب شهر', f: [['date','الشهر','month',{req:1}], ['employee','الموظف','ref:employee',{req:1}], ['bonus','حوافز / بدلات (ج)','num'], ['deduct','خصومات / غياب (ج)','num'], ['notes','ملاحظات','text']]},
-  pay:        {t: 'دفعة', f: [['name','الاسم','payname',{req:1}], ['date','التاريخ','date',{req:1}], ['amount','المبلغ (ج)','num',{req:1}], ['stmt','البيان','text',{ph:'دفعة / سلفة'}], ['notes','ملاحظات','text']]},
-  mclaim:     {t: 'مستخلص', f: [['no','رقم المستخلص','num',{req:1}], ['date','التاريخ','date'], ['cum','قيمة الأعمال المنفذة التراكمية (ج)','num',{req:1}], ['received','المبلغ المستلم فعليًا (ج)','num'], ['notes','ملاحظات','text']]}
+  pay:        {t: 'دفعة', f: [['name','الاسم','payname',{req:1}], ['date','التاريخ','date',{req:1}], ['amount','المبلغ (ج)','num',{req:1}], ['stmt','البيان','text',{ph:'دفعة / سلفة'}], ['notes','ملاحظات','text']]}
 };
 
 function calc(pid){
@@ -342,24 +352,73 @@ function calc(pid){
     {k: 'worker', due: sum(R.wday, d => d.total), paid: sum(pays.filter(x => x.cat === 'worker'), x => x.amount)},
     {k: 'survey', due: sum(R.survey, s => s.total), paid: sum(pays.filter(x => x.cat === 'survey'), x => x.amount)},
     {k: 'equipment', due: sum(R.eday, d => d.total), paid: sum(pays.filter(x => x.cat === 'equipment'), x => x.amount)},
-    {k: 'employee', due: sum(R.salary, s => s.net), paid: sum(pays.filter(x => x.cat === 'employee'), x => x.amount)},
-    {k: 'gift', due: giftT, paid: giftT}
+    {k: 'employee', due: sum(R.salary, s => s.net), paid: sum(pays.filter(x => x.cat === 'employee'), x => x.amount)}
   ].map(c => Object.assign(c, {label: CATS.find(x => x[0] === c.k)[1], rem: c.due - c.paid}));
   R.totalDue = sum(R.cats, c => c.due); R.totalPaid = sum(R.cats, c => c.paid);
   // main contractor
-  R.mclaim = E('mclaim').sort((a, b) => num(a.no) - num(b.no) || String(a.date).localeCompare(String(b.date)));
+  R.giftTotal = giftT;
   R.contract = num(p.value);
-  R.executed = R.mclaim.length ? Math.max.apply(null, R.mclaim.map(m => num(m.cum))) : 0;
-  R.received = sum(R.mclaim, m => m.received);
+  const oldClaims = E('mclaim');
+  R.executed = (p.info && p.info.executed !== '' && p.info.executed != null) ? num(p.info.executed) : (oldClaims.length ? Math.max.apply(null, oldClaims.map(m => num(m.cum))) : 0);
   R.myPct = R.contract ? R.executed / R.contract : null;
   R.subContracts = sum(R.contractors, c => c.contractVal);
   R.subPct = R.subContracts ? sum(R.contractors, c => c.execVal) / R.subContracts : null;
   R.profit = R.executed - R.totalDue;
   R.margin = R.executed ? R.profit / R.executed : null;
-  R.cash = R.received - R.totalPaid;
   // cash-out list for closing
-  R.cashOut = pays.map(x => ({date: x.date, cat: x.cat, amount: num(x.amount)})).concat(R.gift.map(g => ({date: g.date, cat: 'gift', amount: g.total})));
+  R.cashOut = pays.filter(x => x.cat !== 'gift').map(x => ({date: x.date, cat: x.cat, amount: num(x.amount)})).concat(R.gift.map(g => ({date: g.date, cat: 'gift', amount: g.total})));
   return R;
+}
+
+
+/* ================= charts (SVG, Awan colors) ================= */
+const CH_COL = ['#0B1F3A', '#E4572E', '#A2AAB4', '#3D5A80', '#F2A083', '#5B6270', '#C9CED6'];
+const kfmt = v => { const a = Math.abs(v); return (a >= 1e6 ? (v / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(a >= 1e5 ? 0 : 1) + 'K' : Math.round(v) + ''); };
+function hBars(items, series){ // items: [{label, vals:[]}], series: [[name,color]]
+  if (!items.length) return '<p class="meta">لا توجد بيانات بعد.</p>';
+  const max = Math.max(1, ...items.flatMap(x => x.vals.map(v => Math.abs(v)))), W = 560, lw = 150, bh = 13, gap = 4, grp = series.length * (bh + gap) + 16;
+  const H = items.length * grp + 10, sc = v => Math.max(0, v) / max * (W - lw - 70);
+  let g = '';
+  items.forEach((it, i) => { const y0 = 8 + i * grp;
+    g += `<text x="${W - 4}" y="${y0 + (series.length * (bh + gap)) / 2 + 3}" text-anchor="end" font-size="12.5" fill="#0B1F3A" font-weight="600">${esc(String(it.label).length > 20 ? String(it.label).slice(0, 19) + '…' : it.label)}</text>`;
+    it.vals.forEach((v, k) => { const w = sc(v), y = y0 + k * (bh + gap), x = W - lw - w;
+      g += `<rect x="${x}" y="${y}" width="${w}" height="${bh}" rx="3" fill="${series[k][1]}"><title>${esc(series[k][0])}: ${money(v)}</title></rect><text x="${x - 5}" y="${y + bh - 2}" text-anchor="end" font-size="11" fill="#5B6270" font-family="Sora">${kfmt(v)}</text>`; }); });
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" style="direction:ltr"><line x1="${W - lw}" y1="0" x2="${W - lw}" y2="${H}" stroke="#DEDCD5"/>${g}</svg></div><div class="legend">${series.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
+}
+function donut(parts){ // [{label, v}]
+  const tot = sum(parts, x => x.v);
+  if (!tot) return '<p class="meta">لا توجد تكاليف مسجلة بعد.</p>';
+  const R = 70, r = 44, cx = 90, cy = 90; let a0 = -Math.PI / 2, g = '';
+  parts.forEach((x, i) => { if (!x.v) return; const a1 = a0 + x.v / tot * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0;
+    const P = (rr, a) => `${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy + rr * Math.sin(a)).toFixed(2)}`;
+    const d = x.v === tot ? `M ${P(R, 0)} A ${R} ${R} 0 1 1 ${P(R, Math.PI)} A ${R} ${R} 0 1 1 ${P(R, 0)} M ${P(r, 0)} A ${r} ${r} 0 1 0 ${P(r, Math.PI)} A ${r} ${r} 0 1 0 ${P(r, 0)} Z`
+      : `M ${P(R, a0)} A ${R} ${R} 0 ${big} 1 ${P(R, a1)} L ${P(r, a1)} A ${r} ${r} 0 ${big} 0 ${P(r, a0)} Z`;
+    g += `<path d="${d}" fill="${CH_COL[i % CH_COL.length]}" fill-rule="evenodd"><title>${esc(x.label)}: ${money(x.v)}</title></path>`; a0 = a1; });
+  g += `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1F3A" font-family="Sora">${kfmt(tot)}</text><text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="10.5" fill="#5B6270">إجمالي التكلفة</text>`;
+  const leg = parts.map((x, i) => `<div class="row spread" style="gap:8px;font-size:13px;padding:3px 0;border-bottom:1px solid #eeece6"><span><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${CH_COL[i % CH_COL.length]};margin-inline-end:6px"></i>${esc(x.label)}</span><b class="n">${pctf(x.v / tot)}</b></div>`).join('');
+  return `<div style="display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:center"><svg viewBox="0 0 180 180" style="width:180px;direction:ltr">${g}</svg><div>${leg}</div></div>`;
+}
+function colBars(items, color){ // [{label, v}]
+  if (!items.some(x => x.v)) return '<p class="meta">لا توجد مدفوعات مسجلة في الفترة.</p>';
+  const W = 560, H = 200, top = 18, base = 160, max = Math.max(1, ...items.map(x => x.v)), bw = (W - 20) / items.length;
+  let g = `<line x1="0" y1="${base}" x2="${W}" y2="${base}" stroke="#DEDCD5"/>`;
+  items.forEach((x, i) => { const h = x.v / max * (base - top), xx = W - 10 - (i + 1) * bw + bw * .18;
+    g += `<rect x="${xx}" y="${base - h}" width="${bw * .64}" height="${h}" rx="3" fill="${color}"><title>${esc(x.label)}: ${money(x.v)}</title></rect>`;
+    if (x.v) g += `<text x="${xx + bw * .32}" y="${base - h - 4}" text-anchor="middle" font-size="10" fill="#5B6270" font-family="Sora">${kfmt(x.v)}</text>`;
+    g += `<text x="${xx + bw * .32}" y="${base + 15}" text-anchor="middle" font-size="9.5" fill="#0B1F3A">${esc(x.label)}</text>`; });
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" style="direction:ltr">${g}</svg></div>`;
+}
+function dashCharts(rows){
+  const catTot = CATS.filter(x => x[0] !== 'gift').map(([k, l]) => ({label: l, due: sum(rows, r => (r.c.cats.find(z => z.k === k) || {}).due), paid: sum(rows, r => (r.c.cats.find(z => z.k === k) || {}).paid)}));
+  const now = new Date(), months = [];
+  for (let i = 11; i >= 0; i--){ const a = new Date(now.getFullYear(), now.getMonth() - i, 1), b = new Date(now.getFullYear(), now.getMonth() - i + 1, 0); months.push({label: MONTHS[a.getMonth()], a: iso(a), b: iso(b)}); }
+  months.forEach(m => { m.v = sum(rows, r => sum(r.c.cashOut.filter(x => x.date && x.date >= m.a && x.date <= m.b), x => x.amount)); });
+  return `<div class="charts">
+    <div class="card"><h3>المشاريع: التعاقد والمنفذ والتكلفة</h3>${hBars(rows.map(r => ({label: r.p.name, vals: [r.c.contract, r.c.executed, r.c.totalDue]})), [['قيمة التعاقد', '#0B1F3A'], ['المنفذ', '#E4572E'], ['التكلفة المستحقة', '#A2AAB4']])}</div>
+    <div class="card"><h3>توزيع التكلفة حسب البند</h3>${donut(catTot.map(x => ({label: x.label, v: x.due})))}</div>
+    <div class="card"><h3>المستحق مقابل المدفوع لكل بند</h3>${hBars(catTot.map(x => ({label: x.label, vals: [x.due, x.paid]})), [['التكلفة المستحقة', '#0B1F3A'], ['المدفوع فعليًا', '#E4572E']])}</div>
+    <div class="card"><h3>المصروفات المدفوعة شهريًا (آخر 12 شهر)</h3>${colBars(months, '#E4572E')}</div>
+  </div>`;
 }
 
 /* ================= dashboard (company) ================= */
@@ -367,7 +426,7 @@ function vDash(){
   const act = S.projects.filter(p => p.status !== 'done');
   const rows = projectsSorted().map(p => ({p, c: calc(p.id)}));
   const T = k => sum(rows, r => r.c[k]);
-  let h = `<h2>لوحة التحكم</h2><p class="lead">صورة مجمّعة لكل المشاريع: التعاقدات، المنفذ، التكاليف، والربحية.</p>
+  let h = `<h2>Dashboard</h2><p class="lead">صورة مجمّعة لكل المشاريع: التعاقدات، المنفذ، التكاليف، والربحية.</p>
   <div class="kpis">
     <div class="kpi"><b class="n">${act.length} / ${S.projects.length}</b><span>مشاريع جارية / الإجمالي</span></div>
     <div class="kpi"><b class="n">${money(T('contract'))}</b><span>إجمالي التعاقدات مع المقاول الرئيسي (ج)</span></div>
@@ -377,6 +436,7 @@ function vDash(){
     <div class="kpi ${T('profit') >= 0 ? 'good' : 'bad'}"><b class="n">${money(T('profit'))}</b><span>الربح التقديري حتى الآن (ج)</span></div>
   </div>`;
   if (!S.projects.length) return h + noProjects();
+  h += dashCharts(rows);
   h += `<div class="card"><h3>المشاريع</h3><div class="scroll"><table class="tbl"><thead><tr><th>المشروع</th><th>نوع الأعمال</th><th>قيمة التعاقد</th><th>المنفذ</th><th style="min-width:140px">نسبة الإنجاز</th><th>التكلفة المستحقة</th><th>المدفوع</th><th>الربح التقديري</th><th>الهامش</th><th>الحالة</th></tr></thead><tbody>`;
   rows.forEach(({p, c}) => {
     h += `<tr class="click" data-act="openProject" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b></td><td>${esc(p.info.workType || '')}</td>
@@ -459,12 +519,9 @@ function catTable(c){
 
 /* ================= accounts ================= */
 const ACC_PAGES = [
-  ['', 'ملخص'], ['dash', 'لوحة المتابعة'], ['close', 'تقفيل الحسابات'], ['mclaim', 'مستخلصات المقاول الرئيسي'],
-  ['', 'المقاولين'], ['contractor', 'المقاولين'], ['cwork', 'أعمال المقاولين'],
-  ['', 'الخرسانة'], ['supplier', 'الموردين'], ['concrete', 'توريد الخرسانة'],
-  ['', 'العمالة'], ['worker', 'العمال'], ['wday', 'يوميات العمال'], ['survey', 'يوميات المساح'],
-  ['', 'المعدات'], ['equipment', 'المعدات'], ['eday', 'يوميات المعدات'],
-  ['', 'أخرى'], ['gift', 'مراضيات ومجاملات'], ['employee', 'الموظفين'], ['salary', 'رواتب الموظفين']
+  ['dash', 'لوحة المتابعة'], ['close', 'تقفيل الحسابات'], ['contractor', 'المقاولين'], ['cwork', 'أعمال المقاولين'], ['supplier', 'الموردين'], ['concrete', 'توريد الخرسانة'],
+  ['worker', 'العمال'], ['wday', 'يوميات العمال'], ['survey', 'يوميات المساح'], ['equipment', 'المعدات'], ['gift', 'مراضيات ومجاملات'], ['eday', 'يوميات المعدات'],
+  ['employee', 'الموظفين'], ['salary', 'رواتب الموظفين']
 ];
 function vAccounts(){
   let h = `<h2>الحسابات</h2><p class="lead">نفس تقسيم شيت الإكسيل: سجلات أساسية، يوميات، مدفوعات، وتقفيل شهري وأسبوعي.</p>`;
@@ -473,7 +530,7 @@ function vAccounts(){
   h += `<div class="card" style="padding:12px 18px"><label style="max-width:420px">المشروع<select id="acc_proj" data-change="accProject">${projectOptions(accProject)}</select></label></div>`;
   const c = calc(accProject);
   const side = ACC_PAGES.map(([k, l]) => k ? `<button class="${accPage === k ? 'on' : ''}" data-act="accPage" data-id="${k}">${l}</button>` : `<div class="grp">${l}</div>`).join('');
-  const body = ({dash: pDash, close: pClose, mclaim: pMclaim, contractor: pContractors, cwork: pCwork, supplier: pSuppliers, concrete: pConcrete,
+  const body = ({dash: pDash, close: pClose, contractor: pContractors, cwork: pCwork, supplier: pSuppliers, concrete: pConcrete,
     worker: pWorkers, wday: pWday, survey: pSurvey, equipment: pEquipment, eday: pEday, gift: pGift, employee: pEmployees, salary: pSalary}[accPage] || pDash)(c);
   return h + `<div class="acc"><div class="side">${side}</div><div>${body}</div></div>`;
 }
@@ -494,11 +551,12 @@ function fieldHtml(kind, f, cur, c, ctx){
   if (t === 'opt') return `<label>${lab}<select id="${id}">${opt.o.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`;
   if (t.startsWith('ref:')){
     const names = refOptions(t.slice(4), c);
-    if (!names.length) return `<label>${lab}<select id="${id}" disabled><option>سجّل الأسماء أولًا في صفحة ${esc(ACC_PAGES.find(x => x[0] === t.slice(4))[1])}</option></select></label>`;
+    if (!names.length) return `<label>${lab}<select id="${id}" disabled><option>سجّل الأسماء أولًا في صفحة ${esc((ACC_PAGES.find(x => x[0] === t.slice(4)) || [0, ''])[1])}</option></select></label>`;
     return `<label>${lab}<select id="${id}"><option value=""></option>${names.map(n => `<option ${n === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
   }
   if (t === 'list:surveyor') return `<label>${lab}<input id="${id}" list="dl_surv" value="${esc(v)}"><datalist id="dl_surv">${c.surveyors.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist></label>`;
   if (t === 'payname'){
+    if (ctx === 'gift') return `<label>${lab}<input id="${id}" list="dl_gift" value="${esc(v)}"><datalist id="dl_gift">${[...new Set(c.gift.map(g => g.item).filter(Boolean))].map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>`;
     if (ctx === 'survey') return `<label>${lab}<input id="${id}" list="dl_surv2" value="${esc(v)}"><datalist id="dl_surv2">${c.surveyors.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist></label>`;
     const names = refOptions(ctx, c);
     return `<label>${lab}<select id="${id}"><option value=""></option>${names.map(n => `<option ${n === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
@@ -533,7 +591,7 @@ const dateCol = ['التاريخ', r => `<span class="n">${esc(r.date)}</span>`]
 function paysBlock(cat, c, hint){
   const rows = byDate(c.pays.filter(x => x.cat === cat));
   return `<div class="card"><h3>المدفوعات</h3>${entryForm('pay', c, cat, hint)}
-    ${table([['الاسم', r => T(r.name)], dateCol, ['المبلغ (ج)', r => num(r.amount), 'n'], ['البيان', r => T(r.stmt)], ['ملاحظات', r => T(r.notes)]], rows, {actions: 1, foot: [null, null, sum(rows, r => r.amount)], empty: 'لا توجد مدفوعات مسجلة.'})}</div>`;
+    ${table((cat === 'survey' || cat === 'gift' ? [dateCol, ['الاسم', r => T(r.name)]] : [['الاسم', r => T(r.name)], dateCol]).concat([['المبلغ (ج)', r => num(r.amount), 'n'], ['البيان', r => T(r.stmt)], ['ملاحظات', r => T(r.notes)]]), rows, {actions: 1, foot: [null, null, sum(rows, r => r.amount)], empty: 'لا توجد مدفوعات مسجلة.'})}</div>`;
 }
 function pDash(c){
   const k = (v, l, cls) => `<div class="kpi ${cls || ''}"><b class="n">${v}</b><span>${l}</span></div>`;
@@ -542,9 +600,10 @@ function pDash(c){
     ${k(money(c.subContracts), 'إجمالي قيمة التعاقد مع المقاولين (ج)')}${k(pctf(c.subPct), 'نسبة إنجاز المقاولين (مرجّحة بالقيمة)')}
     ${k(money(c.contract), 'قيمة تعاقدي مع المقاول الرئيسي (ج)')}${k(money(c.executed), 'قيمة المنفذ من المقاول الرئيسي (ج)', 'hl')}
     ${k(pctf(c.myPct), 'نسبة إنجازي مع المقاول الرئيسي')}${k(money(c.profit), 'الربح التقديري (المنفذ − إجمالي التكلفة المستحقة)', c.profit >= 0 ? 'good' : 'bad')}
-    ${k(pctf(c.margin), 'هامش الربح التقديري')}${k(money(c.received), 'المستلم فعليًا من المقاول الرئيسي (ج)')}
-    ${k(money(c.cash), 'صافي الموقف النقدي (المستلم − المدفوع)', c.cash >= 0 ? 'good' : 'bad')}
-  </div><div class="hint">قيمة التعاقد تُعدّل من بيانات المشروع، والمنفذ والمستلم من صفحة «مستخلصات المقاول الرئيسي».</div></div>
+    ${k(pctf(c.margin), 'هامش الربح التقديري', c.margin != null && c.margin < 0 ? 'bad' : '')}
+  </div>${readOnly ? '' : `<div class="dinp"><label>قيمة تعاقدي مع المقاول الرئيسي (ج)<input id="d_value" type="number" step="any" inputmode="decimal" value="${esc(c.p.value == null ? '' : c.p.value)}"></label>
+    <label>قيمة المنفذ حتى الآن من المقاول الرئيسي (ج)<input id="d_exec" type="number" step="any" inputmode="decimal" value="${esc(c.p.info && c.p.info.executed != null ? c.p.info.executed : (c.executed || ''))}"></label>
+    <button class="btn amber" data-act="saveDashInputs" data-id="${esc(c.p.id)}">حفظ</button></div>`}</div>
   <div class="card"><h3>ثالثًا: المقاولين</h3>${table([['المقاول', r => T(r.name)], ['البند', r => T(r.item)], ['نسبة الإنجاز', r => pctf(r.pct), 'n'], ['قيمة المنفذ (ج)', r => r.execVal, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n']], c.contractors,
     {foot: [null, null, null, sum(c.contractors, r => r.execVal), sum(c.contractors, r => r.paid), sum(c.contractors, r => r.bal)], empty: 'لا يوجد مقاولون مسجلون.'})}</div>`;
 }
@@ -557,7 +616,7 @@ function closingData(c, startM){
   for (let i = 0; i < 12; i++){ const a = new Date(d.getFullYear(), d.getMonth() + i, 1), b = new Date(d.getFullYear(), d.getMonth() + i + 1, 0); months.push([MONTHS[a.getMonth()] + ' ' + a.getFullYear(), iso(a), iso(b)]); }
   const s0 = parseIso(startM + '-01'); s0.setDate(s0.getDate() - ((s0.getDay() + 1) % 7));
   const weeks = [], lastDate = [today()].concat(dates).sort().pop();
-  for (let i = 0; i < 60; i++){ const a = new Date(s0); a.setDate(a.getDate() + i * 7); const b = new Date(a); b.setDate(b.getDate() + 6); if (iso(a) > lastDate) break; weeks.push(['الأسبوع ' + (i + 1), iso(a), iso(b)]); }
+  for (let i = 0; i < 26; i++){ const a = new Date(s0); a.setDate(a.getDate() + i * 7); const b = new Date(a); b.setDate(b.getDate() + 6); weeks.push(['أسبوع ' + (i + 1), iso(a), iso(b)]); }
   return {startM, keys, sumRange, months, weeks};
 }
 function pClose(c){
@@ -573,15 +632,6 @@ function pClose(c){
     <div class="kpi" style="padding:8px 14px"><b class="n" style="font-size:18px">${money(total - inRange)}</b><span>مدفوعات خارج الفترة / بدون تاريخ</span></div></div></div>
   <div class="card"><h3>أولًا: التقفيل الشهري</h3><div class="scroll"><table class="tbl">${head}<tbody>${rowsOf(months)}</table></div></div>
   <div class="card"><h3>ثانيًا: التقفيل الأسبوعي (من السبت إلى الجمعة)</h3><div class="scroll"><table class="tbl">${head}<tbody>${rowsOf(weeks)}</table></div></div>`;
-}
-function pMclaim(c){
-  const rows = c.mclaim.map((m, i) => Object.assign({}, m, {current: num(m.cum) - (i ? num(c.mclaim[i - 1].cum) : 0)}));
-  return `<div class="card"><h3>مستخلصات المقاول الرئيسي</h3>
-  <div class="kpis"><div class="kpi"><b class="n">${money(c.contract)}</b><span>قيمة التعاقد (ج)</span></div><div class="kpi hl"><b class="n">${money(c.executed)}</b><span>المنفذ التراكمي (ج)</span></div>
-  <div class="kpi"><b class="n">${pctf(c.myPct)}</b><span>نسبة الإنجاز</span></div><div class="kpi"><b class="n">${money(c.received)}</b><span>إجمالي المستلم (ج)</span></div><div class="kpi"><b class="n">${money(c.executed - c.received)}</b><span>المتبقي لنا لدى المقاول الرئيسي (ج)</span></div></div>
-  ${entryForm('mclaim', c, '', 'اكتب قيمة الأعمال المنفذة <b>التراكمية</b> حتى تاريخ المستخلص، وقيمة المستخلص الحالي تُحسب تلقائيًا.')}
-  ${table([['رقم', r => `<b class="n">${esc(r.no)}</b>`], dateCol, ['التراكمي (ج)', r => num(r.cum), 'n'], ['قيمة المستخلص الحالي (ج)', r => r.current, 'n'], ['المستلم (ج)', r => num(r.received), 'n'], ['ملاحظات', r => T(r.notes)]], rows,
-    {actions: 1, foot: [null, null, null, sum(rows, r => r.current), sum(rows, r => r.received)], empty: 'لم تُسجّل مستخلصات بعد.'})}</div>`;
 }
 function pContractors(c){
   return `<div class="card"><h3>سجل المقاولين من الباطن</h3>${entryForm('contractor', c, '', 'اسم المقاول يجب أن يكون مميزًا وغير مكرر (إذا كان له بندان اكتب «أحمد - بلاطات» و«أحمد - قدمات»). الرصيد الموجب = مستحق للمقاول، والسالب = سلفة مدفوعة زيادة عن المنفذ.')}
@@ -620,9 +670,7 @@ function pWday(c){
 }
 function pSurvey(c){
   const rows = byDate(c.survey);
-  return `<div class="card"><h3>ملخص المساحين</h3>${table([['المساح', r => T(r.name)], ['عدد الأيام', r => r.days, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n']], c.surveyors,
-    {foot: [null, sum(c.surveyors, r => r.days), sum(c.surveyors, r => r.due), sum(c.surveyors, r => r.paid), sum(c.surveyors, r => r.bal)], empty: 'لا توجد بيانات بعد.'})}</div>
-  <div class="card"><h3>يوميات المساح</h3>${entryForm('survey', c, '', 'اكتب اسم المساح بالشكل نفسه في كل مرة. الإجمالي = عدد الأيام × اليومية + الإضافي (أجهزة / انتقالات).')}
+  return `<div class="card"><h3>يوميات المساح</h3>${entryForm('survey', c, '', 'اكتب اسم المساح بالشكل نفسه في كل مرة. الإجمالي = عدد الأيام × اليومية + الإضافي (أجهزة / انتقالات).')}
   ${table([dateCol, ['المساح', r => T(r.surveyor)], ...stCols, ['عدد الأيام', r => num(r.days), 'n q'], ['اليومية (ج)', r => num(r.daily), 'n'], ['إضافي (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['ملاحظات', r => T(r.notes)]], rows,
     {actions: 1, foot: [null, null, null, null, sum(rows, r => r.days), null, sum(rows, r => r.extra), sum(rows, r => r.total)]})}</div>${paysBlock('survey', c)}`;
 }
@@ -641,7 +689,7 @@ function pGift(c){
   const rows = byDate(c.gift);
   return `<div class="card"><h3>مراضيات ومجاملات</h3>${entryForm('gift', c, '', 'الإجمالي = عدد الأيام × المبلغ + الإضافي، ويُحتسب كمصروف مدفوع في تاريخه.')}
   ${table([dateCol, ['البند', r => T(r.item)], ...stCols, ['عدد الأيام', r => num(r.days), 'n q'], ['المبلغ (ج)', r => num(r.amount), 'n'], ['إضافي (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['ملاحظات', r => T(r.notes)]], rows,
-    {actions: 1, foot: [null, null, null, null, null, null, sum(rows, r => r.extra), sum(rows, r => r.total)]})}</div>`;
+    {actions: 1, foot: [null, null, null, null, null, null, sum(rows, r => r.extra), sum(rows, r => r.total)]})}</div>${paysBlock('gift', c)}`;
 }
 function pEmployees(c){
   return `<div class="card"><h3>سجل الموظفين</h3>${entryForm('employee', c, '', 'سجّل الموظف ومرتبه الشهري مرة واحدة. الرصيد الموجب = مرتب مستحق لم يُصرف، والسالب = سلفة مصروفة زيادة.')}
@@ -763,65 +811,460 @@ function go(v){ view = v; editId = null; $('#app').innerHTML = ''; window.scroll
 function clearForm(){ document.querySelectorAll('#app .formcard input, #app .formcard select').forEach(el => { if (el.id) el.remove(); }); }
 
 /* ================= Excel export ================= */
-function loadXlsx(){
-  if (window.XLSX) return Promise.resolve();
-  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+/* ================= Excel export (same workbook as the Awan accounts sheet, Awan theme) ================= */
+function buildAwanXlsx(ExcelJS, c, p, opt){
+  opt = opt || {};
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'أوان للمقاولات العامة'; wb.created = new Date();
+  wb.calcProperties = {fullCalcOnLoad: true};
+  const NAVY = 'FF0B1F3A', ORANGE = 'FFE4572E', GREY = 'FFA2AAB4', PAPER = 'FFF6F5F1', LINE = 'FFDEDCD5', MUTED = 'FF5B6270',
+    WHITE = 'FFFFFFFF', OR_T = 'FFFCE6DF', GR_T = 'FFECEEF1', NV_T = 'FFE6EAF0', RED = 'FFC0392B', RED_T = 'FFFBE3E0', GREEN = 'FF1F7A55', GREEN_T = 'FFE1F2EA';
+  const AR = 'Readex Pro', LA = 'Sora';
+  const F = {money: '#,##0.00;\\(#,##0.00\\);\\-', money0: '#,##0;\\(#,##0\\);\\-', qty: '#,##0.0#;\\(#,##0.0#\\);\\-', pct: '0.0%', date: 'dd/mm/yyyy', month: 'mm/yyyy', st: '0"+"000', int: '0', text: '@'};
+  const NUMK = {money: 1, money0: 1, qty: 1, pct: 1, date: 1, month: 1, st: 1, int: 1};
+  const fill = argb => ({type: 'pattern', pattern: 'solid', fgColor: {argb}});
+  const thin = {style: 'thin', color: {argb: LINE}};
+  const box = {top: thin, bottom: thin, left: thin, right: thin};
+  const L = n => { let s = ''; n++; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }; // 0 -> A
+  const q = s => `'${s}'!`;
+  const R = (sh, col, a, b) => `${q(sh)}$${col}$${a}:$${col}$${b}`;
+  const num = v => { const x = parseFloat(v); return isNaN(x) ? null : x; };
+  const dt = v => { if (!v) return null; const m = String(v).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +(m[3] || 1))) : null; };
+  const byDate = arr => arr.slice().sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || (+a.created || 0) - (+b.created || 0));
+  const cap = (d, n) => n <= d - 3 ? d : n + 15;
+  const pays = cat => byDate((c.pays || []).filter(x => x.cat === cat));
+
+  /* ---------- layout (rows) ---------- */
+  const SH = {dash: 'لوحة المتابعة', close: 'تقفيل الحسابات', con: 'المقاولين', cw: 'أعمال المقاولين', sup: 'الموردين', conc: 'توريد الخرسانة', wk: 'العمال', wd: 'يوميات العمال',
+    sv: 'يوميات المساح', eq: 'المعدات', gf: 'مراضيات ومجاملات', ed: 'يوميات المعدات', em: 'الموظفين', sa: 'رواتب الموظفين'};
+  const master = (n, np) => { const T = 5 + n; return {a: 5, b: 4 + n, T, note: T + 2, sec: T + 4, ph: T + 5, pa: T + 6, pb: T + 5 + np, pT: T + 6 + np}; };
+  const log = (n, np) => { const T = 5 + n, o = {a: 5, b: 4 + n, T, note: T + 2}; if (np) Object.assign(o, {sec: T + 4, ph: T + 5, pa: T + 6, pb: T + 5 + np, pT: T + 6 + np}); return o; };
+  const D = {
+    con: master(cap(15, c.contractors.length), cap(40, pays('contractor').length)),
+    cw: log(cap(100, c.cwork.length)),
+    sup: master(cap(8, c.suppliers.length), cap(30, pays('supplier').length)),
+    conc: log(cap(150, c.concrete.length)),
+    wk: master(cap(40, c.workers.length), cap(80, pays('worker').length)),
+    wd: log(cap(300, c.wday.length)),
+    sv: log(cap(60, c.survey.length), cap(30, pays('survey').length)),
+    eq: master(cap(15, c.equipment.length), cap(30, pays('equipment').length)),
+    gf: log(cap(60, c.gift.length), cap(30, pays('gift').length)),
+    ed: log(cap(150, c.eday.length)),
+    em: master(cap(15, c.employees.length), cap(60, pays('employee').length)),
+    sa: log(cap(180, c.salary.length))
+  };
+
+  /* ---------- logo ---------- */
+  let logoId = null;
+  if (opt.logo) logoId = wb.addImage({base64: opt.logo, extension: 'png'});
+
+  /* ---------- style helpers ---------- */
+  function newSheet(name, widths, freeze){
+    const ws = wb.addWorksheet(name, {views: [{rightToLeft: true, showGridLines: false, state: freeze ? 'frozen' : 'normal', xSplit: freeze ? freeze[0] : 0, ySplit: freeze ? freeze[1] : 0, zoomScale: 100}],
+      properties: {tabColor: {argb: NAVY}, defaultRowHeight: 19}, pageSetup: {orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9, margins: {left: .3, right: .3, top: .4, bottom: .4, header: .2, footer: .2}}});
+    ws.columns = widths.map(w => ({width: w}));
+    ws.headerFooter.oddFooter = '&L&8أوان للمقاولات العامة&R&8صفحة &P من &N';
+    return ws;
+  }
+  function st(cell, o){
+    o = o || {};
+    cell.font = Object.assign({name: o.latin ? LA : AR, size: o.size || 10.5, bold: !!o.bold, italic: !!o.italic, color: {argb: o.color || NAVY}});
+    if (o.fill) cell.fill = fill(o.fill);
+    cell.alignment = {horizontal: o.h || 'right', vertical: 'middle', wrapText: !!o.wrap, readingOrder: 'rtl'};
+    if (o.fmt) cell.numFmt = o.fmt;
+    if (o.border !== false) cell.border = o.border || box;
+  }
+  function merge(ws, r1, c1, r2, c2){ if (r1 !== r2 || c1 !== c2) ws.mergeCells(r1, c1 + 1, r2, c2 + 1); }
+  function head(ws, last, title, sub){
+    merge(ws, 1, 0, 1, last);
+    const t = ws.getCell(1, 1); t.value = title; st(t, {size: 16, bold: true, color: WHITE, fill: NAVY, border: false, h: 'right'}); t.alignment.indent = 1;
+    for (let k = 0; k <= last + 1; k++) ws.getCell(1, k + 1).fill = fill(NAVY);
+    ws.getRow(1).height = 66;
+    merge(ws, 2, 0, 2, last);
+    const s = ws.getCell(2, 1); s.value = sub; st(s, {size: 9.5, italic: true, color: MUTED, fill: PAPER, border: false, wrap: true}); s.alignment.indent = 1;
+    ws.getRow(2).height = 26;
+    for (let k = 0; k <= last + 1; k++) ws.getCell(3, k + 1).fill = fill(ORANGE);
+    ws.getCell(2, last + 2).fill = fill(PAPER); if (ws.getColumn(last + 2).width == null || ws.getColumn(last + 2).width < 13) ws.getColumn(last + 2).width = 13;
+    ws.getRow(3).height = 5;
+    if (logoId != null) ws.addImage(logoId, {tl: {col: last + 1.08, row: 0.06}, ext: {width: 82, height: 82}, editAs: 'oneCell'});
+  }
+  function hdr(ws, r, labels, from){
+    from = from || 0;
+    labels.forEach((l, k) => { const cl = ws.getCell(r, from + k + 1); cl.value = l; st(cl, {bold: true, size: 10, color: WHITE, fill: NAVY, h: 'center', wrap: true,
+      border: {top: thin, left: {style: 'thin', color: {argb: 'FF2A3E5C'}}, right: {style: 'thin', color: {argb: 'FF2A3E5C'}}, bottom: {style: 'medium', color: {argb: ORANGE}}}}); });
+    ws.getRow(r).height = 34;
+  }
+  function section(ws, r, last, text){
+    merge(ws, r, 0, r, last);
+    const cl = ws.getCell(r, 1); cl.value = text; st(cl, {bold: true, size: 12, color: WHITE, fill: ORANGE, border: false}); cl.alignment.indent = 1;
+    ws.getRow(r).height = 26;
+  }
+  function note(ws, r, last, text){
+    merge(ws, r, 0, r, last);
+    const cl = ws.getCell(r, 1); cl.value = text; st(cl, {italic: true, size: 9.5, color: MUTED, wrap: true, border: {right: {style: 'thick', color: {argb: ORANGE}}}, fill: PAPER});
+    cl.alignment.indent = 1; ws.getRow(r).height = Math.max(24, Math.ceil(text.length / 120) * 16 + 8);
+  }
+  // cols: [{h, k: kind, v: item => value, f: row => formula, calc: true}]
+  function rows(ws, a, b, cols, items, from){
+    from = from || 0;
+    for (let r = a; r <= b; r++){
+      const it = items[r - a], z = (r - a) % 2 ? PAPER : WHITE;
+      cols.forEach((cd, k) => {
+        const cl = ws.getCell(r, from + k + 1);
+        if (cd.f) cl.value = {formula: cd.f(r)};
+        else if (it && cd.v){ const v = cd.v(it); if (v !== '' && v != null) cl.value = v; }
+        st(cl, {fill: z, fmt: F[cd.k] || undefined, latin: !!NUMK[cd.k], h: cd.k === 'text' || !cd.k ? 'right' : 'center', color: cd.f ? NAVY : 'FF1D2433', bold: !!cd.b, size: 10});
+        if (cd.k === 'money' || cd.k === 'money0' || cd.k === 'qty') cl.alignment.horizontal = 'left';
+      });
+      ws.getRow(r).height = 20;
+    }
+  }
+  function total(ws, r, mergeTo, label, cells, last, fmts){
+    merge(ws, r, 0, r, mergeTo);
+    for (let k = 0; k <= last; k++){
+      const cl = ws.getCell(r, k + 1);
+      st(cl, {bold: true, size: 10.5, fill: GR_T, latin: k > mergeTo, h: k > mergeTo ? 'left' : 'right', fmt: (fmts && fmts[k]) || F.money,
+        border: {top: {style: 'medium', color: {argb: ORANGE}}, bottom: {style: 'thin', color: {argb: GREY}}, left: thin, right: thin}});
+    }
+    ws.getCell(r, 1).value = label; ws.getCell(r, 1).alignment.indent = 1;
+    Object.keys(cells).forEach(col => { ws.getCell(col + r).value = {formula: cells[col]}; });
+    ws.getRow(r).height = 24;
+  }
+  const neg = (ws, ref) => ws.addConditionalFormatting({ref, rules: [{type: 'cellIs', operator: 'lessThan', formulae: ['0'], priority: 1,
+    style: {font: {color: {argb: RED}, bold: true}, fill: fill(RED_T)}}]});
+  const bar = (ws, ref, color) => ws.addConditionalFormatting({ref, rules: [{type: 'dataBar', priority: 2, minLength: 0, maxLength: 90, gradient: true,
+    cfvo: [{type: 'num', value: 0}, {type: 'max'}], color: {argb: color || ORANGE}}]});
+  const dup = (ws, col, a, b) => ws.addConditionalFormatting({ref: `${col}${a}:${col}${b}`, rules: [{type: 'expression', priority: 3,
+    formulae: [`AND(${col}${a}<>"",COUNTIF($${col}$${a}:$${col}$${b},${col}${a})>1)`], style: {fill: fill(RED_T), font: {color: {argb: RED}, bold: true}}}]});
+  const done = (ws, ref, first) => ws.addConditionalFormatting({ref, rules: [{type: 'expression', priority: 4, formulae: [`AND(ISNUMBER(${first}),${first}>=1)`],
+    style: {font: {color: {argb: GREEN}, bold: true}, fill: fill(GREEN_T)}}]});
+  const dv = (ws, ref, o) => { const [a, b] = ref.split(':'); const s = ws.getCell(a); const m1 = a.match(/([A-Z]+)(\d+)/), m2 = (b || a).match(/([A-Z]+)(\d+)/);
+    for (let r = +m1[2]; r <= +m2[2]; r++) ws.getCell(m1[1] + r).dataValidation = o; };
+  const listDV = src => ({type: 'list', allowBlank: true, formulae: [src], showErrorMessage: true, errorStyle: 'warning', errorTitle: 'أوان', error: 'اختر اسمًا مسجلًا من القائمة'});
+  const stmtDV = {type: 'list', allowBlank: true, formulae: ['"دفعة,سلفة,تصفية حساب"']};
+  const dateDV = {type: 'date', operator: 'greaterThan', allowBlank: true, formulae: [new Date(Date.UTC(2020, 0, 1))], showErrorMessage: true, errorTitle: 'أوان', error: 'اكتب تاريخًا صحيحًا'};
+
+  // payments block (nameFirst: الاسم ثم التاريخ)
+  function payBlock(ws, d, last, cat, nameFirst, nameSrc){
+    section(ws, d.sec, last, 'المدفوعات');
+    const labels = nameFirst ? ['م', 'الاسم', 'التاريخ', 'المبلغ (ج)', 'البيان', 'ملاحظات'] : ['م', 'التاريخ', 'الاسم', 'المبلغ (ج)', 'البيان', 'ملاحظات'];
+    hdr(ws, d.ph, labels); merge(ws, d.ph, 5, d.ph, last); for (let k = 6; k <= last; k++) ws.getCell(d.ph, k + 1).fill = fill(NAVY);
+    const cols = [{k: 'int', f: r => `IF(COUNTA(B${r}:E${r})=0,"",ROW()-${d.ph})`},
+      nameFirst ? {k: 'text', v: x => x.name || ''} : {k: 'date', v: x => dt(x.date)},
+      nameFirst ? {k: 'date', v: x => dt(x.date)} : {k: 'text', v: x => x.name || ''},
+      {k: 'money', v: x => num(x.amount)}, {k: 'text', v: x => x.stmt || ''}, {k: 'text', v: x => x.notes || ''}];
+    rows(ws, d.pa, d.pb, cols, pays(cat));
+    for (let r = d.pa; r <= d.pb; r++){ merge(ws, r, 5, r, last); }
+    total(ws, d.pT, 2, 'إجمالي المدفوعات', {D: `SUM(D${d.pa}:D${d.pb})`}, last);
+    if (nameSrc) dv(ws, `${nameFirst ? 'B' : 'C'}${d.pa}:${nameFirst ? 'B' : 'C'}${d.pb}`, listDV(nameSrc));
+    dv(ws, `E${d.pa}:E${d.pb}`, stmtDV);
+    dv(ws, `${nameFirst ? 'C' : 'B'}${d.pa}:${nameFirst ? 'C' : 'B'}${d.pb}`, dateDV);
+  }
+  const pname = p.name || '';
+
+  /* ================= 1) لوحة المتابعة ================= */
+  {
+    const ws = newSheet(SH.dash, [30, 20, 19, 19, 19, 16]);
+    head(ws, 5, 'لوحة متابعة المصروفات ونسبة الإنجاز', '');
+    ws.getCell('A2').value = {formula: `"المشروع: ${pname.replace(/"/g, '""')}   ·   حتى تاريخ: "&TEXT(TODAY(),"dd/mm/yyyy")`};
+    section(ws, 4, 5, 'أولاً: المصروفات حسب البند');
+    hdr(ws, 5, ['البند', '', 'التكلفة المستحقة (ج)', 'المدفوع فعلياً (ج)', 'المتبقي علينا (ج)', '% من التكلفة']); merge(ws, 5, 0, 5, 1);
+    const con = D.con, sup = D.sup, wk = D.wk, sv = D.sv, eq = D.eq, em = D.em;
+    const cats = [
+      ['مقاولين من الباطن', `${q(SH.con)}J${con.T}`, `${q(SH.con)}D${con.pT}`],
+      ['توريد خرسانة', `${q(SH.conc)}H${D.conc.T}`, `${q(SH.sup)}D${sup.pT}`],
+      ['عمالة يومية', `${q(SH.wk)}F${wk.T}`, `${q(SH.wk)}D${wk.pT}`],
+      ['المساح', `${q(SH.sv)}I${sv.T}`, `${q(SH.sv)}D${sv.pT}`],
+      ['معدات', `${q(SH.ed)}H${D.ed.T}`, `${q(SH.eq)}D${eq.pT}`],
+      ['رواتب الموظفين', `${q(SH.sa)}G${D.sa.T}`, `${q(SH.em)}D${em.pT}`]];
+    const cols = [{k: 'text', v: x => x[0], b: 1}, {k: 'text'}, {k: 'money', f: r => cats[r - 6][1]}, {k: 'money', f: r => cats[r - 6][2]}, {k: 'money', f: r => `C${r}-D${r}`}, {k: 'pct', f: r => `IF($C$12=0,"",C${r}/$C$12)`}];
+    rows(ws, 6, 11, cols, cats);
+    for (let r = 6; r <= 11; r++) merge(ws, r, 0, r, 1);
+    total(ws, 12, 1, 'الإجمالي', {C: 'SUM(C6:C11)', D: 'SUM(D6:D11)', E: 'SUM(E6:E11)', F: 'IF(C12=0,"",SUM(F6:F11))'}, 5, {5: F.pct});
+    neg(ws, 'E6:E12'); bar(ws, 'F6:F11', GREY);
+    section(ws, 14, 5, 'ثانياً: نسبة الإنجاز والربحية');
+    const kp = [
+      ['إجمالي قيمة التعاقد مع المقاولين', {formula: `${q(SH.con)}G${con.T}`}, F.money],
+      ['نسبة إنجاز المقاولين (مرجحة بالقيمة)', {formula: `IF(D15=0,"",${q(SH.con)}J${con.T}/D15)`}, F.pct],
+      ['قيمة تعاقدي مع المقاول الرئيسي (أدخلها)', num(p.value), F.money, 1],
+      ['قيمة المنفذ حتى الآن من المقاول الرئيسي (أدخلها)', num(c.executed), F.money, 1],
+      ['نسبة إنجازي مع المقاول الرئيسي', {formula: 'IF(N(D17)=0,"",D18/D17)'}, F.pct],
+      ['الربح التقديري حتى الآن (المنفذ − إجمالي التكلفة المستحقة)', {formula: 'D18-C12'}, F.money],
+      ['هامش الربح التقديري', {formula: 'IF(N(D18)=0,"",D20/D18)'}, F.pct]];
+    kp.forEach(([l, v, fm, inp], k) => {
+      const r = 15 + k; merge(ws, r, 0, r, 2); merge(ws, r, 3, r, 5);
+      const hl = r === 20, z = k % 2 ? PAPER : WHITE;
+      for (let j = 0; j < 6; j++) st(ws.getCell(r, j + 1), {fill: hl ? NAVY : inp ? OR_T : z, bold: hl || j > 2, color: hl ? WHITE : NAVY, latin: j > 2, h: j > 2 ? 'center' : 'right', fmt: fm, size: hl ? 12 : 10.5});
+      ws.getCell(r, 1).value = l; ws.getCell(r, 1).alignment.indent = 1;
+      if (v != null) ws.getCell(r, 4).value = v;
+      if (inp) ws.getCell(r, 4).border = {top: {style: 'dashed', color: {argb: ORANGE}}, bottom: {style: 'dashed', color: {argb: ORANGE}}, left: {style: 'dashed', color: {argb: ORANGE}}, right: {style: 'dashed', color: {argb: ORANGE}}};
+      ws.getRow(r).height = hl ? 28 : 22;
+    });
+    ws.addConditionalFormatting({ref: 'D20:F20', rules: [{type: 'expression', priority: 1, formulae: ['$D$20<0'], style: {fill: fill(RED), font: {color: {argb: WHITE}, bold: true}}},
+      {type: 'expression', priority: 2, formulae: ['$D$20>0'], style: {fill: fill(GREEN), font: {color: {argb: WHITE}, bold: true}}}]});
+    ws.addConditionalFormatting({ref: 'D21:F21', rules: [{type: 'expression', priority: 1, formulae: ['AND(ISNUMBER($D$21),$D$21<0)'], style: {font: {color: {argb: RED}, bold: true}, fill: fill(RED_T)}}]});
+    done(ws, 'D19:F19', '$D$19'); done(ws, 'D16:F16', '$D$16');
+    section(ws, 23, 5, 'ثالثاً: المقاولين');
+    hdr(ws, 24, ['المقاول', 'البند', 'نسبة الإنجاز', 'قيمة المنفذ (ج)', 'المدفوع (ج)', 'الرصيد (ج)']);
+    const n = con.b - con.a + 1, a = 25, b = 24 + n, src = (col, r) => `IF(${q(SH.con)}B${r - 20}="","",${q(SH.con)}${col}${r - 20})`;
+    rows(ws, a, b, [{k: 'text', f: r => `IF(${q(SH.con)}B${r - 20}="","",${q(SH.con)}B${r - 20})`, b: 1}, {k: 'text', f: r => `IF(${q(SH.con)}B${r - 20}="","",${q(SH.con)}C${r - 20})`},
+      {k: 'pct', f: r => src('I', r)}, {k: 'money', f: r => src('J', r)}, {k: 'money', f: r => src('K', r)}, {k: 'money', f: r => src('L', r)}], []);
+    total(ws, b + 1, 1, 'الإجمالي', {C: `${q(SH.con)}I${con.T}`, D: `${q(SH.con)}J${con.T}`, E: `${q(SH.con)}K${con.T}`, F: `${q(SH.con)}L${con.T}`}, 5, {2: F.pct});
+    bar(ws, `C${a}:C${b}`, ORANGE); neg(ws, `F${a}:F${b + 1}`); done(ws, `C${a}:C${b}`, `C${a}`);
+  }
+
+  /* ================= 2) تقفيل الحسابات ================= */
+  {
+    const ws = newSheet(SH.close, [16, 12.5, 12.5, 15, 14, 14, 13, 13, 15, 16, 16, 16]);
+    head(ws, 11, 'تقفيل الحسابات — المصروفات المدفوعة (شهري / أسبوعي)', 'كل الأرقام بتتحسب تلقائي من جداول «المدفوعات» في كل شيت حسب تاريخ الدفع — غيّر تاريخ البداية بس');
+    const sm = String(opt.closeStart || '').match(/^(\d{4})-(\d{2})/) || [0, new Date().getFullYear(), new Date().getMonth() + 1];
+    merge(ws, 4, 0, 4, 1); merge(ws, 5, 0, 5, 1); merge(ws, 6, 0, 6, 1); merge(ws, 4, 3, 4, 7); merge(ws, 5, 3, 5, 7); merge(ws, 6, 3, 6, 7);
+    [[4, 'تاريخ بداية التقفيل'], [5, 'إجمالي المدفوع لكل المشروع'], [6, 'مدفوعات خارج الفترة / بدون تاريخ']].forEach(([r, l]) => {
+      for (let j = 0; j < 3; j++) st(ws.getCell(r, j + 1), {bold: true, fill: j < 2 ? NV_T : (r === 4 ? OR_T : WHITE), latin: j === 2, h: j === 2 ? 'center' : 'right', fmt: r === 4 ? F.date : F.money0});
+      ws.getCell(r, 1).value = l; ws.getCell(r, 1).alignment.indent = 1; ws.getRow(r).height = 24;
+    });
+    ws.getCell('C4').value = {formula: `DATE(${+sm[1]},${+sm[2]},1)`};
+    ws.getCell('C4').border = {top: {style: 'dashed', color: {argb: ORANGE}}, bottom: {style: 'dashed', color: {argb: ORANGE}}, left: {style: 'dashed', color: {argb: ORANGE}}, right: {style: 'dashed', color: {argb: ORANGE}}};
+    ws.getCell('D4').value = '← غيّره لو عايز تبدأ من شهر تاني (الأسبوع يبدأ السبت)'; st(ws.getCell('D4'), {italic: true, size: 9.5, color: MUTED, border: false});
+    const P = [ // [sheet, amountCol, dateCol, a, b]
+      [SH.con, 'D', 'C', D.con.pa, D.con.pb], [SH.sup, 'D', 'C', D.sup.pa, D.sup.pb], [SH.wk, 'D', 'C', D.wk.pa, D.wk.pb], [SH.sv, 'D', 'B', D.sv.pa, D.sv.pb],
+      [SH.eq, 'D', 'C', D.eq.pa, D.eq.pb], [SH.em, 'D', 'C', D.em.pa, D.em.pb], [SH.gf, 'I', 'B', D.gf.a, D.gf.b]];
+    ws.getCell('C5').value = {formula: 'SUM(' + P.map(([s, am, , a, b]) => `${q(s)}${am}${a}:${am}${b}`).join(',') + ')'};
+    ws.getCell('C6').value = {formula: 'C5-K21'};
+    ws.addConditionalFormatting({ref: 'C6', rules: [{type: 'expression', priority: 1, formulae: ['$C$6<>0'], style: {font: {color: {argb: RED}, bold: true}, fill: fill(RED_T)}}]});
+    const labels = ['الفترة', 'من', 'إلى', 'مقاولين من الباطن', 'توريد خرسانة', 'عمالة يومية', 'المساح', 'معدات', 'رواتب الموظفين', 'مراضيات ومجاملات', 'إجمالي الفترة', 'التراكمي'];
+    const sumifs = (r, [s, am, dc, a, b]) => `SUMIFS(${R(s, am, a, b)},${R(s, dc, a, b)},">="&$B${r},${R(s, dc, a, b)},"<="&$C${r})`;
+    const block = (sec, hr, a, b, label, from, totR) => {
+      section(ws, sec, 11, label); hdr(ws, hr, labels); ws.getRow(hr).height = 44;
+      rows(ws, a, b, [{k: 'text', f: from[0], b: 1}, {k: 'date', f: from[1]}, {k: 'date', f: from[2]}].concat(P.map(x => ({k: 'money0', f: r => sumifs(r, x)})),
+        [{k: 'money0', f: r => `SUM(D${r}:J${r})`, b: 1}, {k: 'money0', f: r => r === a ? `K${r}` : `L${r - 1}+K${r}`}]), []);
+      const tc = {}; 'DEFGHIJK'.split('').forEach(cl => { tc[cl] = `SUM(${cl}${a}:${cl}${b})`; });
+      total(ws, totR, 2, 'الإجمالي', tc, 11, Array(12).fill(F.money0));
+      ws.addConditionalFormatting({ref: `A${a}:L${b}`, rules: [{type: 'expression', priority: 1, formulae: [`AND(TODAY()>=$B${a},TODAY()<=$C${a})`], style: {fill: fill(OR_T), font: {bold: true, color: {argb: ORANGE}}}}]});
+      bar(ws, `K${a}:K${b}`, GREY);
+    };
+    block(7, 8, 9, 20, 'أولاً: التقفيل الشهري', [r => `TEXT(B${r},"mmmm yyyy")`, r => r === 9 ? 'DATE(YEAR($C$4),MONTH($C$4),1)' : `EDATE(B${r - 1},1)`, r => `EOMONTH(B${r},0)`], 21);
+    block(23, 24, 25, 50, 'ثانياً: التقفيل الأسبوعي (من السبت للجمعة)', [r => `"أسبوع "&ROW()-24`, r => r === 25 ? '$C$4-(WEEKDAY($C$4,16)-1)' : `B${r - 1}+7`, r => `B${r}+6`], 51);
+    note(ws, 53, 11, '• الصف المظلل بالبرتقالي الفاتح = الشهر / الأسبوع الحالي.  • لو «مدفوعات خارج الفترة» مش صفر يبقى فيه دفعة تاريخها قبل تاريخ البداية أو بعد آخر شهر أو من غير تاريخ.  • المراضيات بتتحسب مدفوعة من جدولها الأساسي.');
+    ws.views = [{rightToLeft: true, showGridLines: false, state: 'frozen', xSplit: 1, ySplit: 8}];
+  }
+
+  /* ================= master sheet helper ================= */
+  function masterSheet(key, title, sub, widths, freeze, labels, cols, items, totalSpec, noteText, payCat, nameFirst){
+    const d = D[key], last = labels.length - 1, ws = newSheet(SH[key], widths, freeze);
+    head(ws, last, title, sub);
+    hdr(ws, 4, labels);
+    rows(ws, d.a, d.b, cols, items);
+    total(ws, d.T, totalSpec[0], 'الإجمالي', totalSpec[1], last, totalSpec[2]);
+    note(ws, d.note, last, noteText);
+    payBlock(ws, d, last, payCat, nameFirst !== false, `$B$${d.a}:$B$${d.b}`);
+    dup(ws, 'B', d.a, d.b);
+    return ws;
+  }
+  const idxF = r => `IF(B${r}="","",ROW()-4)`;
+
+  /* ================= 3) المقاولين ================= */
+  {
+    const d = D.con, cw = D.cw;
+    const ws = masterSheet('con', 'سجل المقاولين من الباطن', 'الكمية المنفذة والمدفوع والرصيد بتتحسب تلقائي من شيتات «أعمال المقاولين» وجدول المدفوعات اللي تحت',
+      [5, 22, 18, 10, 13, 12, 15, 13, 11, 15, 14, 14, 20], [2, 4],
+      ['م', 'اسم المقاول', 'البند / نوع العمل', 'الوحدة', 'الكمية التعاقدية', 'سعر الوحدة (ج)', 'قيمة التعاقد (ج)', 'الكمية المنفذة', 'نسبة الإنجاز', 'قيمة المنفذ (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+      [{k: 'int', f: idxF}, {k: 'text', v: x => x.name, b: 1}, {k: 'text', v: x => x.item || ''}, {k: 'text', v: x => x.unit || ''}, {k: 'qty', v: x => num(x.qty)}, {k: 'money', v: x => num(x.price)},
+        {k: 'money', f: r => `IF(B${r}="","",N(E${r})*N(F${r}))`}, {k: 'qty', f: r => `IF(B${r}="","",SUMIFS(${R(SH.cw, 'G', cw.a, cw.b)},${R(SH.cw, 'C', cw.a, cw.b)},B${r}))`},
+        {k: 'pct', f: r => `IF(OR(B${r}="",N(E${r})=0),"",H${r}/E${r})`}, {k: 'money', f: r => `IF(B${r}="","",H${r}*N(F${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS($D$${d.pa}:$D$${d.pb},$B$${d.pa}:$B$${d.pb},B${r}))`}, {k: 'money', f: r => `IF(B${r}="","",J${r}-K${r})`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      c.contractors, [5, {G: `SUM(G${d.a}:G${d.b})`, I: `IF(G${d.T}=0,"",J${d.T}/G${d.T})`, J: `SUM(J${d.a}:J${d.b})`, K: `SUM(K${d.a}:K${d.b})`, L: `SUM(L${d.a}:L${d.b})`}, {8: F.pct}],
+      'اسم المقاول لازم يكون مميز ومش مكرر (لو عنده بندين اكتب «أحمد - بلاطات» و«أحمد - قدمات»). الرصيد الموجب = مستحق للمقاول، والسالب (أحمر) = سلفة مدفوعة زيادة عن المنفذ.', 'contractor');
+    neg(ws, `L${d.a}:L${d.T}`); bar(ws, `I${d.a}:I${d.b}`, ORANGE); done(ws, `I${d.a}:I${d.b}`, `I${d.a}`);
+  }
+
+  /* ================= log sheet helper ================= */
+  function logSheet(key, title, sub, widths, labels, cols, items, totalSpec, noteText){
+    const d = D[key], last = labels.length - 1, ws = newSheet(SH[key], widths, [0, 4]);
+    head(ws, last, title, sub); hdr(ws, 4, labels); rows(ws, d.a, d.b, cols, items);
+    total(ws, d.T, totalSpec[0], totalSpec[3] || 'الإجمالي', totalSpec[1], last, totalSpec[2]);
+    if (noteText) note(ws, d.note, last, noteText);
+    dv(ws, `B${d.a}:B${d.b}`, dateDV);
+    return ws;
+  }
+  const lookup = (sh, d, col, r, dflt) => `IFERROR(INDEX(${q(sh)}$${col}$${d.a}:$${col}$${d.b},MATCH(C${r},${q(sh)}$B$${d.a}:$B$${d.b},0)),${dflt})`;
+
+  /* ================= 4) أعمال المقاولين ================= */
+  {
+    const d = D.cw, m = D.con;
+    const ws = logSheet('cw', 'سجل الأعمال المنفذة بواسطة المقاولين', 'سجّل كل مرة كمية المقاول المنفذة — النسبة والقيمة بتتحدث تلقائي', [5, 13, 24, 11, 11, 9, 14, 16, 28],
+      ['م', 'التاريخ', 'المقاول', 'من محطة', 'إلى محطة', 'الوحدة', 'الكمية المنفذة', 'القيمة (ج)', 'ملاحظات'],
+      [{k: 'int', f: r => `IF(COUNTA(B${r}:E${r},G${r})=0,"",ROW()-4)`}, {k: 'date', v: x => dt(x.date)}, {k: 'text', v: x => x.contractor, b: 1}, {k: 'st', v: x => num(x.from)}, {k: 'st', v: x => num(x.to)},
+        {k: 'text', f: r => `IF(C${r}="","",${lookup(SH.con, m, 'D', r, '""')})`}, {k: 'qty', v: x => num(x.qty)},
+        {k: 'money', f: r => `IF(OR(C${r}="",G${r}=""),"",G${r}*N(${lookup(SH.con, m, 'F', r, 0)}))`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      byDate(c.cwork), [6, {H: `SUM(H${d.a}:H${d.b})`}, null, 'إجمالي قيمة الأعمال'],
+      'اختار اسم المقاول من القائمة (لازم يكون مسجل في شيت المقاولين). المحطة تتكتب كرقم بالمتر بدون + (366+020 ← 366020).');
+    dv(ws, `C${d.a}:C${d.b}`, listDV(`${q(SH.con)}$B$${m.a}:$B$${m.b}`));
+  }
+
+  /* ================= 5) الموردين ================= */
+  {
+    const d = D.sup, k = D.conc;
+    const ws = masterSheet('sup', 'سجل موردي الخرسانة', 'سجّل المورد وسعر المتر المسطح مرة واحدة — المساحة والمستحق والمدفوع والرصيد بتتحسب من «توريد الخرسانة» وجدول المدفوعات اللي تحت',
+      [5, 24, 20, 10, 17, 16, 15, 14, 14, 20], [2, 4],
+      ['م', 'المورد', 'البند / الرتبة', 'الوحدة', 'سعر المتر المسطح (ج/م2)', 'المساحة الموردة (م2)', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+      [{k: 'int', f: idxF}, {k: 'text', v: x => x.name, b: 1}, {k: 'text', v: x => x.grade || ''}, {k: 'text', f: r => `IF(B${r}="","","م2")`}, {k: 'money', v: x => num(x.price)},
+        {k: 'qty', f: r => `IF(B${r}="","",SUMIFS(${R(SH.conc, 'F', k.a, k.b)},${R(SH.conc, 'C', k.a, k.b)},B${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS(${R(SH.conc, 'H', k.a, k.b)},${R(SH.conc, 'C', k.a, k.b)},B${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS($D$${d.pa}:$D$${d.pb},$B$${d.pa}:$B$${d.pb},B${r}))`}, {k: 'money', f: r => `IF(B${r}="","",G${r}-H${r})`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      c.suppliers, [4, {F: `SUM(F${d.a}:F${d.b})`, G: `SUM(G${d.a}:G${d.b})`, H: `SUM(H${d.a}:H${d.b})`, I: `SUM(I${d.a}:I${d.b})`}],
+      'اكتب في «البند / الرتبة» نوع الخرسانة (مثلاً خرسانة عادية أو C30). الرصيد الموجب = مستحق للمورد، والسالب (أحمر) = مدفوع زيادة.', 'supplier');
+    neg(ws, `I${d.a}:I${d.T}`);
+  }
+
+  /* ================= 6) توريد الخرسانة ================= */
+  {
+    const d = D.conc, m = D.sup;
+    const ws = logSheet('conc', 'توريد الخرسانة', 'سجّل كل توريدة: المورد والمساحة الموردة بالمتر المسطح — السعر والإجمالي بيتحسبوا تلقائي', [5, 13, 24, 11, 11, 17, 13, 16, 26],
+      ['م', 'التاريخ', 'المورد', 'من محطة', 'إلى محطة', 'المساحة الموردة (م2)', 'سعر المتر (ج)', 'الإجمالي (ج)', 'رقم الإذن / ملاحظات'],
+      [{k: 'int', f: r => `IF(COUNTA(B${r}:C${r},F${r})=0,"",ROW()-4)`}, {k: 'date', v: x => dt(x.date)}, {k: 'text', v: x => x.supplier, b: 1}, {k: 'st', v: x => num(x.from)}, {k: 'st', v: x => num(x.to)},
+        {k: 'qty', v: x => num(x.area)}, {k: 'money', f: r => `IF(C${r}="","",${lookup(SH.sup, m, 'E', r, 0)})`}, {k: 'money', f: r => `IF(OR(C${r}="",F${r}=""),"",F${r}*N(G${r}))`, b: 1}, {k: 'text', v: x => x.ref || ''}],
+      byDate(c.concrete), [4, {F: `SUM(F${d.a}:F${d.b})`, H: `SUM(H${d.a}:H${d.b})`}, {5: F.qty}],
+      'المورد لازم يكون مسجل في شيت الموردين. المحطة بالمتر بدون + (366+020 ← 366020).');
+    dv(ws, `C${d.a}:C${d.b}`, listDV(`${q(SH.sup)}$B$${m.a}:$B$${m.b}`));
+  }
+
+  /* ================= 7) العمال ================= */
+  {
+    const d = D.wk, k = D.wd;
+    const ws = masterSheet('wk', 'سجل العمالة اليومية', 'عدد الأيام والمستحق والمدفوع بيتحسبوا تلقائي من «يوميات العمال» وجدول المدفوعات اللي تحت',
+      [5, 24, 16, 14, 13, 15, 14, 14, 22], [2, 4],
+      ['م', 'اسم العامل', 'المهنة', 'اليومية (ج)', 'عدد الأيام', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+      [{k: 'int', f: idxF}, {k: 'text', v: x => x.name, b: 1}, {k: 'text', v: x => x.trade || ''}, {k: 'money', v: x => num(x.daily)},
+        {k: 'qty', f: r => `IF(B${r}="","",SUMIFS(${R(SH.wd, 'D', k.a, k.b)},${R(SH.wd, 'C', k.a, k.b)},B${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS(${R(SH.wd, 'G', k.a, k.b)},${R(SH.wd, 'C', k.a, k.b)},B${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS($D$${d.pa}:$D$${d.pb},$B$${d.pa}:$B$${d.pb},B${r}))`}, {k: 'money', f: r => `IF(B${r}="","",F${r}-G${r})`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      c.workers, [3, {E: `SUM(E${d.a}:E${d.b})`, F: `SUM(F${d.a}:F${d.b})`, G: `SUM(G${d.a}:G${d.b})`, H: `SUM(H${d.a}:H${d.b})`}, {4: F.qty}],
+      'سجّل اسم العامل واليومية هنا مرة واحدة، وبعدها اختاره من القائمة في «يوميات العمال». الرصيد الموجب = مستحق للعامل، والسالب (أحمر) = سلفة.', 'worker');
+    neg(ws, `H${d.a}:H${d.T}`);
+  }
+
+  /* ================= 8) يوميات العمال ================= */
+  {
+    const d = D.wd, m = D.wk;
+    const ws = logSheet('wd', 'يوميات العمال', 'سجّل كل يوم: العامل وعدد الأيام (1 = يوم كامل، 0.5 = نص يوم) — اليومية بتتسحب تلقائي', [5, 13, 24, 11, 13, 16, 15, 30],
+      ['م', 'التاريخ', 'العامل', 'عدد الأيام', 'اليومية (ج)', 'إضافي / مكافأة (ج)', 'الإجمالي (ج)', 'الموقع / ملاحظات'],
+      [{k: 'int', f: r => `IF(COUNTA(B${r}:D${r})=0,"",ROW()-4)`}, {k: 'date', v: x => dt(x.date)}, {k: 'text', v: x => x.worker, b: 1}, {k: 'qty', v: x => num(x.days)},
+        {k: 'money', f: r => `IF(C${r}="","",${lookup(SH.wk, m, 'D', r, 0)})`}, {k: 'money', v: x => num(x.extra)}, {k: 'money', f: r => `IF(C${r}="","",N(D${r})*N(E${r})+N(F${r}))`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      byDate(c.wday), [2, {D: `SUM(D${d.a}:D${d.b})`, F: `SUM(F${d.a}:F${d.b})`, G: `SUM(G${d.a}:G${d.b})`}, {3: F.qty}],
+      'اختار العامل من القائمة (لازم يكون مسجل في شيت العمال). لو اليومية اتغيرت في يوم معين، عدّلها من شيت العمال أو اكتب الفرق في خانة الإضافي.');
+    dv(ws, `C${d.a}:C${d.b}`, listDV(`${q(SH.wk)}$B$${m.a}:$B$${m.b}`));
+  }
+
+  /* ================= 9) يوميات المساح / 11) مراضيات ================= */
+  function dailyWithPays(key, title, sub, nameLabel, amtLabel, items, nameV, amtV, cat, noteText){
+    const d = D[key];
+    const ws = logSheet(key, title, sub, [5, 13, 22, 13, 13, 11, 13, 13, 15, 26],
+      ['م', 'التاريخ', nameLabel, 'من محطة', 'إلى محطة', 'عدد الأيام', amtLabel, 'إضافي (ج)', 'الإجمالي (ج)', 'ملاحظات'],
+      [{k: 'int', f: r => `IF(COUNTA(B${r}:C${r},F${r})=0,"",ROW()-4)`}, {k: 'date', v: x => dt(x.date)}, {k: 'text', v: nameV, b: 1}, {k: 'st', v: x => num(x.from)}, {k: 'st', v: x => num(x.to)},
+        {k: 'qty', v: x => num(x.days)}, {k: 'money', v: amtV}, {k: 'money', v: x => num(x.extra)}, {k: 'money', f: r => `IF(C${r}="","",N(F${r})*N(G${r})+N(H${r}))`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      byDate(items), [4, {F: `SUM(F${d.a}:F${d.b})`, H: `SUM(H${d.a}:H${d.b})`, I: `SUM(I${d.a}:I${d.b})`}, {5: F.qty}], noteText);
+    payBlock(ws, d, 9, cat, false, null);
+    return ws;
+  }
+  dailyWithPays('sv', 'يوميات المساح', 'سجّل كل يوم: المساح وعدد الأيام واليومية والإضافي (أجهزة / انتقالات) — الإجمالي بيتحسب تلقائي', 'المساح', 'اليومية (ج)',
+    c.survey, x => x.surveyor, x => num(x.daily), 'survey', 'اكتب اسم المساح بنفس الشكل كل مرة. المدفوعات للمساح بتتسجل في الجدول اللي تحت اليوميات. المحطة بالمتر بدون + (366+020 ← 366020).');
+
+  /* ================= 10) المعدات ================= */
+  {
+    const d = D.eq, k = D.ed;
+    const ws = masterSheet('eq', 'سجل المعدات', 'سجّل المعدة وسعرها مرة واحدة — الكمية والمستحق والمدفوع والرصيد بتتحسب من «يوميات المعدات» وجدول المدفوعات اللي تحت',
+      [5, 24, 22, 11, 12, 14, 15, 14, 14, 20], [2, 4],
+      ['م', 'اسم المعدة', 'المالك / المورد', 'الوحدة', 'السعر (ج)', 'الكمية المستخدمة', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+      [{k: 'int', f: idxF}, {k: 'text', v: x => x.name, b: 1}, {k: 'text', v: x => x.owner || ''}, {k: 'text', v: x => x.unit || ''}, {k: 'money', v: x => num(x.price)},
+        {k: 'qty', f: r => `IF(B${r}="","",SUMIFS(${R(SH.ed, 'E', k.a, k.b)},${R(SH.ed, 'C', k.a, k.b)},B${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS(${R(SH.ed, 'H', k.a, k.b)},${R(SH.ed, 'C', k.a, k.b)},B${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS($D$${d.pa}:$D$${d.pb},$B$${d.pa}:$B$${d.pb},B${r}))`}, {k: 'money', f: r => `IF(B${r}="","",G${r}-H${r})`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      c.equipment, [5, {G: `SUM(G${d.a}:G${d.b})`, H: `SUM(H${d.a}:H${d.b})`, I: `SUM(I${d.a}:I${d.b})`}],
+      'الوحدة: يوم / ساعة / رحلة / شهر. الرصيد الموجب = مستحق للمورد، والسالب (أحمر) = مدفوع زيادة. تكلفة الوقود أو المصاريف الإضافية بتتسجل في «يوميات المعدات».', 'equipment');
+    neg(ws, `I${d.a}:I${d.T}`);
+    dv(ws, `D${d.a}:D${d.b}`, {type: 'list', allowBlank: true, formulae: ['"يوم,ساعة,رحلة,شهر"']});
+  }
+
+  /* ================= 11) مراضيات ومجاملات ================= */
+  dailyWithPays('gf', 'مراضيات ومجاملات', 'سجّل كل بند: التاريخ والبند وعدد الأيام والمبلغ والإضافي — الإجمالي بيتحسب تلقائي ويتحسب مدفوع في تاريخه', 'البند', 'المبلغ (ج)',
+    c.gift, x => x.item, x => num(x.amount), 'gift', 'اكتب اسم البند بنفس الشكل كل مرة. إجمالي المراضيات بيتحسب مصروف مدفوع في «تقفيل الحسابات». المحطة بالمتر بدون + (366+020 ← 366020).');
+
+  /* ================= 12) يوميات المعدات ================= */
+  {
+    const d = D.ed, m = D.eq;
+    const ws = logSheet('ed', 'يوميات المعدات', 'لو استخدمت معدة: اختارها من القائمة واكتب الكمية (أيام / ساعات / رحلات) — السعر بيتسحب تلقائي', [5, 13, 24, 9, 10, 12, 17, 15, 28],
+      ['م', 'التاريخ', 'المعدة', 'الوحدة', 'الكمية', 'السعر (ج)', 'وقود / مصاريف إضافية (ج)', 'الإجمالي (ج)', 'الموقع / ملاحظات'],
+      [{k: 'int', f: r => `IF(COUNTA(B${r}:C${r},E${r})=0,"",ROW()-4)`}, {k: 'date', v: x => dt(x.date)}, {k: 'text', v: x => x.equipment, b: 1},
+        {k: 'text', f: r => `IF(C${r}="","",${lookup(SH.eq, m, 'D', r, '""')})`}, {k: 'qty', v: x => num(x.qty)}, {k: 'money', f: r => `IF(C${r}="","",${lookup(SH.eq, m, 'E', r, 0)})`},
+        {k: 'money', v: x => num(x.extra)}, {k: 'money', f: r => `IF(C${r}="","",N(E${r})*N(F${r})+N(G${r}))`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      byDate(c.eday), [5, {G: `SUM(G${d.a}:G${d.b})`, H: `SUM(H${d.a}:H${d.b})`}], 'المعدة لازم تكون مسجلة في شيت المعدات الأول.');
+    dv(ws, `C${d.a}:C${d.b}`, listDV(`${q(SH.eq)}$B$${m.a}:$B$${m.b}`));
+  }
+
+  /* ================= 13) الموظفين ================= */
+  {
+    const d = D.em, k = D.sa;
+    const ws = masterSheet('em', 'سجل الموظفين', 'سجّل الموظف ومرتبه الشهري مرة واحدة — المستحق والمدفوع والرصيد بتتحسب من «رواتب الموظفين» وجدول المدفوعات اللي تحت',
+      [5, 24, 20, 16, 13, 15, 14, 14, 22], [2, 4],
+      ['م', 'اسم الموظف', 'الوظيفة', 'المرتب الشهري (ج)', 'عدد الأشهر', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+      [{k: 'int', f: idxF}, {k: 'text', v: x => x.name, b: 1}, {k: 'text', v: x => x.job || ''}, {k: 'money', v: x => num(x.salary)},
+        {k: 'int', f: r => `IF(B${r}="","",COUNTIFS(${R(SH.sa, 'C', k.a, k.b)},B${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS(${R(SH.sa, 'G', k.a, k.b)},${R(SH.sa, 'C', k.a, k.b)},B${r}))`},
+        {k: 'money', f: r => `IF(B${r}="","",SUMIFS($D$${d.pa}:$D$${d.pb},$B$${d.pa}:$B$${d.pb},B${r}))`}, {k: 'money', f: r => `IF(B${r}="","",F${r}-G${r})`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      c.employees, [3, {F: `SUM(F${d.a}:F${d.b})`, G: `SUM(G${d.a}:G${d.b})`, H: `SUM(H${d.a}:H${d.b})`}],
+      'الرصيد الموجب = مرتب مستحق ولم يُصرف، والسالب (أحمر) = سلفة مصروفة زيادة.', 'employee');
+    neg(ws, `H${d.a}:H${d.T}`);
+  }
+
+  /* ================= 14) رواتب الموظفين ================= */
+  {
+    const d = D.sa, m = D.em;
+    const ws = logSheet('sa', 'رواتب الموظفين', 'سجّل كل شهر لكل موظف — المرتب الأساسي بيتسحب تلقائي ويتحسب الصافي', [5, 12, 24, 17, 16, 16, 18, 26],
+      ['م', 'الشهر', 'الموظف', 'المرتب الأساسي (ج)', 'حوافز / بدلات (ج)', 'خصومات / غياب (ج)', 'الصافي المستحق (ج)', 'ملاحظات'],
+      [{k: 'int', f: r => `IF(COUNTA(B${r}:C${r})=0,"",ROW()-4)`}, {k: 'month', v: x => dt(x.date)}, {k: 'text', v: x => x.employee, b: 1},
+        {k: 'money', f: r => `IF(C${r}="","",${lookup(SH.em, m, 'D', r, 0)})`}, {k: 'money', v: x => num(x.bonus)}, {k: 'money', v: x => num(x.deduct)},
+        {k: 'money', f: r => `IF(C${r}="","",N(D${r})+N(E${r})-N(F${r}))`, b: 1}, {k: 'text', v: x => x.notes || ''}],
+      byDate(c.salary), [2, {D: `SUM(D${d.a}:D${d.b})`, E: `SUM(E${d.a}:E${d.b})`, F: `SUM(F${d.a}:F${d.b})`, G: `SUM(G${d.a}:G${d.b})`}],
+      'الشهر: اكتب أول يوم في الشهر (مثلاً 01/12/2026). السلف والمرتبات المصروفة بتتسجل في جدول المدفوعات تحت سجل «الموظفين».');
+    dv(ws, `C${d.a}:C${d.b}`, listDV(`${q(SH.em)}$B$${m.a}:$B$${m.b}`));
+    neg(ws, `G${d.a}:G${d.T}`);
+  }
+  wb.views = [{activeTab: 0, firstSheet: 0, visibility: 'visible'}];
+  return wb;
+}
+function loadExcelJS(){
+  if (window.ExcelJS) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+}
+function awanLogoPng(){
+  return new Promise(res => {
+    try {
+      const inner = document.getElementById('awanLogo').innerHTML;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -8 124 120" width="512" height="512"><rect x="-12" y="-8" width="124" height="120" rx="20" fill="#0B1F3A"/>${inner}</svg>`;
+      const img = new Image();
+      img.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 512; cv.getContext('2d').drawImage(img, 0, 0, 512, 512); res(cv.toDataURL('image/png').split(',')[1]); };
+      img.onerror = () => res(null);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    } catch(e){ res(null); }
+  });
 }
 async function exportXlsx(){
   const pid = (view === 'projects' && curProject) ? curProject : pickProject(accProject);
   const p = proj(pid); if (!p) { toast('اختر مشروعًا أولًا'); return; }
   toast('جارٍ تجهيز ملف Excel…');
-  try { await loadXlsx(); } catch(e){ toast('تعذّر تحميل أداة Excel، تأكد من الاتصال'); return; }
-  const c = calc(pid), wb = XLSX.utils.book_new(), i = p.info || {};
-  const add = (name, rows, widths) => { const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = (widths || []).map(w => ({wch: w})); XLSX.utils.book_append_sheet(wb, ws, name); };
-  const n = v => Math.round(num(v) * 100) / 100;
-  const pc = v => v == null ? '' : Math.round(v * 10000) / 100 + '%';
-  add('معلومات المشروع', [['معلومات المشروع'], [], ['اسم المشروع', p.name], ['جهة الإسناد / المالك', p.client], ['الموقع', p.location], ['نوع الأعمال', i.workType || ''], ['رقم العقد', i.contractNo || ''],
-    ['المقاول الرئيسي', i.mainContractor || ''], ['الاستشاري', i.consultant || ''], ['من محطة', st(i.fromSt)], ['إلى محطة', st(i.toSt)], ['قيمة التعاقد', n(p.value)], ['تاريخ البداية', p.start], ['تاريخ النهاية', p.end],
-    ['مهندس الموقع', i.engineer || ''], ['وصف الأعمال', i.desc || ''], ['ملاحظات', i.notes || ''], [], ['تاريخ التصدير', today()]], [26, 50]);
-  add('لوحة المتابعة', [['لوحة متابعة المصروفات ونسبة الإنجاز'], ['حتى تاريخ: ' + today()], [], ['أولًا: المصروفات حسب البند'], ['البند', 'التكلفة المستحقة (ج)', 'المدفوع فعليًا (ج)', 'المتبقي علينا (ج)', '% من التكلفة'],
-    ...c.cats.map(x => [x.label, n(x.due), n(x.paid), n(x.rem), c.totalDue ? pc(x.due / c.totalDue) : '']), ['الإجمالي', n(c.totalDue), n(c.totalPaid), n(c.totalDue - c.totalPaid), ''], [],
-    ['ثانيًا: نسبة الإنجاز والربحية'], ['إجمالي قيمة التعاقد مع المقاولين', n(c.subContracts)], ['نسبة إنجاز المقاولين (مرجحة بالقيمة)', pc(c.subPct)], ['قيمة تعاقدي مع المقاول الرئيسي', n(c.contract)],
-    ['قيمة المنفذ حتى الآن', n(c.executed)], ['نسبة إنجازي', pc(c.myPct)], ['الربح التقديري حتى الآن', n(c.profit)], ['هامش الربح التقديري', pc(c.margin)], ['المستلم من المقاول الرئيسي', n(c.received)], ['صافي الموقف النقدي', n(c.cash)], [],
-    ['ثالثًا: المقاولين'], ['المقاول', 'البند', 'نسبة الإنجاز', 'قيمة المنفذ (ج)', 'المدفوع (ج)', 'الرصيد (ج)'], ...c.contractors.map(r => [r.name, r.item || '', pc(r.pct), n(r.execVal), n(r.paid), n(r.bal)])], [38, 20, 18, 18, 16, 16]);
-  { const D = closingData(c, closeStart), labels = CATS.map(x => x[1]);
-    const block = periods => { let cum = 0; return periods.map(([l, a, b]) => { const r = D.sumRange(a, b), t = sum(D.keys, k => r[k]); cum += t; return [l, a, b].concat(D.keys.map(k => n(r[k])), [n(t), n(cum)]); }); };
-    const hdr = ['الفترة', 'من', 'إلى'].concat(labels, ['إجمالي الفترة', 'التراكمي']);
-    add('تقفيل الحسابات', [['تقفيل الحسابات: المصروفات المدفوعة (شهري / أسبوعي)'], ['إجمالي المدفوع لكل المشروع', n(sum(c.cashOut, x => x.amount))], [], ['أولًا: التقفيل الشهري'], hdr, ...block(D.months), [],
-      ['ثانيًا: التقفيل الأسبوعي (من السبت إلى الجمعة)'], hdr, ...block(D.weeks)], [16, 12, 12, 16, 14, 14, 12, 12, 16, 18, 15, 15]); }
-  const paysRows = cat => { const rows = byDate(c.pays.filter(x => x.cat === cat)); return [[], ['المدفوعات'], ['م', 'الاسم', 'التاريخ', 'المبلغ (ج)', 'البيان', 'ملاحظات'], ...rows.map((r, k) => [k + 1, r.name, r.date, n(r.amount), r.stmt || '', r.notes || '']), ['إجمالي المدفوعات', '', '', n(sum(rows, r => r.amount))]]; };
-  const idx = (rows, f) => rows.map((r, k) => [k + 1].concat(f(r)));
-  add('المقاولين', [['سجل المقاولين من الباطن'], [], ['م', 'اسم المقاول', 'البند / نوع العمل', 'الوحدة', 'الكمية التعاقدية', 'سعر الوحدة (ج)', 'قيمة التعاقد (ج)', 'الكمية المنفذة', 'نسبة الإنجاز', 'قيمة المنفذ (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
-    ...idx(c.contractors, r => [r.name, r.item || '', r.unit || '', n(r.qty), n(r.price), n(r.contractVal), n(r.exec), pc(r.pct), n(r.execVal), n(r.paid), n(r.bal), r.notes || '']),
-    ['الإجمالي', '', '', '', '', '', n(sum(c.contractors, r => r.contractVal)), '', pc(c.subPct), n(sum(c.contractors, r => r.execVal)), n(sum(c.contractors, r => r.paid)), n(sum(c.contractors, r => r.bal))], ...paysRows('contractor')], [5, 22, 18, 8, 14, 12, 15, 13, 11, 15, 14, 14, 20]);
-  add('أعمال المقاولين', [['سجل الأعمال المنفذة بواسطة المقاولين'], [], ['م', 'التاريخ', 'المقاول', 'من محطة', 'إلى محطة', 'الوحدة', 'الكمية المنفذة', 'القيمة (ج)', 'ملاحظات'],
-    ...idx(byDate(c.cwork), r => [r.date, r.contractor, st(r.from), st(r.to), r.unit, n(r.qty), n(r.value), r.notes || '']), ['إجمالي قيمة الأعمال', '', '', '', '', '', '', n(sum(c.cwork, r => r.value))]], [5, 12, 22, 11, 11, 8, 14, 14, 24]);
-  add('الموردين', [['سجل موردي الخرسانة'], [], ['م', 'المورد', 'البند / الرتبة', 'الوحدة', 'سعر المتر المسطح (ج/م2)', 'المساحة الموردة (م2)', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
-    ...idx(c.suppliers, r => [r.name, r.grade || '', r.unit || 'م2', n(r.price), n(r.area), n(r.due), n(r.paid), n(r.bal), r.notes || '']), ['الإجمالي', '', '', '', '', n(sum(c.suppliers, r => r.area)), n(sum(c.suppliers, r => r.due)), n(sum(c.suppliers, r => r.paid)), n(sum(c.suppliers, r => r.bal))], ...paysRows('supplier')], [5, 22, 14, 8, 18, 16, 14, 14, 14, 20]);
-  add('توريد الخرسانة', [['توريد الخرسانة'], [], ['م', 'التاريخ', 'المورد', 'من محطة', 'إلى محطة', 'المساحة الموردة (م2)', 'سعر المتر (ج)', 'الإجمالي (ج)', 'رقم الإذن / ملاحظات'],
-    ...idx(byDate(c.concrete), r => [r.date, r.supplier, st(r.from), st(r.to), n(r.area), n(r.price), n(r.total), r.ref || '']), ['الإجمالي', '', '', '', '', n(sum(c.concrete, r => r.area)), '', n(sum(c.concrete, r => r.total))]], [5, 12, 22, 11, 11, 16, 12, 14, 22]);
-  add('العمال', [['سجل العمالة اليومية'], [], ['م', 'اسم العامل', 'المهنة', 'اليومية (ج)', 'عدد الأيام', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
-    ...idx(c.workers, r => [r.name, r.trade || '', n(r.daily), n(r.days), n(r.due), n(r.paid), n(r.bal), r.notes || '']), ['الإجمالي', '', '', '', n(sum(c.workers, r => r.days)), n(sum(c.workers, r => r.due)), n(sum(c.workers, r => r.paid)), n(sum(c.workers, r => r.bal))], ...paysRows('worker')], [5, 20, 14, 12, 11, 14, 14, 14, 20]);
-  add('يوميات العمال', [['يوميات العمال'], [], ['م', 'التاريخ', 'العامل', 'عدد الأيام', 'اليومية (ج)', 'إضافي / مكافأة (ج)', 'الإجمالي (ج)', 'الموقع / ملاحظات'],
-    ...idx(byDate(c.wday), r => [r.date, r.worker, n(r.days), n(r.daily), n(r.extra), n(r.total), r.notes || '']), ['الإجمالي', '', '', n(sum(c.wday, r => r.days)), '', n(sum(c.wday, r => r.extra)), n(sum(c.wday, r => r.total))]], [5, 12, 20, 11, 12, 15, 14, 24]);
-  add('يوميات المساح', [['يوميات المساح'], [], ['م', 'التاريخ', 'المساح', 'من محطة', 'إلى محطة', 'عدد الأيام', 'اليومية (ج)', 'إضافي (ج)', 'الإجمالي (ج)', 'ملاحظات'],
-    ...idx(byDate(c.survey), r => [r.date, r.surveyor, st(r.from), st(r.to), n(r.days), n(r.daily), n(r.extra), n(r.total), r.notes || '']), ['الإجمالي', '', '', '', '', n(sum(c.survey, r => r.days)), '', n(sum(c.survey, r => r.extra)), n(sum(c.survey, r => r.total))], ...paysRows('survey')], [5, 12, 18, 11, 11, 10, 12, 12, 14, 26]);
-  add('المعدات', [['سجل المعدات'], [], ['م', 'اسم المعدة', 'المالك / المورد', 'الوحدة', 'السعر (ج)', 'الكمية المستخدمة', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
-    ...idx(c.equipment, r => [r.name, r.owner || '', r.unit || '', n(r.price), n(r.used), n(r.due), n(r.paid), n(r.bal), r.notes || '']), ['الإجمالي', '', '', '', '', '', n(sum(c.equipment, r => r.due)), n(sum(c.equipment, r => r.paid)), n(sum(c.equipment, r => r.bal))], ...paysRows('equipment')], [5, 20, 18, 8, 12, 14, 14, 14, 14, 20]);
-  add('مراضيات ومجاملات', [['مراضيات ومجاملات'], [], ['م', 'التاريخ', 'البند', 'من محطة', 'إلى محطة', 'عدد الأيام', 'المبلغ', 'إضافي (ج)', 'الإجمالي (ج)', 'ملاحظات'],
-    ...idx(byDate(c.gift), r => [r.date, r.item, st(r.from), st(r.to), n(r.days), n(r.amount), n(r.extra), n(r.total), r.notes || '']), ['الإجمالي', '', '', '', '', '', '', n(sum(c.gift, r => r.extra)), n(sum(c.gift, r => r.total))]], [5, 12, 20, 11, 11, 10, 12, 12, 14, 26]);
-  add('يوميات المعدات', [['يوميات المعدات'], [], ['م', 'التاريخ', 'المعدة', 'الوحدة', 'الكمية', 'السعر (ج)', 'وقود / مصاريف إضافية (ج)', 'الإجمالي (ج)', 'الموقع / ملاحظات'],
-    ...idx(byDate(c.eday), r => [r.date, r.equipment, r.unit, n(r.qty), n(r.price), n(r.extra), n(r.total), r.notes || '']), ['الإجمالي', '', '', '', '', '', n(sum(c.eday, r => r.extra)), n(sum(c.eday, r => r.total))]], [5, 12, 20, 8, 10, 12, 20, 14, 24]);
-  add('الموظفين', [['سجل الموظفين'], [], ['م', 'اسم الموظف', 'الوظيفة', 'المرتب الشهري (ج)', 'عدد الأشهر', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
-    ...idx(c.employees, r => [r.name, r.job || '', n(r.salary), r.months, n(r.due), n(r.paid), n(r.bal), r.notes || '']), ['الإجمالي', '', '', '', '', n(sum(c.employees, r => r.due)), n(sum(c.employees, r => r.paid)), n(sum(c.employees, r => r.bal))], ...paysRows('employee')], [5, 20, 16, 16, 11, 14, 14, 14, 20]);
-  add('رواتب الموظفين', [['رواتب الموظفين'], [], ['م', 'الشهر', 'الموظف', 'المرتب الأساسي (ج)', 'حوافز / بدلات (ج)', 'خصومات / غياب (ج)', 'الصافي المستحق (ج)', 'ملاحظات'],
-    ...idx(byDate(c.salary), r => [r.date ? monthName(r.date) : '', r.employee, n(r.base), n(r.bonus), n(r.deduct), n(r.net), r.notes || '']), ['الإجمالي', '', '', n(sum(c.salary, r => r.base)), n(sum(c.salary, r => r.bonus)), n(sum(c.salary, r => r.deduct)), n(sum(c.salary, r => r.net))]], [5, 14, 20, 16, 16, 16, 16, 20]);
-  add('مستخلصات المقاول الرئيسي', [['مستخلصات المقاول الرئيسي'], [], ['م', 'رقم المستخلص', 'التاريخ', 'قيمة الأعمال التراكمية (ج)', 'قيمة المستخلص الحالي (ج)', 'المستلم (ج)', 'ملاحظات'],
-    ...idx(c.mclaim, (r) => { const k = c.mclaim.indexOf(r); return [n(r.no), r.date, n(r.cum), n(num(r.cum) - (k ? num(c.mclaim[k - 1].cum) : 0)), n(r.received), r.notes || '']; }), ['الإجمالي', '', '', n(c.executed), '', n(c.received)]], [5, 13, 12, 22, 20, 14, 24]);
-  wb.Workbook = {Views: [{RTL: true}]};
-  const safe = p.name.replace(/[\\/:*?"<>|]/g, '-');
-  XLSX.writeFile(wb, `أوان - ${safe} - ${today()}.xlsx`);
-  toast('تم تنزيل ملف Excel');
+  try { await loadExcelJS(); } catch(e){ toast('تعذّر تحميل أداة Excel، تأكد من الاتصال'); return; }
+  try {
+    const c = calc(pid), logo = await awanLogoPng();
+    const startM = closingData(c, closeStart).startM;
+    const wb = buildAwanXlsx(window.ExcelJS, c, p, {logo, closeStart: startM});
+    const buf = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `أوان - ${p.name.replace(/[\\/:*?"<>|]/g, '-')} - ${today()}.xlsx`;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('تم تنزيل ملف Excel');
+  } catch(e){ console.error(e); toast('حدث خطأ أثناء تجهيز الملف'); }
 }
 
 /* ================= events ================= */
@@ -897,6 +1340,13 @@ document.addEventListener('click', async e => {
       const ok = await write(async () => { const {error} = await sb.from('projects').delete().eq('id', id); if (error) throw error; await loadProjects(); await loadEntries(); });
       if (ok) { curProject = null; toast('تم حذف المشروع وكل بياناته'); go('projects'); } break;
     }
+    case 'saveDashInputs': {
+      const p = proj(id); if (!p) return;
+      const info = Object.assign({}, p.info || {}, {executed: val('d_exec') === '' ? '' : num(val('d_exec'))});
+      const ok = await write(async () => { const {error} = await sb.from('projects').update(projToDb(Object.assign({}, p, {value: val('d_value'), info}))).eq('id', id); if (error) throw error; await loadProjects(); });
+      if (ok) { toast('تم الحفظ'); render(); }
+      break;
+    }
     case 'goAcc': accProject = id; accPage = 'dash'; go('accounts'); break;
     case 'accPage': accPage = id; editId = null; $('#app').innerHTML = ''; render(); window.scrollTo(0, 0); break;
     case 'editEntry': editId = id; clearForm(); render(); { const f = document.querySelector('.formcard.edit'); if (f) f.scrollIntoView({behavior: 'smooth', block: 'center'}); } break;
@@ -963,7 +1413,7 @@ async function start(){
     profile = p; readOnly = !p || p.role === 'viewer';
     await Promise.all([loadProjects(), loadEntries(), loadReports()]); syncReports();
     if (p && p.role === 'admin') await loadProfiles();
-    mode = 'db'; setNote('متصل · كل الفريق يرى البيانات نفسها لحظيًا'); startLive();
+    mode = 'db'; setNote('متصل', true); startLive();
   } catch(e){ mode = 'db'; setNote('تعذّر الوصول إلى البيانات، تأكد من الاتصال بالإنترنت'); }
   render();
 }
