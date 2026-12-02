@@ -123,19 +123,52 @@ nav[hidden],#tabs[hidden]{display:none}
 .xls:hover{padding-left:14px}
 .xls[hidden]{display:none}
 /* login */
-.lwrap{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:28px;align-items:start;max-width:1250px;margin:10px auto 0}
-.login{margin:0}
+body.authmode .top{display:none}
+body.authmode main{max-width:none;padding:0}
+body.authmode .xls{display:none}
 .login input{direction:ltr;text-align:left}
-.hero h2{font-size:26px;line-height:1.4;margin-bottom:6px}
-.hero .lead{font-size:15px}
-.works{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.work{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.work svg{display:block;width:100%;height:auto}
-.work div{padding:8px 12px 10px}
-.work b{display:block;font-size:14.5px}
-.work span{font-size:12.5px;color:var(--muted)}
-@media (max-width:980px){.lwrap{grid-template-columns:1fr}.works{grid-template-columns:repeat(2,1fr)}.acc{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:4px}.side .grp{width:100%}.side button{width:auto;background:#f4f2ec}}
-@media (max-width:600px){main{padding:16px 12px 60px}.top{padding:12px 12px 0}h2{font-size:19px}.kpi b{font-size:19px}.works{grid-template-columns:1fr 1fr;gap:8px}.hero h2{font-size:21px}.xls{padding:10px 7px;font-size:12.5px}}
+.auth{position:relative;min-height:100vh;background:var(--navy);color:#fff;overflow:hidden;display:flex;flex-direction:column}
+.auth-bg{position:absolute;inset:0;z-index:0}
+.auth-bg .slide{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;animation:authfade 18s infinite}
+@keyframes authfade{0%{opacity:0;transform:scale(1.04)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1.12)}100%{opacity:0}}
+.auth-shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(11,31,58,.96) 0%,rgba(11,31,58,.86) 42%,rgba(11,31,58,.62) 100%),linear-gradient(0deg,rgba(11,31,58,.95) 0%,rgba(11,31,58,0) 45%)}
+.auth-in{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,420px);gap:48px;align-items:center;max-width:1250px;width:100%;margin:0 auto;padding:56px 28px 28px;align-content:center}
+.auth-mark{display:flex;align-items:center;gap:22px}
+.auth-logo{width:118px;height:118px;flex:none;display:block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.auth-sep{width:2px;height:112px;background:linear-gradient(#E4572E,rgba(228,87,46,.15));border-radius:2px}
+.auth-ar b{display:block;font-size:76px;line-height:1;font-weight:700;letter-spacing:-.01em}
+.auth-ar span{display:block;font-size:30px;font-weight:500;color:#E4E7EC;margin-top:10px}
+.auth-en{margin-top:26px;font-family:'Sora',sans-serif;direction:ltr;text-align:right}
+.auth-en b{display:block;font-size:40px;font-weight:600;letter-spacing:.22em;line-height:1.1}
+.auth-en span{display:block;font-size:15px;font-weight:500;letter-spacing:.46em;color:#A2AAB4;margin-top:8px}
+.auth-line{display:block;width:84px;height:4px;background:#E4572E;border-radius:4px;margin:26px 0 18px}
+.auth-tag{font-size:20px;font-weight:600;margin:0 0 4px}
+.auth-tag-en{font-family:'Sora',sans-serif;font-size:13.5px;color:#cbd2dc;margin:0;direction:ltr;text-align:right}
+.auth-card{background:#fff;color:var(--ink);border-radius:20px;padding:30px 28px 24px;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:5px solid #E4572E}
+.auth-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.auth-card-head b{font-size:24px;font-weight:700;color:var(--navy)}
+.auth-card-head span{font-family:'Sora',sans-serif;font-size:13px;color:#A2AAB4;letter-spacing:.08em;text-transform:uppercase}
+.auth-card-sub{margin:6px 0 20px;font-size:13.5px;color:var(--muted)}
+.auth-card-sub span,.auth-note span,.auth-go span,.auth-forgot span,.auth-card label em,.auth-card-head span,.auth-foot span:last-child{direction:ltr;unicode-bidi:isolate}
+.auth-card-sub span,.auth-note span{font-family:'Sora',sans-serif;font-size:12px;color:#8a919c}
+.auth-card label{margin-bottom:14px;color:var(--navy)}
+.auth-card label em{font-style:normal;font-family:'Sora',sans-serif;font-weight:400;font-size:11.5px;color:#A2AAB4;margin-inline-start:6px}
+.auth-card input{padding:12px 14px;border-radius:11px;background:#F6F5F1;border-color:#e2dfd6;font-size:15px}
+.auth-go{width:100%;padding:13px;font-size:16px;border-radius:12px;margin-top:6px;box-shadow:0 8px 20px rgba(228,87,46,.35)}
+.auth-go span,.auth-forgot span{font-family:'Sora',sans-serif;font-weight:500;font-size:12.5px;opacity:.85;margin-inline-start:6px}
+.auth-forgot{display:block;margin:12px auto 0;background:none;border:0;color:var(--navy);font-weight:600;cursor:pointer;font-size:13.5px}
+.auth-forgot:hover{color:#E4572E}
+.auth-note{margin:16px 0 0;padding-top:14px;border-top:1px solid #eee;font-size:12.5px;color:var(--muted);text-align:center}
+.auth-works{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1250px;width:100%;margin:0 auto;padding:8px 28px 18px}
+.auth-work{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 26px rgba(0,0,0,.3);transition:.2s;background:#0f2747}
+.auth-work:hover{transform:translateY(-3px);border-color:#E4572E}
+.auth-work img{display:block;width:100%;height:150px;object-fit:cover;border-bottom:3px solid #E4572E}
+.auth-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;max-width:1250px;width:100%;margin:0 auto;padding:12px 28px 18px;font-size:12px;color:#8d97a6}
+.auth-foot span:last-child{font-family:'Sora',sans-serif;letter-spacing:.06em}
+@media (max-width:980px){.auth-in{grid-template-columns:1fr;gap:30px;padding:36px 20px 20px}.auth-works{grid-template-columns:repeat(3,1fr);padding:8px 20px 16px}.auth-shade{background:linear-gradient(180deg,rgba(11,31,58,.78) 0%,rgba(11,31,58,.92) 55%,rgba(11,31,58,.98) 100%)}}
+@media (max-width:600px){.auth-logo{width:78px;height:78px}.auth-sep{height:74px}.auth-mark{gap:14px}.auth-ar b{font-size:52px}.auth-ar span{font-size:21px}.auth-en b{font-size:27px}.auth-en span{font-size:11px;letter-spacing:.34em}.auth-tag{font-size:17px}.auth-card{padding:24px 18px 20px}.auth-works{grid-template-columns:repeat(2,1fr);gap:10px}.auth-work img{height:110px}.auth-work:last-child{grid-column:1/-1}.auth-work:last-child img{height:140px}.auth-foot{flex-direction:column;align-items:center;gap:2px}}
+@media (max-width:980px){.acc{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:4px}.side .grp{width:100%}.side button{width:auto;background:#f4f2ec}}
+@media (max-width:600px){main{padding:16px 12px 60px}.top{padding:12px 12px 0}h2{font-size:19px}.kpi b{font-size:19px}.xls{padding:10px 7px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -225,22 +258,24 @@ async function loadReports(){
   if (!error) S.reports = data || [];
 }
 let syncing = false;
-async function syncReports(){
-  if (syncing || !session) return; syncing = true;
+async function syncReports(force){
+  if (syncing || !session) return false; syncing = true;
   try {
     const {data: cfg} = await sb.from('site_config').select('key,value');
     const c = Object.fromEntries((cfg || []).map(r => [r.key, r.value]));
-    if (!c.reports_feed || !c.reports_token) return;
-    const since = S.reports.map(r => r.day).filter(Boolean).sort().pop() || '0000-00-00';
+    if (!c.reports_feed || !c.reports_token) return false;
+    const since = force ? '0000-00-00' : (S.reports.map(r => r.day).filter(Boolean).sort().pop() || '0000-00-00');
     const res = await fetch(c.reports_feed + '?token=' + encodeURIComponent(c.reports_token) + '&since=' + encodeURIComponent(since));
     const j = await res.json();
-    if (!j || !Array.isArray(j.reports)) return;
+    if (!j || !Array.isArray(j.reports)) return false;
     for (const r of j.reports) {
+      const old = S.reports.find(x => x.day === r.day);
+      if (!force && old && old.stamp === r.stamp && old.items === r.items) continue;
       const {error} = await sb.rpc('push_site_report', {p_day: r.day, p_stamp: r.stamp, p_subject: r.subject, p_html: r.html, p_items: r.items});
-      if (!error) { const old = S.reports.find(x => x.day === r.day); if (old) delete reportHtml[old.id]; }
+      if (error) console.warn('push report', r.day, error); else if (old) delete reportHtml[old.id];
     }
-    await loadReports(); render();
-  } catch(e){ console.warn('sync reports', e); }
+    await loadReports(); render(); return true;
+  } catch(e){ console.warn('sync reports', e); return false; }
   finally { syncing = false; }
 }
 setInterval(() => { syncReports(); }, 10 * 60 * 1000);
@@ -710,7 +745,7 @@ function repRow(r){
 }
 function vReports(){
   let h = `<div class="row spread"><div><h2>التقرير اليومي</h2><p class="lead">كل حركة تُسجَّل من نموذج الموقع تظهر هنا تلقائيًا بنفس شكل التقرير المرسل على البريد الإلكتروني.</p></div>
-    <a class="btn amber" href="${esc(CFG.formUrl)}" target="_blank" rel="noopener">+ تسجيل حركة من الموقع</a></div>`;
+    <div class="row">${profile && profile.role === 'admin' ? `<button class="btn ghost" data-act="resyncReports">تحديث كل التقارير</button>` : ''}<a class="btn amber" href="${esc(CFG.formUrl)}" target="_blank" rel="noopener">+ تسجيل حركة من الموقع</a></div></div>`;
   if (!S.reports.length) return h + `<div class="card empty"><b>لا توجد تقارير بعد</b>أول تقرير سيظهر هنا فور إرسال النموذج.</div>`;
   h += `<div class="acc"><div class="side" style="max-height:78vh;overflow:auto">${S.reports.map(repRow).join('')}</div><div>`;
   if (!openReport) h += `<div class="card empty"><b>اختر تقريرًا</b>اضغط على أي تقرير من القائمة لعرضه.</div>`;
@@ -726,50 +761,37 @@ async function loadReport(id){
 }
 
 /* ================= auth views (Modern Standard Arabic) ================= */
-const WORKS = [
-  ['طرق سريعة', 'رصف وتوسعة الطرق والمحاور', 'road'], ['حفر وردم', 'أعمال الحفر والردم والدمك', 'dig'], ['بنية تحتية', 'شبكات المياه والصرف والمرافق', 'infra'],
-  ['ميول طرق', 'تشكيل وحماية ميول الجسور', 'slope'], ['ميول قطارات', 'جسور السكك الحديدية والقطار السريع', 'rail'], ['كباري وأعمال صناعية', 'الخرسانات والأعمال الصناعية', 'bridge']
-];
-function art(k){
-  const sky = '<rect width="240" height="150" fill="#E8EEF5"/>';
-  const A = {
-    road: `${sky}<circle cx="200" cy="34" r="14" fill="#F6C9B8"/><polygon points="0,150 240,150 240,92 0,92" fill="#C9D3C0"/><polygon points="60,150 180,150 128,70 112,70" fill="#3B4656"/>
-      <polygon points="117,150 123,150 121,70 119,70" fill="none"/>${[0,1,2,3,4].map(i => { const y1 = 74 + i * 16, y2 = y1 + 9, w1 = 0.6 + i * 0.6, w2 = w1 + 0.4; return `<polygon points="${120 - w1},${y1} ${120 + w1},${y1} ${120 + w2},${y2} ${120 - w2},${y2}" fill="#E4572E"/>`; }).join('')}
-      <polygon points="60,150 66,150 115,70 112,70" fill="#fff"/><polygon points="174,150 180,150 128,70 125,70" fill="#fff"/>
-      <rect x="168" y="52" width="4" height="40" fill="#0B1F3A"/><rect x="150" y="44" width="42" height="16" rx="2" fill="#1f7a55"/><rect x="155" y="50" width="20" height="3" fill="#fff"/>`,
-    dig: `${sky}<rect y="96" width="240" height="54" fill="#B08868"/><path d="M0 96 H90 L104 128 H160 L172 96 H240 V150 H0Z" fill="#9A7458"/><path d="M90 96 L104 128 H160 L172 96" fill="#7C5B44"/>
-      <path d="M176 96 Q200 70 226 96Z" fill="#C79F7C"/><rect x="26" y="76" width="56" height="14" rx="4" fill="#0B1F3A"/><rect x="40" y="56" width="30" height="22" rx="3" fill="#E4572E"/><rect x="58" y="60" width="9" height="10" fill="#cfe0f0"/>
-      <rect x="22" y="88" width="64" height="9" rx="4.5" fill="#3B4656"/><path d="M68 60 L118 40 L134 82" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M128 82 l14 4 l-4 14 l-16 -6z" fill="#3B4656"/>`,
-    infra: `${sky}<rect y="70" width="240" height="80" fill="#B08868"/><rect y="64" width="240" height="8" fill="#8f9aa6"/><rect x="40" y="70" width="160" height="80" fill="#9A7458"/>
-      <rect x="40" y="104" width="160" height="22" fill="#0B1F3A"/><rect x="40" y="104" width="160" height="5" fill="#2a3b55"/><circle cx="120" cy="115" r="5" fill="#E4572E"/>
-      <rect x="54" y="128" width="132" height="10" rx="5" fill="#A2AAB4"/><rect x="104" y="40" width="32" height="64" fill="#cfd5dd"/><rect x="100" y="36" width="40" height="8" rx="2" fill="#3B4656"/>
-      <path d="M30 64 l10 -26 l10 26" fill="#E4572E"/><rect x="28" y="56" width="24" height="3" fill="#fff"/>`,
-    slope: `${sky}<rect y="128" width="240" height="22" fill="#B08868"/><polygon points="10,128 80,70 160,70 230,128" fill="#C79F7C"/>
-      <polygon points="10,128 80,70 92,70 26,128" fill="#8f9aa6"/><polygon points="230,128 160,70 148,70 214,128" fill="#8f9aa6"/>
-      ${[0,1,2,3,4].map(i => `<line x1="${18 + i * 13}" y1="${122 - i * 10.8}" x2="${30 + i * 13}" y2="${122 - i * 10.8}" stroke="#6b7684" stroke-width="2"/><line x1="${210 - i * 13}" y1="${122 - i * 10.8}" x2="${222 - i * 13}" y2="${122 - i * 10.8}" stroke="#6b7684" stroke-width="2"/>`).join('')}
-      <rect x="80" y="62" width="80" height="9" fill="#3B4656"/><rect x="80" y="70" width="80" height="4" fill="#A2AAB4"/>${[0,1,2,3].map(i => `<rect x="${86 + i * 19}" y="65.5" width="9" height="2" fill="#fff"/>`).join('')}
-      <text x="40" y="112" font-size="10" fill="#0B1F3A" font-family="Sora">1:2</text><text x="186" y="112" font-size="10" fill="#0B1F3A" font-family="Sora">1:2</text>`,
-    rail: `${sky}<rect y="128" width="240" height="22" fill="#B08868"/><polygon points="0,128 70,80 170,80 240,128" fill="#C79F7C"/><polygon points="0,128 70,80 80,80 14,128" fill="#7d8a5a"/><polygon points="240,128 170,80 160,80 226,128" fill="#7d8a5a"/>
-      <polygon points="70,80 170,80 162,70 78,70" fill="#8f9aa6"/>${[0,1,2,3,4,5,6,7].map(i => `<rect x="${82 + i * 10}" y="66" width="6" height="5" fill="#6b4f3a"/>`).join('')}
-      <rect x="78" y="64" width="84" height="2.5" fill="#3B4656"/><rect x="78" y="69" width="84" height="2.5" fill="#3B4656"/>
-      <rect x="96" y="36" width="70" height="26" rx="10" fill="#fff"/><rect x="96" y="54" width="70" height="5" fill="#E4572E"/><rect x="104" y="42" width="40" height="8" rx="2" fill="#0B1F3A"/><path d="M166 40 q14 6 14 22 h-14z" fill="#0B1F3A"/>`,
-    bridge: `${sky}<rect y="118" width="240" height="32" fill="#7FA6C9"/><rect x="0" y="58" width="240" height="12" fill="#A2AAB4"/><rect x="0" y="54" width="240" height="5" fill="#3B4656"/>
-      ${[40, 120, 200].map(x => `<rect x="${x - 7}" y="70" width="14" height="58" fill="#cfd5dd"/><rect x="${x - 13}" y="66" width="26" height="7" fill="#8f9aa6"/>`).join('')}
-      <path d="M0 70 Q40 96 80 70 Q120 96 160 70 Q200 96 240 70" fill="none" stroke="#8f9aa6" stroke-width="3"/>
-      <rect x="150" y="40" width="40" height="16" rx="3" fill="#E4572E"/><circle cx="160" cy="56" r="4" fill="#0B1F3A"/><circle cx="182" cy="56" r="4" fill="#0B1F3A"/>
-      <path d="M0 128 q30 -6 60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-opacity=".6" fill="none"/>`
-  };
-  return `<svg viewBox="0 0 240 150" role="img" aria-hidden="true">${A[k]}</svg>`;
-}
+const SHOTS = ['awan-bridge.jpg', 'awan-excavation.jpg', 'awan-survey.jpg', 'awan-rebar.jpg', 'awan-mountain-road.jpg'];
+const IMG = 'https://yccuezfhtuikifryunbo.supabase.co/storage/v1/object/public/site/';
 function vLogin(){
-  return `<div class="lwrap"><div class="card login"><h3>تسجيل الدخول</h3><div class="grid" style="grid-template-columns:1fr">
-    <label>البريد الإلكتروني<input id="l_email" type="email" autocomplete="username"></label>
-    <label>كلمة المرور<input id="l_pass" type="password" autocomplete="current-password"></label></div>
-    <div class="row" style="margin-top:14px"><button class="btn amber" data-act="login">دخول</button><button class="btn ghost" data-act="forgot">نسيت كلمة المرور؟</button></div>
-    <p class="meta" style="margin:12px 0 0">تُنشأ الحسابات من قِبل مدير النظام فقط. إن لم يكن لديك حساب، يُرجى التواصل مع المدير.</p></div>
-  <div class="hero"><h2>نُنفّذ مشروعات الطرق والبنية التحتية بدقة والتزام</h2>
-    <p class="lead">نظام إدارة متكامل لمتابعة المشروعات والحسابات والتقارير اليومية للمواقع.</p>
-    <div class="works">${WORKS.map(([t, s, k]) => `<div class="work">${art(k)}<div><b>${t}</b><span>${s}</span></div></div>`).join('')}</div></div></div>`;
+  const logo = document.getElementById('awanLogo').innerHTML;
+  return `<div class="auth">
+  <div class="auth-bg">${SHOTS.slice(0, 3).map((f, i) => `<div class="slide" style="background-image:url('${IMG + f}');animation-delay:${i * 6}s"></div>`).join('')}<div class="auth-shade"></div></div>
+  <div class="auth-in">
+    <section class="auth-brand">
+      <div class="auth-mark">
+        <svg class="auth-logo" viewBox="0 0 100 100" aria-label="شعار أوان">${logo}</svg>
+        <span class="auth-sep"></span>
+        <div class="auth-ar"><b>أوان</b><span>للمقاولات العامة</span></div>
+      </div>
+      <div class="auth-en"><b>AWAN</b><span>GENERAL CONTRACTING</span></div>
+      <i class="auth-line"></i>
+      <p class="auth-tag">نُنفّذ مشروعات الطرق والبنية التحتية بدقة والتزام</p>
+      <p class="auth-tag-en">Delivering roads and infrastructure with precision and commitment</p>
+    </section>
+    <section class="auth-card login">
+      <div class="auth-card-head"><b>تسجيل الدخول</b><span>Sign in</span></div>
+      <p class="auth-card-sub">نظام إدارة المشروعات والحسابات والتقارير اليومية<br><span>Projects, Accounts &amp; Daily Reports System</span></p>
+      <label>البريد الإلكتروني <em>Email</em><input id="l_email" type="email" autocomplete="username" placeholder="name@example.com"></label>
+      <label>كلمة المرور <em>Password</em><input id="l_pass" type="password" autocomplete="current-password"></label>
+      <button class="btn amber auth-go" data-act="login">دخول <span>Sign in</span></button>
+      <button class="auth-forgot" data-act="forgot">نسيت كلمة المرور؟ <span>Forgot password?</span></button>
+      <p class="auth-note">تُنشأ الحسابات من قِبل مدير النظام فقط.<br><span>Accounts are created by the system administrator only.</span></p>
+    </section>
+  </div>
+  <div class="auth-works">${SHOTS.map(f => `<div class="auth-work"><img src="${IMG + f}" alt="" loading="lazy"></div>`).join('')}</div>
+  <footer class="auth-foot"><span>© ${new Date().getFullYear()} أوان للمقاولات العامة</span><span>Awan General Contracting</span></footer>
+</div>`;
 }
 function vSetPassword(){
   return `<div class="card login" style="max-width:420px;margin:30px auto"><h3>اختيار كلمة المرور</h3><div class="grid" style="grid-template-columns:1fr">
@@ -797,6 +819,7 @@ function render(){
   else if (mode === 'password') html = vSetPassword();
   else if (mode === 'loading') html = `<div class="card empty"><b>جارٍ التحميل…</b></div>`;
   else html = (readOnly ? '<div class="note">لديك صلاحية عرض فقط.</div>' : '') + ({dash: vDash, projects: vProjects, accounts: vAccounts, reports: vReports, users: vUsers}[view] || vDash)();
+  document.body.classList.toggle('authmode', mode === 'login');
   app.innerHTML = html;
   Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el && !el.dataset.change) el.value = keep[id]; });
   if (focus) { const f = document.getElementById(focus); if (f) f.focus(); }
@@ -1315,6 +1338,7 @@ document.addEventListener('click', async e => {
       needPassword = false; history.replaceState(null, '', location.pathname); toast('تم حفظ كلمة المرور'); start(); break;
     }
     case 'logout': await sb.auth.signOut(); break;
+    case 'resyncReports': { b.disabled = true; toast('جارٍ تحديث التقارير…'); const ok = await syncReports(true); b.disabled = false; toast(ok ? 'تم تحديث التقارير' : 'تعذّر التحديث حاليًا، حاول لاحقًا'); break; }
     case 'go': go(id); break;
     case 'newProject': projForm = 'new'; curProject = null; go('projects'); break;
     case 'editProject': projForm = id; go('projects'); break;
