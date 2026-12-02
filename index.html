@@ -211,9 +211,29 @@ async function loadEntries(){
   S.entries = all.map(entFromDb);
 }
 async function loadReports(){
-  const {data, error} = await sb.from('site_reports').select('id,stamp,subject,items,created_at').order('created_at', {ascending: false}).limit(300);
+  const {data, error} = await sb.from('site_reports').select('id,day,stamp,subject,items,created_at').order('day', {ascending: false, nullsFirst: false}).order('created_at', {ascending: false}).limit(300);
   if (!error) S.reports = data || [];
 }
+let syncing = false;
+async function syncReports(){
+  if (syncing || !session) return; syncing = true;
+  try {
+    const {data: cfg} = await sb.from('site_config').select('key,value');
+    const c = Object.fromEntries((cfg || []).map(r => [r.key, r.value]));
+    if (!c.reports_feed || !c.reports_token) return;
+    const since = S.reports.map(r => r.day).filter(Boolean).sort().pop() || '0000-00-00';
+    const res = await fetch(c.reports_feed + '?token=' + encodeURIComponent(c.reports_token) + '&since=' + encodeURIComponent(since));
+    const j = await res.json();
+    if (!j || !Array.isArray(j.reports)) return;
+    for (const r of j.reports) {
+      const {error} = await sb.rpc('push_site_report', {p_day: r.day, p_stamp: r.stamp, p_subject: r.subject, p_html: r.html, p_items: r.items});
+      if (!error) { const old = S.reports.find(x => x.day === r.day); if (old) delete reportHtml[old.id]; }
+    }
+    await loadReports(); render();
+  } catch(e){ console.warn('sync reports', e); }
+  finally { syncing = false; }
+}
+setInterval(() => { syncReports(); }, 10 * 60 * 1000);
 async function loadProfiles(){ const {data, error} = await sb.from('profiles').select('*').order('created_at', {ascending: true}); if (!error) profiles = data || []; }
 const denied = e => e && (e.code === '42501' || /row-level security|permission/i.test(e.message || ''));
 async function write(fn){
@@ -941,7 +961,7 @@ async function start(){
   try {
     const {data: p} = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
     profile = p; readOnly = !p || p.role === 'viewer';
-    await Promise.all([loadProjects(), loadEntries(), loadReports()]);
+    await Promise.all([loadProjects(), loadEntries(), loadReports()]); syncReports();
     if (p && p.role === 'admin') await loadProfiles();
     mode = 'db'; setNote('متصل · كل الفريق يرى البيانات نفسها لحظيًا'); startLive();
   } catch(e){ mode = 'db'; setNote('تعذّر الوصول إلى البيانات، تأكد من الاتصال بالإنترنت'); }
