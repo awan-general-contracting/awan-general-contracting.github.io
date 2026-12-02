@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0B1F3A; --muted:#555555; --line:#DEDCD5; --bg:#F6F5F1; --card:#fff; --grey:#A2AAB4;
+  --ink:#0B1F3A; --muted:#5b6270; --line:#DEDCD5; --bg:#F6F5F1; --card:#fff; --grey:#A2AAB4;
   --navy:#0B1F3A; --amber:#E4572E; --amber-soft:#FCE9E3; --green:#1f7a55; --green-soft:#e3f1ea;
   --red:#c2410c; --red-soft:#fdeee6; --r:12px;
 }
@@ -17,60 +17,60 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',system-ui,sans-serif;font-size:15px;line-height:1.6}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 .top{background:var(--navy);color:#fff;padding:14px 20px 0;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:12px;max-width:1150px;margin:0 auto}
+.top.solo{padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;max-width:1250px;margin:0 auto}
 .logo{width:46px;height:46px;flex:none;display:block}
 .divider{width:1px;height:40px;background:#3a4a63}
 .brand h1{margin:0;font-size:20px;font-weight:700;line-height:1.3}
 .brand h1 small{font-size:13px;font-weight:500;color:#E4E7EC;margin-inline-start:6px}
 .sub{margin:0;font-size:12.5px;opacity:.75}
-nav{display:flex;gap:4px;max-width:1150px;margin:12px auto 0;overflow-x:auto}
-nav button{background:none;border:0;color:#cfd5e3;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
-nav button.on{background:var(--bg);color:var(--navy);box-shadow:inset 0 3px 0 var(--amber)}
-main{max-width:1150px;margin:0 auto;padding:22px 20px 60px}
-h2{font-size:21px;margin:0 0 4px;font-weight:800}
-h3{font-size:16px;margin:0 0 12px;font-weight:700}
+nav#tabs{display:flex;gap:4px;max-width:1250px;margin:12px auto 0;overflow-x:auto}
+nav#tabs button{background:none;border:0;color:#cfd5e3;padding:10px 16px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;white-space:nowrap}
+nav#tabs button.on{background:var(--bg);color:var(--navy);box-shadow:inset 0 3px 0 var(--amber)}
+main{max-width:1250px;margin:0 auto;padding:22px 20px 70px}
+h2{font-size:21px;margin:0 0 4px;font-weight:700}
+h3{font-size:16px;margin:0 0 12px;font-weight:700;color:var(--navy)}
+h3::before{content:"";display:inline-block;width:4px;height:14px;background:var(--amber);border-radius:2px;margin-inline-end:8px;vertical-align:-1px}
 .lead{color:var(--muted);margin:0 0 18px}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .spread{justify-content:space-between}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
-.kpi b{display:block;font-size:24px;font-weight:600;color:var(--navy);font-family:'Sora',sans-serif}
+.kpi b{display:block;font-size:22px;font-weight:600;color:var(--navy);font-family:'Sora',sans-serif}
 .kpi span{color:var(--muted);font-size:13px}
-.kpi.hl{background:var(--amber-soft);border-color:#f5c4b5}
-.kpi.hl b{color:var(--amber)}
+.kpi.hl{background:var(--amber-soft);border-color:#f5c4b5}.kpi.hl b{color:var(--amber)}
+.kpi.good b{color:var(--green)}.kpi.bad b{color:var(--red)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:16px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{text-align:right;background:var(--navy);color:#fff;font-weight:600;font-size:12.5px;padding:9px 10px;white-space:nowrap}
 .tbl thead th:first-child{border-start-start-radius:8px}.tbl thead th:last-child{border-start-end-radius:8px}
-.tbl tbody tr:nth-child(even) td{background:var(--bg)}
-.tbl td{padding:9px 10px;border-bottom:1px solid #f0eee8;vertical-align:middle}
-.tbl tr.click{cursor:pointer}
-.tbl tr.click:hover td{background:#faf8f2}
-.tbl tfoot td{font-weight:700;border-top:2px solid var(--amber);border-bottom:0}
+.tbl tbody tr:nth-child(even) td{background:#F6F5F1}
+.tbl td{padding:8px 10px;border-bottom:1px solid #f0eee8;vertical-align:middle}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:#fdf6f2}
+.tbl tfoot td{font-weight:700;border-top:2px solid var(--amber);border-bottom:0;background:#fff}
+.tbl td.neg{color:var(--red)}
 .n{font-family:'Sora',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scroll{overflow-x:auto}
-.bar{height:8px;background:#eceae3;border-radius:99px;overflow:hidden;min-width:90px}
+.bar{height:8px;background:#eceae3;border-radius:99px;overflow:hidden;min-width:80px}
 .bar i{display:block;height:100%;background:var(--amber);border-radius:99px}
 .pct{font-size:12.5px;color:var(--muted)}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
-.b-act{background:var(--amber-soft);color:#b33c17}
-.b-done{background:var(--green-soft);color:var(--green)}
-.b-sub{background:#eef0f6;color:var(--navy)}
-.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer}
+.b-act{background:var(--amber-soft);color:#b33c17}.b-done{background:var(--green-soft);color:var(--green)}.b-sub{background:#eef0f6;color:var(--navy)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700;cursor:pointer;white-space:nowrap}
 .btn:hover{filter:brightness(1.12)}
-.btn.amber{background:var(--amber);color:#fff}
+.btn.amber{background:var(--amber)}
 .btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--line)}
 .btn.danger{background:transparent;color:var(--red);border:1px solid #f3c9b3}
 .btn.danger.armed{background:var(--red);color:#fff}
-.btn.sm{padding:4px 12px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.btn.sm{padding:3px 11px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 label{display:block;font-size:13px;font-weight:600;color:var(--muted)}
 label input,label select,label textarea{display:block;width:100%;margin-top:4px}
 input,select,textarea{border:1px solid #d8d4c8;border-radius:9px;padding:8px 10px;background:#fff}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);border-color:transparent}
 textarea{min-height:70px;resize:vertical}
 .span2{grid-column:1/-1}
-.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;transition:.15s}
 .pcard:hover{border-color:var(--amber);transform:translateY(-1px)}
 .pcard h4{margin:0 0 2px;font-size:16px}
@@ -78,524 +78,851 @@ textarea{min-height:70px;resize:vertical}
 .empty{text-align:center;padding:36px 16px;color:var(--muted)}
 .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
 .back{background:none;border:0;color:var(--navy);font-weight:700;cursor:pointer;padding:0;margin-bottom:10px}
-.entry{border-right:4px solid var(--amber);background:var(--card);border-radius:10px;padding:12px 16px;margin-bottom:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
-.entry .head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
-.entry p{margin:6px 0 0;white-space:pre-wrap}
-.sumbox{background:var(--amber-soft);border-radius:10px;padding:12px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
-.sumbox div span{display:block;font-size:12.5px;color:var(--muted)}
-.sumbox div b{font-size:17px}
 .note{background:#eef0f6;color:var(--navy);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
-.qty{width:110px}
+.hint{font-size:13px;color:var(--muted);background:#faf9f6;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin-top:12px}
 .userbox{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#E4E7EC}
 .userbox button{background:transparent;border:1px solid #3a4a63;color:#fff;border-radius:8px;padding:3px 12px;cursor:pointer}
-.login{max-width:420px;margin:40px auto}
-.login input{direction:ltr;text-align:left}
-nav[hidden]{display:none}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+nav[hidden],#tabs[hidden]{display:none}
+.acc > div{min-width:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:30}
 .toast.show{opacity:1}
-.detail > td{background:#fff !important;padding:12px}
-h3{color:var(--navy)}
-h3::before{content:"";display:inline-block;width:4px;height:14px;background:var(--amber);border-radius:2px;margin-inline-end:8px;vertical-align:-1px}
-@media (max-width:600px){main{padding:16px 12px 50px}.top{padding:12px 12px 0}h2{font-size:19px}.kpi b{font-size:20px}}
+/* info grid */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px 18px}
+.info div{padding:8px 0;border-bottom:1px solid #f0eee8}
+.info span{display:block;font-size:12.5px;color:var(--muted)}
+.info b{font-weight:600}
+/* accounts layout */
+.acc{display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+.side{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px;position:sticky;top:130px}
+.side .grp{font-size:11.5px;color:var(--grey);font-weight:700;padding:10px 10px 4px}
+.side button{display:block;width:100%;text-align:right;background:none;border:0;padding:7px 10px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--ink)}
+.side button:hover{background:#f4f2ec}
+.side button.on{background:var(--navy);color:#fff}
+.formcard{background:#fcfbf8;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.formcard.edit{border-color:var(--amber);background:var(--amber-soft)}
+.actions{white-space:nowrap}
+.actions .btn{margin-inline-start:4px}
+/* reports */
+.rep{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-right:4px solid var(--amber);background:#fff;border-radius:10px;padding:10px 14px;margin-bottom:8px;cursor:pointer}
+.rep:hover{background:#fdf6f2}
+.rep.on{border-color:var(--amber)}
+.frame{width:100%;height:78vh;border:1px solid var(--line);border-radius:10px;background:#fff}
+/* export side tab */
+.xls{position:fixed;left:0;top:46%;z-index:8;background:#1f7a55;color:#fff;border:0;border-radius:0 12px 12px 0;padding:14px 9px;cursor:pointer;writing-mode:vertical-rl;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(11,31,58,.25);display:flex;align-items:center;gap:8px}
+.xls svg{transform:rotate(90deg)}
+.xls:hover{padding-left:14px}
+.xls[hidden]{display:none}
+/* login */
+.lwrap{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:28px;align-items:start;max-width:1250px;margin:10px auto 0}
+.login{margin:0}
+.login input{direction:ltr;text-align:left}
+.hero h2{font-size:26px;line-height:1.4;margin-bottom:6px}
+.hero .lead{font-size:15px}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.work{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.work svg{display:block;width:100%;height:auto}
+.work div{padding:8px 12px 10px}
+.work b{display:block;font-size:14.5px}
+.work span{font-size:12.5px;color:var(--muted)}
+@media (max-width:980px){.lwrap{grid-template-columns:1fr}.works{grid-template-columns:repeat(2,1fr)}.acc{grid-template-columns:1fr}.side{position:static;display:flex;flex-wrap:wrap;gap:4px}.side .grp{width:100%}.side button{width:auto;background:#f4f2ec}}
+@media (max-width:600px){main{padding:16px 12px 60px}.top{padding:12px 12px 0}h2{font-size:19px}.kpi b{font-size:19px}.works{grid-template-columns:1fr 1fr;gap:8px}.hero h2{font-size:21px}.xls{padding:10px 7px;font-size:12.5px}}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top" id="top">
   <div class="brand">
     <svg class="logo" id="awanLogo" viewBox="0 0 100 100" aria-label="شعار أوان"></svg>
     <span class="divider"></span>
-    <div><h1>أوان <small>للمقاولات العامة</small></h1><p class="sub" id="syncNote">جاري التحميل…</p></div>
+    <div><h1>أوان <small>للمقاولات العامة</small></h1><p class="sub" id="syncNote">جارٍ التحميل…</p></div>
     <div class="userbox" id="userBox"></div>
   </div>
-  <nav id="tabs">
+  <nav id="tabs" hidden>
     <button data-view="dash" class="on">لوحة التحكم</button>
     <button data-view="projects">المشاريع</button>
-    <button data-view="daily">يومية الموقع</button>
-    <button data-view="claims">المستخلصات</button>
+    <button data-view="accounts">الحسابات</button>
+    <button data-view="reports">التقرير اليومي</button>
     <button data-view="users" id="usersTab" hidden>المستخدمين</button>
   </nav>
 </header>
 <main id="app"></main>
+<button class="xls" id="xlsBtn" data-act="exportXlsx" hidden title="تصدير بيانات المشروع إلى ملف Excel">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+  تصدير إلى Excel
+</button>
 <div class="toast" id="toast"></div>
 
 <script>
-// Supabase settings: Project Settings > API Keys
-// The anon key is meant to be public; the database rules protect the data.
 window.AWAN_CONFIG = {
   url: "https://yccuezfhtuikifryunbo.supabase.co",
-  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InljY3VlemZodHVpa2lmcnl1bmJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjQ2MTYsImV4cCI6MjExMTgwMDYxNn0.fTNzUsJ7My4jxKGiIcWAGoYEZm1Z263YZVJwv6V9OUw"
+  anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InljY3VlemZodHVpa2lmcnl1bmJvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjQ2MTYsImV4cCI6MjExMTgwMDYxNn0.fTNzUsJ7My4jxKGiIcWAGoYEZm1Z263YZVJwv6V9OUw",
+  formUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc_QLNuCpRuPRhjXx_u38BYdNaRZ-R2FOtETP19HAhQA7uCgA/viewform"
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
-const COLS = ['projects','boq','dailies','claims'];
-const S = {projects:[], boq:[], dailies:[], claims:[]};
-let view = 'dash', curProject = null, mode = 'loading', dbRef = null, readOnly = false;
-let showProjectForm = false, showClaimForm = false, openClaim = null;
-let dailyProject = '', claimProject = '';
-
-/* ---------- helpers ---------- */
+/* ================= helpers ================= */
 const $ = s => document.querySelector(s);
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
 const money = v => num(v).toLocaleString('en-US', {maximumFractionDigits: 2});
 const qfmt = v => num(v).toLocaleString('en-US', {maximumFractionDigits: 3});
+const pctf = v => (v == null || !isFinite(v)) ? '—' : (v * 100).toFixed(1) + '%';
 const sum = (arr, f) => arr.reduce((s, x) => s + num(f(x)), 0);
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const val = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
-
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2600);
-}
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const parseIso = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const st = v => { if (v === '' || v == null) return ''; const n = Math.round(num(v)); return Math.floor(n / 1000) + '+' + String(n % 1000).padStart(3, '0'); };
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const monthName = s => { const d = parseIso(s); return MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800); }
 function setNote(t){ $('#syncNote').textContent = t; }
 
-/* ---------- storage (Supabase) ---------- */
+/* ================= state ================= */
+const S = {projects: [], entries: [], reports: []};
+let view = 'dash', mode = 'loading', readOnly = false;
+let curProject = null, projForm = null;          // projForm: null | 'new' | projectId (edit)
+let accProject = '', accPage = 'dash', editId = null, closeStart = '';
+let openReport = null, reportHtml = {};
+
+/* ================= Supabase ================= */
 const CFG = window.AWAN_CONFIG || {};
-const configured = !!(CFG.url && CFG.anonKey && !/YOUR_/.test(CFG.url + CFG.anonKey));
-const sb = configured && window.supabase ? window.supabase.createClient(CFG.url, CFG.anonKey) : null;
+const sb = window.supabase ? window.supabase.createClient(CFG.url, CFG.anonKey) : null;
 let session = null, profile = null, profiles = [], channel = null;
 let needPassword = /type=(invite|recovery)/.test(location.hash);
-const ROLES = {admin: 'مدير', member: 'عضو (يضيف ويعدل)', viewer: 'مشاهدة فقط'};
-const MAP = {
-  projects: {name:'name', client:'client', location:'location', value:'value', start:'start_date', end:'end_date', status:'status', created:'created'},
-  boq:      {projectId:'project_id', code:'code', desc:'description', unit:'unit', qty:'qty', rate:'rate', created:'created'},
-  dailies:  {projectId:'project_id', date:'entry_date', workers:'workers', equip:'equip', cost:'cost', work:'work', notes:'notes', created:'created'},
-  claims:   {projectId:'project_id', type:'type', sub:'sub', no:'no', date:'claim_date', period:'period', lines:'lines', cum:'cum', prev:'prev',
-             current:'current_value', retPct:'ret_pct', retention:'retention', net:'net', created:'created'}
-};
-const DATES = new Set(['start_date', 'end_date', 'entry_date', 'claim_date']);
-function toDb(col, o){
-  const m = MAP[col], r = {};
-  Object.keys(o).forEach(k => { if (!m[k]) return; let v = o[k]; if ((DATES.has(m[k]) || k === 'workers') && (v === '' || v == null)) v = null; r[m[k]] = v; });
-  return r;
+const ROLES = {admin: 'مدير', member: 'عضو (يضيف ويعدّل)', viewer: 'مشاهدة فقط'};
+
+const projFromDb = r => ({id: r.id, name: r.name || '', client: r.client || '', location: r.location || '', value: r.value, start: r.start_date || '', end: r.end_date || '', status: r.status || 'active', created: r.created, info: r.info || {}});
+const projToDb = p => ({name: p.name, client: p.client, location: p.location, value: num(p.value), start_date: p.start || null, end_date: p.end || null, status: p.status || 'active', info: p.info || {}});
+const entFromDb = r => Object.assign({}, r.data || {}, {id: r.id, projectId: r.project_id, kind: r.kind, date: r.entry_date || '', created: r.created});
+
+async function loadProjects(){
+  const {data, error} = await sb.from('projects').select('*').order('created', {ascending: true});
+  if (error) throw error; S.projects = (data || []).map(projFromDb);
 }
-function fromDb(col, row){
-  const m = MAP[col], r = {id: row.id};
-  Object.keys(m).forEach(k => r[k] = row[m[k]] == null ? '' : row[m[k]]);
-  return r;
+async function loadEntries(){
+  let all = [], from = 0;
+  for (;;){
+    const {data, error} = await sb.from('entries').select('*').order('created', {ascending: true}).range(from, from + 999);
+    if (error) throw error; all = all.concat(data || []);
+    if (!data || data.length < 1000) break; from += 1000;
+  }
+  S.entries = all.map(entFromDb);
 }
-async function reload(col){
-  const {data, error} = await sb.from(col).select('*').order('created', {ascending: true});
-  if (error) throw error;
-  S[col] = (data || []).map(r => fromDb(col, r));
+async function loadReports(){
+  const {data, error} = await sb.from('site_reports').select('id,stamp,subject,items,created_at').order('created_at', {ascending: false}).limit(300);
+  if (!error) S.reports = data || [];
 }
-const loadAll = () => Promise.all(COLS.map(reload));
-async function loadProfiles(){
-  const {data, error} = await sb.from('profiles').select('*').order('created_at', {ascending: true});
-  if (!error) profiles = data || [];
-}
+async function loadProfiles(){ const {data, error} = await sb.from('profiles').select('*').order('created_at', {ascending: true}); if (!error) profiles = data || []; }
 const denied = e => e && (e.code === '42501' || /row-level security|permission/i.test(e.message || ''));
 async function write(fn){
-  try { await fn(); render(); }
-  catch(e){ toast(denied(e) ? 'مش مسموح لك تعدل البيانات' : 'حصلت مشكلة في الحفظ، اتأكد من الإنترنت وجرّب تاني'); }
+  try { await fn(); render(); return true; }
+  catch(e){ toast(denied(e) ? 'ليس لديك صلاحية التعديل' : 'تعذّر الحفظ، تأكد من الاتصال بالإنترنت وحاول مرة أخرى'); return false; }
 }
-function add(col, data){
-  return write(async () => { const {error} = await sb.from(col).insert(toDb(col, data)); if (error) throw error; await reload(col); });
+function entToDb(kind, pid, o){
+  const data = Object.assign({}, o); delete data.date;
+  return {project_id: pid, kind, entry_date: o.date || null, data};
 }
-function upd(col, id, data){
-  return write(async () => { const {error} = await sb.from(col).update(toDb(col, data)).eq('id', id); if (error) throw error; await reload(col); });
-}
-function del(col, id){
-  return write(async () => { const {error} = await sb.from(col).delete().eq('id', id); if (error) throw error; await reload(col); });
-}
+const addEntry = (kind, pid, o) => write(async () => { const {error} = await sb.from('entries').insert(Object.assign(entToDb(kind, pid, o), {created: Date.now()})); if (error) throw error; await loadEntries(); });
+const updEntry = (id, kind, pid, o) => write(async () => { const {error} = await sb.from('entries').update(entToDb(kind, pid, o)).eq('id', id); if (error) throw error; await loadEntries(); });
+const delEntry = id => write(async () => { const {error} = await sb.from('entries').delete().eq('id', id); if (error) throw error; await loadEntries(); });
+
 const liveTimers = {};
 function startLive(){
   if (channel) return;
   channel = sb.channel('awan-live').on('postgres_changes', {event: '*', schema: 'public'}, pl => {
-    const t = pl.table; if (!COLS.includes(t)) return;
-    clearTimeout(liveTimers[t]);
-    liveTimers[t] = setTimeout(async () => { try { await reload(t); render(); } catch(e){} }, 300);
+    const fn = {projects: loadProjects, entries: loadEntries, site_reports: loadReports}[pl.table]; if (!fn) return;
+    clearTimeout(liveTimers[pl.table]);
+    liveTimers[pl.table] = setTimeout(async () => { try { await fn(); render(); } catch(e){} }, 400);
   }).subscribe();
 }
 function stopLive(){ if (channel) { sb.removeChannel(channel); channel = null; } }
 
-/* ---------- domain ---------- */
+/* ================= projects ================= */
 const proj = id => S.projects.find(p => p.id === id);
 const projectsSorted = () => S.projects.slice().sort((a, b) => (a.status === 'done') - (b.status === 'done') || String(b.start || '').localeCompare(String(a.start || '')));
-const boqOf = pid => S.boq.filter(b => b.projectId === pid).sort((a, b) => String(a.code || '').localeCompare(String(b.code || ''), 'en', {numeric: true}) || num(a.created) - num(b.created));
-function claimsOf(pid, type, sub){
-  return S.claims.filter(c => c.projectId === pid && (!type || c.type === type) && (type !== 'sub' || (c.sub || '') === (sub || '')))
-    .sort((a, b) => num(a.no) - num(b.no) || String(a.date).localeCompare(String(b.date)));
-}
-const lastOf = (pid, type, sub) => { const cs = claimsOf(pid, type, sub); return cs[cs.length - 1] || null; };
-const cumOf = c => sum(c.lines || [], l => num(l.qty) * num(l.rate));
-const boqTotal = pid => sum(boqOf(pid), b => num(b.qty) * num(b.rate));
-const contractValue = p => num(p.value) || boqTotal(p.id);
-const clientCum = pid => { const c = lastOf(pid, 'client'); return c ? num(c.cum) : 0; };
-function progress(p){ const v = contractValue(p); return v ? Math.min(100, clientCum(p.id) / v * 100) : 0; }
-function prevQty(pid, type, sub, boqId){
-  const c = lastOf(pid, type, sub); if (!c) return 0;
-  const l = (c.lines || []).find(x => x.boqId === boqId); return l ? num(l.qty) : 0;
-}
-const statusBadge = p => p.status === 'done' ? '<span class="badge b-done">منتهي</span>' : '<span class="badge b-act">جاري</span>';
-const bar = pct => `<div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${pct.toFixed(1)}%"></i></div><span class="pct n">${pct.toFixed(0)}%</span></div>`;
-function projectOptions(selected){
-  return projectsSorted().map(p => `<option value="${esc(p.id)}" ${p.id === selected ? 'selected' : ''}>${esc(p.name)}${p.status === 'done' ? ' (منتهي)' : ''}</option>`).join('');
-}
-function defaultProject(cur){
-  if (cur && proj(cur)) return cur;
-  if (curProject && proj(curProject)) return curProject;
-  const a = projectsSorted()[0]; return a ? a.id : '';
-}
-function noProjects(){
-  return `<div class="card empty"><b>لسه مفيش مشاريع</b>ابدأ بإضافة أول مشروع من صفحة المشاريع.<div style="margin-top:14px"><button class="btn amber" data-act="goNewProject">إضافة مشروع</button></div></div>`;
+const statusBadge = p => p.status === 'done' ? '<span class="badge b-done">منتهي</span>' : '<span class="badge b-act">جارٍ</span>';
+const bar = pct => { const p = Math.max(0, Math.min(100, pct || 0)); return `<div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${p.toFixed(1)}%"></i></div><span class="pct n">${p.toFixed(0)}%</span></div>`; };
+const projectOptions = sel => projectsSorted().map(p => `<option value="${esc(p.id)}" ${p.id === sel ? 'selected' : ''}>${esc(p.name)}${p.status === 'done' ? ' (منتهي)' : ''}</option>`).join('');
+function pickProject(cur){ if (cur && proj(cur)) return cur; if (curProject && proj(curProject)) return curProject; const a = projectsSorted()[0]; return a ? a.id : ''; }
+const WORK_TYPES = ['طرق سريعة', 'حفر وردم', 'بنية تحتية', 'ميول طرق', 'ميول قطارات', 'كباري وأعمال صناعية', 'أخرى'];
+const INFO_FIELDS = [
+  ['contractNo', 'رقم العقد / أمر الإسناد', 'text'], ['workType', 'نوع الأعمال', 'type'], ['mainContractor', 'المقاول الرئيسي', 'text'],
+  ['consultant', 'الاستشاري', 'text'], ['fromSt', 'من محطة (بالمتر)', 'num'], ['toSt', 'إلى محطة (بالمتر)', 'num'],
+  ['engineer', 'مهندس الموقع', 'text'], ['phone', 'رقم التواصل', 'text'], ['retention', 'نسبة المحتجز (%)', 'num']
+];
+function noProjects(){ return `<div class="card empty"><b>لا توجد مشاريع بعد</b>ابدأ بإضافة أول مشروع.<div style="margin-top:14px"><button class="btn amber" data-act="newProject">+ مشروع جديد</button></div></div>`; }
+
+/* ================= accounts model (same structure as the Excel workbook) ================= */
+const PAY_CATS = {contractor: 'مقاولين من الباطن', supplier: 'توريد خرسانة', worker: 'عمالة يومية', survey: 'المساح', equipment: 'معدات', employee: 'رواتب الموظفين'};
+const CATS = [['contractor', 'مقاولين من الباطن'], ['supplier', 'توريد خرسانة'], ['worker', 'عمالة يومية'], ['survey', 'المساح'], ['equipment', 'معدات'], ['employee', 'رواتب الموظفين'], ['gift', 'مراضيات ومجاملات']];
+// field: [key, label, type, options]
+const KD = {
+  contractor: {t: 'مقاول', f: [['name','اسم المقاول','text',{req:1}], ['item','البند / نوع العمل','text'], ['unit','الوحدة','text',{ph:'م2'}], ['qty','الكمية التعاقدية','num'], ['price','سعر الوحدة (ج)','num'], ['notes','ملاحظات','text']]},
+  cwork:      {t: 'عمل منفذ', f: [['date','التاريخ','date'], ['contractor','المقاول','ref:contractor',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['qty','الكمية المنفذة','num',{req:1}], ['notes','ملاحظات','text']]},
+  supplier:   {t: 'مورد', f: [['name','المورد','text',{req:1}], ['grade','البند / الرتبة','text',{ph:'C25/30'}], ['unit','الوحدة','text',{ph:'م2'}], ['price','سعر المتر المسطح (ج/م2)','num'], ['notes','ملاحظات','text']]},
+  concrete:   {t: 'توريدة', f: [['date','التاريخ','date'], ['supplier','المورد','ref:supplier',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['area','المساحة الموردة (م2)','num',{req:1}], ['ref','رقم الإذن / ملاحظات','text']]},
+  worker:     {t: 'عامل', f: [['name','اسم العامل','text',{req:1}], ['trade','المهنة','text'], ['daily','اليومية (ج)','num'], ['notes','ملاحظات','text']]},
+  wday:       {t: 'يومية عامل', f: [['date','التاريخ','date'], ['worker','العامل','ref:worker',{req:1}], ['days','عدد الأيام','num',{def:1,hint:'1 = يوم كامل، 0.5 = نصف يوم'}], ['extra','إضافي / مكافأة (ج)','num'], ['notes','الموقع / ملاحظات','text']]},
+  survey:     {t: 'يومية مساح', f: [['date','التاريخ','date'], ['surveyor','المساح','list:surveyor',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['days','عدد الأيام','num',{def:1}], ['daily','اليومية (ج)','num'], ['extra','إضافي (ج)','num'], ['notes','ملاحظات','text']]},
+  equipment:  {t: 'معدة', f: [['name','اسم المعدة','text',{req:1}], ['owner','المالك / المورد','text'], ['unit','الوحدة','opt',{o:['يوم','ساعة','رحلة','شهر']}], ['price','السعر (ج)','num'], ['notes','ملاحظات','text']]},
+  eday:       {t: 'يومية معدة', f: [['date','التاريخ','date'], ['equipment','المعدة','ref:equipment',{req:1}], ['qty','الكمية','num',{req:1}], ['extra','وقود / مصاريف إضافية (ج)','num'], ['notes','الموقع / ملاحظات','text']]},
+  gift:       {t: 'بند مراضيات', f: [['date','التاريخ','date'], ['item','البند','text',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['days','عدد الأيام','num',{def:1}], ['amount','المبلغ (ج)','num'], ['extra','إضافي (ج)','num'], ['notes','ملاحظات','text']]},
+  employee:   {t: 'موظف', f: [['name','اسم الموظف','text',{req:1}], ['job','الوظيفة','text'], ['salary','المرتب الشهري (ج)','num'], ['notes','ملاحظات','text']]},
+  salary:     {t: 'مرتب شهر', f: [['date','الشهر','month',{req:1}], ['employee','الموظف','ref:employee',{req:1}], ['bonus','حوافز / بدلات (ج)','num'], ['deduct','خصومات / غياب (ج)','num'], ['notes','ملاحظات','text']]},
+  pay:        {t: 'دفعة', f: [['name','الاسم','payname',{req:1}], ['date','التاريخ','date',{req:1}], ['amount','المبلغ (ج)','num',{req:1}], ['stmt','البيان','text',{ph:'دفعة / سلفة'}], ['notes','ملاحظات','text']]},
+  mclaim:     {t: 'مستخلص', f: [['no','رقم المستخلص','num',{req:1}], ['date','التاريخ','date'], ['cum','قيمة الأعمال المنفذة التراكمية (ج)','num',{req:1}], ['received','المبلغ المستلم فعليًا (ج)','num'], ['notes','ملاحظات','text']]}
+};
+
+function calc(pid){
+  const p = proj(pid) || {};
+  const E = k => S.entries.filter(e => e.projectId === pid && e.kind === k);
+  const pays = E('pay');
+  const paidOf = (cat, name) => sum(pays.filter(x => x.cat === cat && x.name === name), x => x.amount);
+  const by = (list, key) => { const m = {}; list.forEach(x => { m[x[key]] = x; }); return m; };
+  const R = {p, pays};
+  // contractors
+  const cons = E('contractor'), conBy = by(cons, 'name');
+  R.cwork = E('cwork').map(w => { const c = conBy[w.contractor] || {}; return Object.assign({}, w, {unit: c.unit || '', value: num(w.qty) * num(c.price)}); });
+  R.contractors = cons.map(c => { const exec = sum(R.cwork.filter(w => w.contractor === c.name), w => w.qty), paid = paidOf('contractor', c.name);
+    return Object.assign({}, c, {contractVal: num(c.qty) * num(c.price), exec, pct: num(c.qty) ? exec / num(c.qty) : null, execVal: exec * num(c.price), paid, bal: exec * num(c.price) - paid}); });
+  // suppliers
+  const sups = E('supplier'), supBy = by(sups, 'name');
+  R.concrete = E('concrete').map(c => { const s = supBy[c.supplier] || {}; return Object.assign({}, c, {price: num(s.price), total: num(c.area) * num(s.price)}); });
+  R.suppliers = sups.map(s => { const rows = R.concrete.filter(c => c.supplier === s.name), due = sum(rows, r => r.total), paid = paidOf('supplier', s.name);
+    return Object.assign({}, s, {area: sum(rows, r => r.area), due, paid, bal: due - paid}); });
+  // workers
+  const wks = E('worker'), wkBy = by(wks, 'name');
+  R.wday = E('wday').map(d => { const w = wkBy[d.worker] || {}; return Object.assign({}, d, {daily: num(w.daily), total: num(d.days) * num(w.daily) + num(d.extra)}); });
+  R.workers = wks.map(w => { const rows = R.wday.filter(d => d.worker === w.name), due = sum(rows, r => r.total), paid = paidOf('worker', w.name);
+    return Object.assign({}, w, {days: sum(rows, r => r.days), due, paid, bal: due - paid}); });
+  // surveyor
+  R.survey = E('survey').map(s => Object.assign({}, s, {total: num(s.days) * num(s.daily) + num(s.extra)}));
+  const sNames = [...new Set(R.survey.map(s => s.surveyor).concat(pays.filter(x => x.cat === 'survey').map(x => x.name)).filter(Boolean))];
+  R.surveyors = sNames.map(n => { const rows = R.survey.filter(s => s.surveyor === n), due = sum(rows, r => r.total), paid = paidOf('survey', n);
+    return {name: n, days: sum(rows, r => r.days), due, paid, bal: due - paid}; });
+  // equipment
+  const eqs = E('equipment'), eqBy = by(eqs, 'name');
+  R.eday = E('eday').map(d => { const q = eqBy[d.equipment] || {}; return Object.assign({}, d, {unit: q.unit || '', price: num(q.price), total: num(d.qty) * num(q.price) + num(d.extra)}); });
+  R.equipment = eqs.map(q => { const rows = R.eday.filter(d => d.equipment === q.name), due = sum(rows, r => r.total), paid = paidOf('equipment', q.name);
+    return Object.assign({}, q, {used: sum(rows, r => r.qty), due, paid, bal: due - paid}); });
+  // gifts
+  R.gift = E('gift').map(g => Object.assign({}, g, {total: num(g.days) * num(g.amount) + num(g.extra)}));
+  // employees
+  const emps = E('employee'), empBy = by(emps, 'name');
+  R.salary = E('salary').map(s => { const m = empBy[s.employee] || {}; return Object.assign({}, s, {base: num(m.salary), net: num(m.salary) + num(s.bonus) - num(s.deduct)}); });
+  R.employees = emps.map(m => { const rows = R.salary.filter(s => s.employee === m.name), due = sum(rows, r => r.net), paid = paidOf('employee', m.name);
+    return Object.assign({}, m, {months: rows.length, due, paid, bal: due - paid}); });
+  // categories (dashboard)
+  const giftT = sum(R.gift, g => g.total);
+  R.cats = [
+    {k: 'contractor', due: sum(R.contractors, c => c.execVal), paid: sum(pays.filter(x => x.cat === 'contractor'), x => x.amount)},
+    {k: 'supplier', due: sum(R.concrete, c => c.total), paid: sum(pays.filter(x => x.cat === 'supplier'), x => x.amount)},
+    {k: 'worker', due: sum(R.wday, d => d.total), paid: sum(pays.filter(x => x.cat === 'worker'), x => x.amount)},
+    {k: 'survey', due: sum(R.survey, s => s.total), paid: sum(pays.filter(x => x.cat === 'survey'), x => x.amount)},
+    {k: 'equipment', due: sum(R.eday, d => d.total), paid: sum(pays.filter(x => x.cat === 'equipment'), x => x.amount)},
+    {k: 'employee', due: sum(R.salary, s => s.net), paid: sum(pays.filter(x => x.cat === 'employee'), x => x.amount)},
+    {k: 'gift', due: giftT, paid: giftT}
+  ].map(c => Object.assign(c, {label: CATS.find(x => x[0] === c.k)[1], rem: c.due - c.paid}));
+  R.totalDue = sum(R.cats, c => c.due); R.totalPaid = sum(R.cats, c => c.paid);
+  // main contractor
+  R.mclaim = E('mclaim').sort((a, b) => num(a.no) - num(b.no) || String(a.date).localeCompare(String(b.date)));
+  R.contract = num(p.value);
+  R.executed = R.mclaim.length ? Math.max.apply(null, R.mclaim.map(m => num(m.cum))) : 0;
+  R.received = sum(R.mclaim, m => m.received);
+  R.myPct = R.contract ? R.executed / R.contract : null;
+  R.subContracts = sum(R.contractors, c => c.contractVal);
+  R.subPct = R.subContracts ? sum(R.contractors, c => c.execVal) / R.subContracts : null;
+  R.profit = R.executed - R.totalDue;
+  R.margin = R.executed ? R.profit / R.executed : null;
+  R.cash = R.received - R.totalPaid;
+  // cash-out list for closing
+  R.cashOut = pays.map(x => ({date: x.date, cat: x.cat, amount: num(x.amount)})).concat(R.gift.map(g => ({date: g.date, cat: 'gift', amount: g.total})));
+  return R;
 }
 
-/* ---------- views ---------- */
+/* ================= dashboard (company) ================= */
 function vDash(){
-  const act = S.projects.filter(p => p.status !== 'done'), done = S.projects.filter(p => p.status === 'done');
-  const totalVal = sum(S.projects, contractValue), claimed = sum(S.projects, p => clientCum(p.id));
-  const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
-  const recent = S.dailies.filter(d => String(d.date) >= weekAgo).length;
-  let h = `<h2>لوحة التحكم</h2><p class="lead">صورة سريعة عن كل المشاريع والمستخلصات.</p>
+  const act = S.projects.filter(p => p.status !== 'done');
+  const rows = projectsSorted().map(p => ({p, c: calc(p.id)}));
+  const T = k => sum(rows, r => r.c[k]);
+  let h = `<h2>لوحة التحكم</h2><p class="lead">صورة مجمّعة لكل المشاريع: التعاقدات، المنفذ، التكاليف، والربحية.</p>
   <div class="kpis">
-    <div class="kpi"><b class="n">${act.length}</b><span>مشاريع جارية</span></div>
-    <div class="kpi"><b class="n">${done.length}</b><span>مشاريع منتهية</span></div>
-    <div class="kpi"><b class="n">${money(totalVal)}</b><span>إجمالي قيمة العقود (جنيه)</span></div>
-    <div class="kpi hl"><b class="n">${money(claimed)}</b><span>إجمالي المنفذ المستخلص للعملاء</span></div>
-    <div class="kpi"><b class="n">${recent}</b><span>يوميات موقع آخر 7 أيام</span></div>
+    <div class="kpi"><b class="n">${act.length} / ${S.projects.length}</b><span>مشاريع جارية / الإجمالي</span></div>
+    <div class="kpi"><b class="n">${money(T('contract'))}</b><span>إجمالي التعاقدات مع المقاول الرئيسي (ج)</span></div>
+    <div class="kpi hl"><b class="n">${money(T('executed'))}</b><span>إجمالي المنفذ (ج)</span></div>
+    <div class="kpi"><b class="n">${money(T('totalDue'))}</b><span>إجمالي التكلفة المستحقة (ج)</span></div>
+    <div class="kpi"><b class="n">${money(T('totalPaid'))}</b><span>إجمالي المدفوع فعليًا (ج)</span></div>
+    <div class="kpi ${T('profit') >= 0 ? 'good' : 'bad'}"><b class="n">${money(T('profit'))}</b><span>الربح التقديري حتى الآن (ج)</span></div>
   </div>`;
   if (!S.projects.length) return h + noProjects();
-  h += `<div class="card"><h3>المشاريع ونسبة التنفيذ</h3><div class="scroll"><table class="tbl"><thead><tr>
-    <th>المشروع</th><th>العميل</th><th>قيمة العقد</th><th>المستخلص للعميل</th><th>المتبقي</th><th style="min-width:150px">نسبة التنفيذ</th><th>الحالة</th></tr></thead><tbody>`;
-  projectsSorted().forEach(p => {
-    const v = contractValue(p), c = clientCum(p.id);
-    h += `<tr class="click" data-act="openProject" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b></td><td>${esc(p.client)}</td>
-      <td class="n">${money(v)}</td><td class="n">${money(c)}</td><td class="n">${money(v - c)}</td><td>${bar(progress(p))}</td><td>${statusBadge(p)}</td></tr>`;
+  h += `<div class="card"><h3>المشاريع</h3><div class="scroll"><table class="tbl"><thead><tr><th>المشروع</th><th>نوع الأعمال</th><th>قيمة التعاقد</th><th>المنفذ</th><th style="min-width:140px">نسبة الإنجاز</th><th>التكلفة المستحقة</th><th>المدفوع</th><th>الربح التقديري</th><th>الهامش</th><th>الحالة</th></tr></thead><tbody>`;
+  rows.forEach(({p, c}) => {
+    h += `<tr class="click" data-act="openProject" data-id="${esc(p.id)}"><td><b>${esc(p.name)}</b></td><td>${esc(p.info.workType || '')}</td>
+      <td class="n">${money(c.contract)}</td><td class="n">${money(c.executed)}</td><td>${bar((c.myPct || 0) * 100)}</td>
+      <td class="n">${money(c.totalDue)}</td><td class="n">${money(c.totalPaid)}</td><td class="n ${c.profit < 0 ? 'neg' : ''}">${money(c.profit)}</td><td class="n">${pctf(c.margin)}</td><td>${statusBadge(p)}</td></tr>`;
   });
-  return h + `</tbody></table></div></div>`;
+  h += `</tbody></table></div></div>`;
+  const recent = S.reports.slice(0, 5);
+  if (recent.length) h += `<div class="card"><div class="row spread"><h3 style="margin:0">آخر التقارير اليومية</h3><button class="btn ghost sm" data-act="go" data-id="reports">كل التقارير</button></div><div style="margin-top:10px">${recent.map(repRow).join('')}</div></div>`;
+  return h;
 }
 
-function projectForm(){
-  return `<div class="card"><h3>مشروع جديد</h3><div class="grid">
-    <label>اسم المشروع *<input id="p_name" placeholder="مثال: عمارة سكنية - الحي السابع"></label>
-    <label>العميل<input id="p_client"></label>
-    <label>الموقع<input id="p_loc"></label>
-    <label>قيمة العقد (جنيه)<input id="p_value" type="number" min="0" step="any" inputmode="decimal"></label>
-    <label>تاريخ البداية<input id="p_start" type="date" value="${today()}"></label>
-    <label>تاريخ النهاية المتوقع<input id="p_end" type="date"></label>
-  </div><div class="row" style="margin-top:14px"><button class="btn amber" data-act="saveProject">حفظ المشروع</button><button class="btn ghost" data-act="cancelProject">إلغاء</button></div></div>`;
+/* ================= projects ================= */
+function projectForm(p){
+  const i = (p && p.info) || {}, v = (k, d) => esc(p ? (p[k] == null ? '' : p[k]) : (d || ''));
+  const iv = k => esc(i[k] == null ? '' : i[k]);
+  return `<div class="card"><h3>${p ? 'تعديل بيانات المشروع' : 'مشروع جديد'}</h3><div class="grid">
+    <label>اسم المشروع *<input id="p_name" value="${v('name')}" placeholder="مثال: ميول القطار السريع 6540-6880"></label>
+    <label>جهة الإسناد / المالك<input id="p_client" value="${v('client')}"></label>
+    <label>الموقع<input id="p_loc" value="${v('location')}"></label>
+    ${INFO_FIELDS.map(([k, l, t]) => t === 'type'
+      ? `<label>${l}<select id="pi_${k}"><option value=""></option>${WORK_TYPES.map(w => `<option ${i[k] === w ? 'selected' : ''}>${w}</option>`).join('')}</select></label>`
+      : `<label>${l}<input id="pi_${k}" ${t === 'num' ? 'type="number" step="any" inputmode="decimal"' : ''} value="${iv(k)}"></label>`).join('')}
+    <label>قيمة التعاقد مع المقاول الرئيسي (ج)<input id="p_value" type="number" min="0" step="any" inputmode="decimal" value="${v('value')}"></label>
+    <label>تاريخ البداية<input id="p_start" type="date" value="${p ? v('start') : today()}"></label>
+    <label>تاريخ النهاية المتوقع<input id="p_end" type="date" value="${v('end')}"></label>
+    <label class="span2">وصف الأعمال<textarea id="pi_desc">${iv('desc')}</textarea></label>
+    <label class="span2">ملاحظات<textarea id="pi_notes" style="min-height:50px">${iv('notes')}</textarea></label>
+  </div><div class="hint">المحطة تُكتب بالمتر بدون علامة + (مثال: 366+020 تُكتب 366020).</div>
+  <div class="row" style="margin-top:14px"><button class="btn amber" data-act="saveProject" data-id="${p ? esc(p.id) : ''}">حفظ</button><button class="btn ghost" data-act="cancelProject">إلغاء</button></div></div>`;
 }
-
 function vProjects(){
   const p = curProject && proj(curProject);
+  if (projForm && !readOnly) return projectForm(projForm === 'new' ? null : proj(projForm));
   if (p) return vProjectDetail(p);
-  let h = `<div class="row spread"><div><h2>المشاريع</h2><p class="lead">كل المشاريع الجارية والمنتهية.</p></div>
-    ${readOnly || showProjectForm ? '' : '<button class="btn amber" data-act="newProject">+ مشروع جديد</button>'}</div>`;
-  if (showProjectForm && !readOnly) h += projectForm();
-  if (!S.projects.length) return h + (showProjectForm ? '' : noProjects());
+  let h = `<div class="row spread"><div><h2>المشاريع</h2><p class="lead">كل المشاريع الجارية والمنتهية وبياناتها.</p></div>${readOnly ? '' : '<button class="btn amber" data-act="newProject">+ مشروع جديد</button>'}</div>`;
+  if (!S.projects.length) return h + noProjects();
   h += '<div class="pcards">';
   projectsSorted().forEach(p => {
-    h += `<div class="pcard" data-act="openProject" data-id="${esc(p.id)}">
-      <div class="row spread"><h4>${esc(p.name)}</h4>${statusBadge(p)}</div>
-      <div class="meta">${esc(p.client || 'بدون عميل')}${p.location ? ' · ' + esc(p.location) : ''}</div>
-      <div class="meta n" style="margin:8px 0">قيمة العقد: ${money(contractValue(p))} جنيه</div>${bar(progress(p))}</div>`;
+    const c = calc(p.id), i = p.info || {};
+    h += `<div class="pcard" data-act="openProject" data-id="${esc(p.id)}"><div class="row spread"><h4>${esc(p.name)}</h4>${statusBadge(p)}</div>
+      <div class="meta">${esc(i.workType || 'بدون تصنيف')}${p.client ? ' · ' + esc(p.client) : ''}${p.location ? ' · ' + esc(p.location) : ''}</div>
+      <div class="meta n" style="margin:8px 0">قيمة التعاقد: ${money(c.contract)} ج · المنفذ: ${money(c.executed)} ج</div>${bar((c.myPct || 0) * 100)}</div>`;
   });
   return h + '</div>';
 }
-
 function vProjectDetail(p){
-  const items = boqOf(p.id), last = lastOf(p.id, 'client');
-  const v = contractValue(p), c = clientCum(p.id);
+  const c = calc(p.id), i = p.info || {};
+  const len = (i.fromSt !== '' && i.toSt !== '' && i.fromSt != null && i.toSt != null) ? Math.abs(num(i.toSt) - num(i.fromSt)) : null;
+  const dur = p.start && p.end ? Math.round((parseIso(p.end) - parseIso(p.start)) / 864e5) : null;
+  const item = (l, v) => `<div><span>${l}</span><b>${v || '—'}</b></div>`;
   let h = `<button class="back" data-act="backProjects">→ كل المشاريع</button>
-  <div class="row spread"><div><h2>${esc(p.name)} ${statusBadge(p)}</h2>
-  <p class="lead">${esc(p.client || 'بدون عميل')}${p.location ? ' · ' + esc(p.location) : ''}${p.start ? ' · من ' + esc(p.start) : ''}${p.end ? ' إلى ' + esc(p.end) : ''}</p></div>
-  ${readOnly ? '' : `<div class="row"><button class="btn ghost sm" data-act="toggleStatus" data-id="${esc(p.id)}">${p.status === 'done' ? 'إرجاع لجاري' : 'تحديد كمنتهي'}</button>
-  <button class="btn danger sm" data-act="delProject" data-id="${esc(p.id)}">حذف المشروع</button></div>`}</div>
+  <div class="row spread"><div><h2>${esc(p.name)} ${statusBadge(p)}</h2><p class="lead">${esc(i.workType || '')}${p.location ? ' · ' + esc(p.location) : ''}</p></div>
+  ${readOnly ? '' : `<div class="row"><button class="btn ghost sm" data-act="editProject" data-id="${esc(p.id)}">تعديل البيانات</button>
+    <button class="btn ghost sm" data-act="toggleStatus" data-id="${esc(p.id)}">${p.status === 'done' ? 'إعادة إلى جارٍ' : 'تحديد كمنتهي'}</button>
+    <button class="btn danger sm" data-act="delProject" data-id="${esc(p.id)}">حذف المشروع</button></div>`}</div>
   <div class="kpis">
-    <div class="kpi"><b class="n">${money(v)}</b><span>قيمة العقد</span></div>
-    <div class="kpi"><b class="n">${money(boqTotal(p.id))}</b><span>إجمالي المقايسة</span></div>
-    <div class="kpi hl"><b class="n">${money(c)}</b><span>المنفذ المستخلص</span></div>
-    <div class="kpi"><b class="n">${progress(p).toFixed(1)}%</b><span>نسبة التنفيذ</span></div>
+    <div class="kpi"><b class="n">${money(c.contract)}</b><span>قيمة التعاقد (ج)</span></div>
+    <div class="kpi hl"><b class="n">${money(c.executed)}</b><span>المنفذ حتى الآن (ج)</span></div>
+    <div class="kpi"><b class="n">${pctf(c.myPct)}</b><span>نسبة الإنجاز</span></div>
+    <div class="kpi"><b class="n">${money(c.totalDue)}</b><span>التكلفة المستحقة (ج)</span></div>
+    <div class="kpi ${c.profit >= 0 ? 'good' : 'bad'}"><b class="n">${money(c.profit)}</b><span>الربح التقديري (ج) · ${pctf(c.margin)}</span></div>
   </div>
-  <div class="card"><h3>بنود العقد (المقايسة)</h3>`;
-  if (items.length){
-    h += `<div class="scroll"><table class="tbl"><thead><tr><th>الكود</th><th>البند</th><th>الوحدة</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>المنفذ</th><th style="min-width:120px">التنفيذ</th>${readOnly ? '' : '<th></th>'}</tr></thead><tbody>`;
-    items.forEach(b => {
-      const done = last ? prevQty(p.id, 'client', '', b.id) : 0, pct = num(b.qty) ? Math.min(100, done / num(b.qty) * 100) : 0;
-      h += `<tr><td class="n">${esc(b.code)}</td><td>${esc(b.desc)}</td><td>${esc(b.unit)}</td><td class="n">${qfmt(b.qty)}</td><td class="n">${money(b.rate)}</td>
-        <td class="n">${money(num(b.qty) * num(b.rate))}</td><td class="n">${qfmt(done)}</td><td>${bar(pct)}</td>
-        ${readOnly ? '' : `<td><button class="btn danger sm" data-act="delBoq" data-id="${esc(b.id)}">حذف</button></td>`}</tr>`;
-    });
-    h += `</tbody><tfoot><tr><td colspan="5">الإجمالي</td><td class="n">${money(boqTotal(p.id))}</td><td colspan="${readOnly ? 2 : 3}"></td></tr></tfoot></table></div>`;
-  } else h += `<p class="meta">مفيش بنود لسه. ضيف بنود المقايسة عشان تقدر تعمل مستخلصات وتتابع نسبة التنفيذ.</p>`;
-  if (!readOnly) h += `<div class="grid" style="margin-top:16px;grid-template-columns:90px 2fr 90px 1fr 1fr auto;align-items:end">
-      <label>الكود<input id="b_code" placeholder="1-1"></label>
-      <label>وصف البند<input id="b_desc" placeholder="خرسانة مسلحة للأسقف"></label>
-      <label>الوحدة<input id="b_unit" placeholder="م3"></label>
-      <label>الكمية<input id="b_qty" type="number" step="any" min="0" inputmode="decimal"></label>
-      <label>سعر الوحدة<input id="b_rate" type="number" step="any" min="0" inputmode="decimal"></label>
-      <button class="btn" data-act="addBoq" data-id="${esc(p.id)}">+ إضافة بند</button></div>`;
-  h += `</div><div class="row"><button class="btn ghost" data-act="goDaily" data-id="${esc(p.id)}">يومية الموقع للمشروع</button><button class="btn ghost" data-act="goClaims" data-id="${esc(p.id)}">مستخلصات المشروع</button></div>`;
+  <div class="card"><h3>معلومات المشروع</h3><div class="info">
+    ${item('رقم العقد / أمر الإسناد', esc(i.contractNo))}${item('جهة الإسناد / المالك', esc(p.client))}${item('المقاول الرئيسي', esc(i.mainContractor))}
+    ${item('الاستشاري', esc(i.consultant))}${item('الموقع', esc(p.location))}${item('نوع الأعمال', esc(i.workType))}
+    ${item('من محطة', `<span class="n">${esc(st(i.fromSt))}</span>`)}${item('إلى محطة', `<span class="n">${esc(st(i.toSt))}</span>`)}${item('طول القطاع', len != null ? `<span class="n">${qfmt(len)} م</span>` : '')}
+    ${item('تاريخ البداية', `<span class="n">${esc(p.start)}</span>`)}${item('تاريخ النهاية المتوقع', `<span class="n">${esc(p.end)}</span>`)}${item('مدة التنفيذ', dur != null ? `<span class="n">${dur}</span> يوم` : '')}
+    ${item('مهندس الموقع', esc(i.engineer))}${item('رقم التواصل', `<span class="n">${esc(i.phone)}</span>`)}${item('نسبة المحتجز', i.retention !== '' && i.retention != null ? esc(i.retention) + '%' : '')}
+  </div>${i.desc ? `<p style="margin:14px 0 0;white-space:pre-wrap"><b>وصف الأعمال:</b> ${esc(i.desc)}</p>` : ''}${i.notes ? `<p class="meta" style="margin:8px 0 0;white-space:pre-wrap">ملاحظات: ${esc(i.notes)}</p>` : ''}</div>
+  <div class="card"><h3>المصروفات حسب البند</h3>${catTable(c)}</div>
+  <div class="row"><button class="btn" data-act="goAcc" data-id="${esc(p.id)}">فتح حسابات المشروع</button><button class="btn ghost" data-act="go" data-id="reports">التقرير اليومي</button></div>`;
   return h;
 }
+function catTable(c){
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>البند</th><th>التكلفة المستحقة (ج)</th><th>المدفوع فعليًا (ج)</th><th>المتبقي علينا (ج)</th><th>% من التكلفة</th></tr></thead><tbody>
+  ${c.cats.map(x => `<tr><td>${x.label}</td><td class="n">${money(x.due)}</td><td class="n">${money(x.paid)}</td><td class="n ${x.rem < 0 ? 'neg' : ''}">${money(x.rem)}</td><td class="n">${c.totalDue ? pctf(x.due / c.totalDue) : '—'}</td></tr>`).join('')}
+  </tbody><tfoot><tr><td>الإجمالي</td><td class="n">${money(c.totalDue)}</td><td class="n">${money(c.totalPaid)}</td><td class="n">${money(c.totalDue - c.totalPaid)}</td><td class="n">${c.totalDue ? '100.0%' : '—'}</td></tr></tfoot></table></div>`;
+}
 
-function vDaily(){
-  let h = `<h2>يومية الموقع</h2><p class="lead">اللي اتعمل في الموقع كل يوم: الأعمال والعمالة والمعدات.</p>`;
+/* ================= accounts ================= */
+const ACC_PAGES = [
+  ['', 'ملخص'], ['dash', 'لوحة المتابعة'], ['close', 'تقفيل الحسابات'], ['mclaim', 'مستخلصات المقاول الرئيسي'],
+  ['', 'المقاولين'], ['contractor', 'المقاولين'], ['cwork', 'أعمال المقاولين'],
+  ['', 'الخرسانة'], ['supplier', 'الموردين'], ['concrete', 'توريد الخرسانة'],
+  ['', 'العمالة'], ['worker', 'العمال'], ['wday', 'يوميات العمال'], ['survey', 'يوميات المساح'],
+  ['', 'المعدات'], ['equipment', 'المعدات'], ['eday', 'يوميات المعدات'],
+  ['', 'أخرى'], ['gift', 'مراضيات ومجاملات'], ['employee', 'الموظفين'], ['salary', 'رواتب الموظفين']
+];
+function vAccounts(){
+  let h = `<h2>الحسابات</h2><p class="lead">نفس تقسيم شيت الإكسيل: سجلات أساسية، يوميات، مدفوعات، وتقفيل شهري وأسبوعي.</p>`;
   if (!S.projects.length) return h + noProjects();
-  dailyProject = defaultProject(dailyProject);
-  h += `<div class="card"><label style="max-width:360px">المشروع<select id="d_proj" data-change="dailyProject">${projectOptions(dailyProject)}</select></label></div>`;
-  if (!readOnly) h += `<div class="card"><h3>يومية جديدة</h3><div class="grid">
-      <label>التاريخ<input id="d_date" type="date" value="${today()}"></label>
-      <label>عدد العمال<input id="d_workers" type="number" min="0" inputmode="numeric"></label>
-      <label>المعدات<input id="d_equip" placeholder="لودر، خلاطة…"></label>
-      <label>تكلفة اليوم (جنيه)<input id="d_cost" type="number" min="0" step="any" inputmode="decimal"></label>
-      <label class="span2">الأعمال المنفذة *<textarea id="d_work" placeholder="صب سقف الدور الثاني…"></textarea></label>
-      <label class="span2">ملاحظات ومشاكل<textarea id="d_notes" style="min-height:50px"></textarea></label>
-    </div><div style="margin-top:14px"><button class="btn amber" data-act="saveDaily">حفظ اليومية</button></div></div>`;
-  const list = S.dailies.filter(d => d.projectId === dailyProject).sort((a, b) => String(b.date).localeCompare(String(a.date)) || num(b.created) - num(a.created));
-  if (!list.length) return h + `<div class="card empty"><b>مفيش يوميات للمشروع ده</b>أول يومية هتظهر هنا.</div>`;
-  h += `<div class="row spread" style="margin-bottom:10px"><h3 style="margin:0">اليوميات (${list.length})</h3><span class="meta n">إجمالي تكلفة اليوميات: ${money(sum(list, d => d.cost))} جنيه</span></div>`;
-  list.forEach(d => {
-    h += `<div class="entry"><div class="head"><span class="n">${esc(d.date)}</span><span class="meta">
-      ${d.workers ? 'عمال: ' + esc(d.workers) : ''}${d.equip ? ' · معدات: ' + esc(d.equip) : ''}${num(d.cost) ? ' · تكلفة: ' + money(d.cost) : ''}
-      ${readOnly ? '' : ` <button class="btn danger sm" data-act="delDaily" data-id="${esc(d.id)}">حذف</button>`}</span></div>
-      <p>${esc(d.work)}</p>${d.notes ? `<p class="meta">ملاحظات: ${esc(d.notes)}</p>` : ''}</div>`;
-  });
-  return h;
+  accProject = pickProject(accProject);
+  h += `<div class="card" style="padding:12px 18px"><label style="max-width:420px">المشروع<select id="acc_proj" data-change="accProject">${projectOptions(accProject)}</select></label></div>`;
+  const c = calc(accProject);
+  const side = ACC_PAGES.map(([k, l]) => k ? `<button class="${accPage === k ? 'on' : ''}" data-act="accPage" data-id="${k}">${l}</button>` : `<div class="grp">${l}</div>`).join('');
+  const body = ({dash: pDash, close: pClose, mclaim: pMclaim, contractor: pContractors, cwork: pCwork, supplier: pSuppliers, concrete: pConcrete,
+    worker: pWorkers, wday: pWday, survey: pSurvey, equipment: pEquipment, eday: pEday, gift: pGift, employee: pEmployees, salary: pSalary}[accPage] || pDash)(c);
+  return h + `<div class="acc"><div class="side">${side}</div><div>${body}</div></div>`;
 }
 
-function claimForm(pid){
-  const items = boqOf(pid);
-  if (!items.length) return `<div class="card empty"><b>مفيش بنود مقايسة للمشروع ده</b>ضيف البنود الأول من صفحة المشروع.<div style="margin-top:12px"><button class="btn" data-act="openProject" data-id="${esc(pid)}">فتح المشروع</button></div></div>`;
-  let h = `<div class="card"><h3>مستخلص جديد</h3><div class="grid">
-    <label>النوع<select id="c_type" data-change="claimType"><option value="client">مستخلص للعميل</option><option value="sub">مستخلص مقاول باطن</option></select></label>
-    <label id="c_subWrap" style="display:none">اسم مقاول الباطن<input id="c_sub" list="subsList"></label>
-    <label>التاريخ<input id="c_date" type="date" value="${today()}"></label>
-    <label>الفترة<input id="c_period" placeholder="من 1/11 إلى 30/11"></label>
-    <label>نسبة المحتجز (التأمين) %<input id="c_ret" type="number" min="0" max="100" step="any" value="5" data-input="claimCalc"></label>
-  </div><datalist id="subsList">${[...new Set(S.claims.filter(c => c.type === 'sub' && c.sub).map(c => c.sub))].map(s => `<option value="${esc(s)}">`).join('')}</datalist>
-  <p class="meta" style="margin:14px 0 8px">اكتب الكمية <b>التراكمية</b> المنفذة لكل بند حتى تاريخ المستخلص. السابق بيتحسب تلقائي.</p>
-  <div class="scroll"><table class="tbl"><thead><tr><th>البند</th><th>الوحدة</th><th>كمية العقد</th><th>السابق</th><th>التراكمي حتى الآن</th><th>سعر الوحدة</th><th>القيمة التراكمية</th></tr></thead><tbody>`;
-  items.forEach(b => {
-    const prev = prevQty(pid, 'client', '', b.id);
-    h += `<tr><td>${esc(b.code ? b.code + ' - ' : '')}${esc(b.desc)}</td><td>${esc(b.unit)}</td><td class="n">${qfmt(b.qty)}</td><td class="n" id="prev_${esc(b.id)}">${qfmt(prev)}</td>
-      <td><input class="qty" id="q_${esc(b.id)}" type="number" min="0" step="any" inputmode="decimal" value="${prev || ''}" data-input="claimCalc"></td>
-      <td class="n">${money(b.rate)}</td><td class="n" id="v_${esc(b.id)}">0</td></tr>`;
-  });
-  h += `</tbody></table></div><div class="sumbox" id="c_sum" style="margin-top:14px"></div>
-  <div class="row" style="margin-top:14px"><button class="btn amber" data-act="saveClaim" data-id="${esc(pid)}">حفظ المستخلص</button><button class="btn ghost" data-act="cancelClaim">إلغاء</button></div></div>`;
-  return h;
+/* --- generic form + table --- */
+function refOptions(kind, c){
+  const list = {contractor: c.contractors, supplier: c.suppliers, worker: c.workers, equipment: c.equipment, employee: c.employees}[kind] || [];
+  return list.map(x => x.name).filter(Boolean);
+}
+function fieldHtml(kind, f, cur, c, ctx){
+  const [k, l, t, o] = f, opt = o || {}, id = 'f_' + kind + '_' + k;
+  let v = cur ? cur[k] : (opt.def != null ? opt.def : (t === 'date' ? today() : ''));
+  if (v == null) v = '';
+  const lab = l + (opt.req ? ' *' : '');
+  if (t === 'num') return `<label>${lab}<input id="${id}" type="number" step="any" inputmode="decimal" value="${esc(v)}" ${opt.hint ? `title="${esc(opt.hint)}"` : ''}></label>`;
+  if (t === 'date') return `<label>${lab}<input id="${id}" type="date" value="${esc(v)}"></label>`;
+  if (t === 'month') return `<label>${lab}<input id="${id}" type="month" value="${esc(String(v).slice(0, 7) || today().slice(0, 7))}"></label>`;
+  if (t === 'opt') return `<label>${lab}<select id="${id}">${opt.o.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`;
+  if (t.startsWith('ref:')){
+    const names = refOptions(t.slice(4), c);
+    if (!names.length) return `<label>${lab}<select id="${id}" disabled><option>سجّل الأسماء أولًا في صفحة ${esc(ACC_PAGES.find(x => x[0] === t.slice(4))[1])}</option></select></label>`;
+    return `<label>${lab}<select id="${id}"><option value=""></option>${names.map(n => `<option ${n === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  }
+  if (t === 'list:surveyor') return `<label>${lab}<input id="${id}" list="dl_surv" value="${esc(v)}"><datalist id="dl_surv">${c.surveyors.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist></label>`;
+  if (t === 'payname'){
+    if (ctx === 'survey') return `<label>${lab}<input id="${id}" list="dl_surv2" value="${esc(v)}"><datalist id="dl_surv2">${c.surveyors.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist></label>`;
+    const names = refOptions(ctx, c);
+    return `<label>${lab}<select id="${id}"><option value=""></option>${names.map(n => `<option ${n === v ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  }
+  return `<label>${lab}<input id="${id}" value="${esc(v)}" ${opt.ph ? `placeholder="${esc(opt.ph)}"` : ''}></label>`;
+}
+function entryForm(kind, c, ctx, hint){
+  if (readOnly) return '';
+  const editing = editId && S.entries.find(e => e.id === editId && e.kind === kind && (kind !== 'pay' || e.cat === ctx));
+  const fs = KD[kind].f;
+  return `<div class="formcard ${editing ? 'edit' : ''}"><div class="row spread" style="margin-bottom:8px"><b>${editing ? 'تعديل ' : 'إضافة '}${KD[kind].t}</b>${editing ? '<button class="btn ghost sm" data-act="cancelEdit">إلغاء التعديل</button>' : ''}</div>
+    <div class="grid">${fs.map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div>
+    ${hint ? `<div class="hint">${hint}</div>` : ''}
+    <div style="margin-top:12px"><button class="btn amber" data-act="saveEntry" data-kind="${kind}" data-ctx="${esc(ctx || '')}" data-id="${editing ? esc(editing.id) : ''}">${editing ? 'حفظ التعديل' : 'إضافة'}</button></div></div>`;
+}
+function actions(e){ return readOnly ? '' : `<td class="actions"><button class="btn ghost sm" data-act="editEntry" data-id="${esc(e.id)}">تعديل</button><button class="btn danger sm" data-act="delEntry" data-id="${esc(e.id)}">حذف</button></td>`; }
+function table(cols, rows, opts){
+  opts = opts || {};
+  if (!rows.length) return `<p class="meta" style="margin:4px 0 0">${opts.empty || 'لا توجد بيانات بعد.'}</p>`;
+  const act = opts.actions && !readOnly;
+  let h = `<div class="scroll"><table class="tbl"><thead><tr><th>م</th>${cols.map(c => `<th>${c[0]}</th>`).join('')}${act ? '<th></th>' : ''}</tr></thead><tbody>`;
+  rows.forEach((r, i) => { h += `<tr><td class="n">${i + 1}</td>${cols.map(c => { const v = c[1](r); const cls = c[2] || ''; const neg = cls.includes('n') && typeof v === 'number' && v < 0; return `<td class="${cls}${neg ? ' neg' : ''}">${typeof v === 'number' ? (cls.includes('q') ? qfmt(v) : money(v)) : (v == null ? '' : v)}</td>`; }).join('')}${act ? actions(r) : ''}</tr>`; });
+  h += '</tbody>';
+  if (opts.foot) h += `<tfoot><tr><td></td>${cols.map((c, i) => { const f = opts.foot[i]; return `<td class="n">${f == null ? (i === 0 ? 'الإجمالي' : '') : (typeof f === 'number' ? money(f) : f)}</td>`; }).join('')}${act ? '<td></td>' : ''}</tr></tfoot>`;
+  return h + '</table></div>';
+}
+const byDate = arr => arr.slice().sort((a, b) => String(a.date).localeCompare(String(b.date)) || num(a.created) - num(b.created));
+const T = s => esc(s);
+const stCols = [['من محطة', r => `<span class="n">${esc(st(r.from))}</span>`], ['إلى محطة', r => `<span class="n">${esc(st(r.to))}</span>`]];
+const dateCol = ['التاريخ', r => `<span class="n">${esc(r.date)}</span>`];
+
+function paysBlock(cat, c, hint){
+  const rows = byDate(c.pays.filter(x => x.cat === cat));
+  return `<div class="card"><h3>المدفوعات</h3>${entryForm('pay', c, cat, hint)}
+    ${table([['الاسم', r => T(r.name)], dateCol, ['المبلغ (ج)', r => num(r.amount), 'n'], ['البيان', r => T(r.stmt)], ['ملاحظات', r => T(r.notes)]], rows, {actions: 1, foot: [null, null, sum(rows, r => r.amount)], empty: 'لا توجد مدفوعات مسجلة.'})}</div>`;
+}
+function pDash(c){
+  const k = (v, l, cls) => `<div class="kpi ${cls || ''}"><b class="n">${v}</b><span>${l}</span></div>`;
+  return `<div class="card"><h3>أولًا: المصروفات حسب البند</h3>${catTable(c)}</div>
+  <div class="card"><h3>ثانيًا: نسبة الإنجاز والربحية</h3><div class="kpis" style="margin:0">
+    ${k(money(c.subContracts), 'إجمالي قيمة التعاقد مع المقاولين (ج)')}${k(pctf(c.subPct), 'نسبة إنجاز المقاولين (مرجّحة بالقيمة)')}
+    ${k(money(c.contract), 'قيمة تعاقدي مع المقاول الرئيسي (ج)')}${k(money(c.executed), 'قيمة المنفذ من المقاول الرئيسي (ج)', 'hl')}
+    ${k(pctf(c.myPct), 'نسبة إنجازي مع المقاول الرئيسي')}${k(money(c.profit), 'الربح التقديري (المنفذ − إجمالي التكلفة المستحقة)', c.profit >= 0 ? 'good' : 'bad')}
+    ${k(pctf(c.margin), 'هامش الربح التقديري')}${k(money(c.received), 'المستلم فعليًا من المقاول الرئيسي (ج)')}
+    ${k(money(c.cash), 'صافي الموقف النقدي (المستلم − المدفوع)', c.cash >= 0 ? 'good' : 'bad')}
+  </div><div class="hint">قيمة التعاقد تُعدّل من بيانات المشروع، والمنفذ والمستلم من صفحة «مستخلصات المقاول الرئيسي».</div></div>
+  <div class="card"><h3>ثالثًا: المقاولين</h3>${table([['المقاول', r => T(r.name)], ['البند', r => T(r.item)], ['نسبة الإنجاز', r => pctf(r.pct), 'n'], ['قيمة المنفذ (ج)', r => r.execVal, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n']], c.contractors,
+    {foot: [null, null, null, sum(c.contractors, r => r.execVal), sum(c.contractors, r => r.paid), sum(c.contractors, r => r.bal)], empty: 'لا يوجد مقاولون مسجلون.'})}</div>`;
+}
+function closingData(c, startM){
+  const dates = c.cashOut.map(x => x.date).filter(Boolean).sort();
+  startM = startM || ([c.p.start, dates[0]].filter(Boolean).sort()[0] || today()).slice(0, 7);
+  const keys = CATS.map(x => x[0]);
+  const sumRange = (a, b) => { const r = {}; keys.forEach(k => r[k] = 0); c.cashOut.forEach(x => { if (x.date && x.date >= a && x.date <= b) r[x.cat] = (r[x.cat] || 0) + x.amount; }); return r; };
+  const months = [], d = parseIso(startM + '-01');
+  for (let i = 0; i < 12; i++){ const a = new Date(d.getFullYear(), d.getMonth() + i, 1), b = new Date(d.getFullYear(), d.getMonth() + i + 1, 0); months.push([MONTHS[a.getMonth()] + ' ' + a.getFullYear(), iso(a), iso(b)]); }
+  const s0 = parseIso(startM + '-01'); s0.setDate(s0.getDate() - ((s0.getDay() + 1) % 7));
+  const weeks = [], lastDate = [today()].concat(dates).sort().pop();
+  for (let i = 0; i < 60; i++){ const a = new Date(s0); a.setDate(a.getDate() + i * 7); const b = new Date(a); b.setDate(b.getDate() + 6); if (iso(a) > lastDate) break; weeks.push(['الأسبوع ' + (i + 1), iso(a), iso(b)]); }
+  return {startM, keys, sumRange, months, weeks};
+}
+function pClose(c){
+  const {startM, keys, sumRange, months, weeks} = closingData(c, closeStart);
+  const head = `<thead><tr><th>الفترة</th><th>من</th><th>إلى</th>${CATS.map(x => `<th>${x[1]}</th>`).join('')}<th>إجمالي الفترة</th><th>التراكمي</th></tr></thead>`;
+  const rowsOf = periods => { let cum = 0; const tot = {}; keys.forEach(k => tot[k] = 0); let body = periods.map(([l, a, b]) => { const r = sumRange(a, b), t = sum(keys, k => r[k]); cum += t; keys.forEach(k => tot[k] += r[k]);
+      return `<tr><td style="white-space:nowrap">${l}</td><td class="n">${a}</td><td class="n">${b}</td>${keys.map(k => `<td class="n">${money(r[k])}</td>`).join('')}<td class="n"><b>${money(t)}</b></td><td class="n">${money(cum)}</td></tr>`; }).join('');
+    return body + `</tbody><tfoot><tr><td colspan="3">الإجمالي</td>${keys.map(k => `<td class="n">${money(tot[k])}</td>`).join('')}<td class="n">${money(cum)}</td><td></td></tr></tfoot>`; };
+  const total = sum(c.cashOut, x => x.amount), inRange = sum(c.cashOut.filter(x => x.date && x.date >= months[0][1] && x.date <= months[11][2]), x => x.amount);
+  return `<div class="card"><h3>تقفيل الحسابات: المصروفات المدفوعة (شهري / أسبوعي)</h3>
+    <div class="row" style="align-items:end"><label>بداية التقفيل (الشهر)<input id="close_start" type="month" value="${esc(startM)}" data-change="closeStart"></label>
+    <div class="kpi" style="padding:8px 14px"><b class="n" style="font-size:18px">${money(total)}</b><span>إجمالي المدفوع لكل المشروع</span></div>
+    <div class="kpi" style="padding:8px 14px"><b class="n" style="font-size:18px">${money(total - inRange)}</b><span>مدفوعات خارج الفترة / بدون تاريخ</span></div></div></div>
+  <div class="card"><h3>أولًا: التقفيل الشهري</h3><div class="scroll"><table class="tbl">${head}<tbody>${rowsOf(months)}</table></div></div>
+  <div class="card"><h3>ثانيًا: التقفيل الأسبوعي (من السبت إلى الجمعة)</h3><div class="scroll"><table class="tbl">${head}<tbody>${rowsOf(weeks)}</table></div></div>`;
+}
+function pMclaim(c){
+  const rows = c.mclaim.map((m, i) => Object.assign({}, m, {current: num(m.cum) - (i ? num(c.mclaim[i - 1].cum) : 0)}));
+  return `<div class="card"><h3>مستخلصات المقاول الرئيسي</h3>
+  <div class="kpis"><div class="kpi"><b class="n">${money(c.contract)}</b><span>قيمة التعاقد (ج)</span></div><div class="kpi hl"><b class="n">${money(c.executed)}</b><span>المنفذ التراكمي (ج)</span></div>
+  <div class="kpi"><b class="n">${pctf(c.myPct)}</b><span>نسبة الإنجاز</span></div><div class="kpi"><b class="n">${money(c.received)}</b><span>إجمالي المستلم (ج)</span></div><div class="kpi"><b class="n">${money(c.executed - c.received)}</b><span>المتبقي لنا لدى المقاول الرئيسي (ج)</span></div></div>
+  ${entryForm('mclaim', c, '', 'اكتب قيمة الأعمال المنفذة <b>التراكمية</b> حتى تاريخ المستخلص، وقيمة المستخلص الحالي تُحسب تلقائيًا.')}
+  ${table([['رقم', r => `<b class="n">${esc(r.no)}</b>`], dateCol, ['التراكمي (ج)', r => num(r.cum), 'n'], ['قيمة المستخلص الحالي (ج)', r => r.current, 'n'], ['المستلم (ج)', r => num(r.received), 'n'], ['ملاحظات', r => T(r.notes)]], rows,
+    {actions: 1, foot: [null, null, null, sum(rows, r => r.current), sum(rows, r => r.received)], empty: 'لم تُسجّل مستخلصات بعد.'})}</div>`;
+}
+function pContractors(c){
+  return `<div class="card"><h3>سجل المقاولين من الباطن</h3>${entryForm('contractor', c, '', 'اسم المقاول يجب أن يكون مميزًا وغير مكرر (إذا كان له بندان اكتب «أحمد - بلاطات» و«أحمد - قدمات»). الرصيد الموجب = مستحق للمقاول، والسالب = سلفة مدفوعة زيادة عن المنفذ.')}
+  ${table([['اسم المقاول', r => T(r.name)], ['البند / نوع العمل', r => T(r.item)], ['الوحدة', r => T(r.unit)], ['الكمية التعاقدية', r => num(r.qty), 'n q'], ['سعر الوحدة (ج)', r => num(r.price), 'n'], ['قيمة التعاقد (ج)', r => r.contractVal, 'n'],
+    ['الكمية المنفذة', r => r.exec, 'n q'], ['نسبة الإنجاز', r => pctf(r.pct), 'n'], ['قيمة المنفذ (ج)', r => r.execVal, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n'], ['ملاحظات', r => T(r.notes)]], c.contractors,
+    {actions: 1, foot: [null, null, null, null, null, sum(c.contractors, r => r.contractVal), null, c.subPct == null ? '' : pctf(c.subPct), sum(c.contractors, r => r.execVal), sum(c.contractors, r => r.paid), sum(c.contractors, r => r.bal)]})}</div>
+  ${paysBlock('contractor', c)}`;
+}
+function pCwork(c){
+  const rows = byDate(c.cwork);
+  return `<div class="card"><h3>سجل الأعمال المنفذة بواسطة المقاولين</h3>${entryForm('cwork', c, '', 'المحطة تُكتب بالمتر بدون علامة + (366+020 تُكتب 366020). النسبة والقيمة تتحدثان تلقائيًا.')}
+  ${table([dateCol, ['المقاول', r => T(r.contractor)], ...stCols, ['الوحدة', r => T(r.unit)], ['الكمية المنفذة', r => num(r.qty), 'n q'], ['القيمة (ج)', r => r.value, 'n'], ['ملاحظات', r => T(r.notes)]], rows,
+    {actions: 1, foot: [null, null, null, null, null, null, sum(rows, r => r.value)]})}</div>`;
+}
+function pSuppliers(c){
+  return `<div class="card"><h3>سجل موردي الخرسانة</h3>${entryForm('supplier', c, '', 'سجّل المورد وسعر المتر المسطح مرة واحدة، والمساحة والمستحق والمدفوع والرصيد تُحسب تلقائيًا.')}
+  ${table([['المورد', r => T(r.name)], ['البند / الرتبة', r => T(r.grade)], ['الوحدة', r => T(r.unit || 'م2')], ['سعر المتر (ج/م2)', r => num(r.price), 'n'], ['المساحة الموردة (م2)', r => r.area, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n'], ['ملاحظات', r => T(r.notes)]], c.suppliers,
+    {actions: 1, foot: [null, null, null, null, sum(c.suppliers, r => r.area), sum(c.suppliers, r => r.due), sum(c.suppliers, r => r.paid), sum(c.suppliers, r => r.bal)]})}</div>${paysBlock('supplier', c)}`;
+}
+function pConcrete(c){
+  const rows = byDate(c.concrete);
+  return `<div class="card"><h3>توريد الخرسانة</h3>${entryForm('concrete', c, '', 'المورد يجب أن يكون مسجلًا في صفحة الموردين. السعر والإجمالي يُحسبان تلقائيًا.')}
+  ${table([dateCol, ['المورد', r => T(r.supplier)], ...stCols, ['المساحة (م2)', r => num(r.area), 'n q'], ['سعر المتر (ج)', r => r.price, 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['رقم الإذن / ملاحظات', r => T(r.ref)]], rows,
+    {actions: 1, foot: [null, null, null, null, sum(rows, r => r.area), null, sum(rows, r => r.total)]})}</div>`;
+}
+function pWorkers(c){
+  return `<div class="card"><h3>سجل العمالة اليومية</h3>${entryForm('worker', c, '', 'سجّل اسم العامل واليومية مرة واحدة، ثم اختره من القائمة في «يوميات العمال». الرصيد الموجب = مستحق للعامل، والسالب = سلفة.')}
+  ${table([['اسم العامل', r => T(r.name)], ['المهنة', r => T(r.trade)], ['اليومية (ج)', r => num(r.daily), 'n'], ['عدد الأيام', r => r.days, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n'], ['ملاحظات', r => T(r.notes)]], c.workers,
+    {actions: 1, foot: [null, null, null, sum(c.workers, r => r.days), sum(c.workers, r => r.due), sum(c.workers, r => r.paid), sum(c.workers, r => r.bal)]})}</div>${paysBlock('worker', c)}`;
+}
+function pWday(c){
+  const rows = byDate(c.wday);
+  return `<div class="card"><h3>يوميات العمال</h3>${entryForm('wday', c, '', 'عدد الأيام: 1 = يوم كامل، 0.5 = نصف يوم. اليومية تُسحب تلقائيًا من سجل العمال، وأي فرق يُكتب في خانة الإضافي.')}
+  ${table([dateCol, ['العامل', r => T(r.worker)], ['عدد الأيام', r => num(r.days), 'n q'], ['اليومية (ج)', r => r.daily, 'n'], ['إضافي / مكافأة (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['الموقع / ملاحظات', r => T(r.notes)]], rows,
+    {actions: 1, foot: [null, null, sum(rows, r => r.days), null, sum(rows, r => r.extra), sum(rows, r => r.total)]})}</div>`;
+}
+function pSurvey(c){
+  const rows = byDate(c.survey);
+  return `<div class="card"><h3>ملخص المساحين</h3>${table([['المساح', r => T(r.name)], ['عدد الأيام', r => r.days, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n']], c.surveyors,
+    {foot: [null, sum(c.surveyors, r => r.days), sum(c.surveyors, r => r.due), sum(c.surveyors, r => r.paid), sum(c.surveyors, r => r.bal)], empty: 'لا توجد بيانات بعد.'})}</div>
+  <div class="card"><h3>يوميات المساح</h3>${entryForm('survey', c, '', 'اكتب اسم المساح بالشكل نفسه في كل مرة. الإجمالي = عدد الأيام × اليومية + الإضافي (أجهزة / انتقالات).')}
+  ${table([dateCol, ['المساح', r => T(r.surveyor)], ...stCols, ['عدد الأيام', r => num(r.days), 'n q'], ['اليومية (ج)', r => num(r.daily), 'n'], ['إضافي (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['ملاحظات', r => T(r.notes)]], rows,
+    {actions: 1, foot: [null, null, null, null, sum(rows, r => r.days), null, sum(rows, r => r.extra), sum(rows, r => r.total)]})}</div>${paysBlock('survey', c)}`;
+}
+function pEquipment(c){
+  return `<div class="card"><h3>سجل المعدات</h3>${entryForm('equipment', c, '', 'الوحدة: يوم / ساعة / رحلة / شهر. تكلفة الوقود أو المصاريف الإضافية تُسجّل في «يوميات المعدات».')}
+  ${table([['اسم المعدة', r => T(r.name)], ['المالك / المورد', r => T(r.owner)], ['الوحدة', r => T(r.unit)], ['السعر (ج)', r => num(r.price), 'n'], ['الكمية المستخدمة', r => r.used, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n'], ['ملاحظات', r => T(r.notes)]], c.equipment,
+    {actions: 1, foot: [null, null, null, null, null, sum(c.equipment, r => r.due), sum(c.equipment, r => r.paid), sum(c.equipment, r => r.bal)]})}</div>${paysBlock('equipment', c)}`;
+}
+function pEday(c){
+  const rows = byDate(c.eday);
+  return `<div class="card"><h3>يوميات المعدات</h3>${entryForm('eday', c, '', 'اختر المعدة واكتب الكمية (أيام / ساعات / رحلات)، والسعر يُسحب تلقائيًا من سجل المعدات.')}
+  ${table([dateCol, ['المعدة', r => T(r.equipment)], ['الوحدة', r => T(r.unit)], ['الكمية', r => num(r.qty), 'n q'], ['السعر (ج)', r => r.price, 'n'], ['وقود / مصاريف (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['الموقع / ملاحظات', r => T(r.notes)]], rows,
+    {actions: 1, foot: [null, null, null, null, null, sum(rows, r => r.extra), sum(rows, r => r.total)]})}</div>`;
+}
+function pGift(c){
+  const rows = byDate(c.gift);
+  return `<div class="card"><h3>مراضيات ومجاملات</h3>${entryForm('gift', c, '', 'الإجمالي = عدد الأيام × المبلغ + الإضافي، ويُحتسب كمصروف مدفوع في تاريخه.')}
+  ${table([dateCol, ['البند', r => T(r.item)], ...stCols, ['عدد الأيام', r => num(r.days), 'n q'], ['المبلغ (ج)', r => num(r.amount), 'n'], ['إضافي (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['ملاحظات', r => T(r.notes)]], rows,
+    {actions: 1, foot: [null, null, null, null, null, null, sum(rows, r => r.extra), sum(rows, r => r.total)]})}</div>`;
+}
+function pEmployees(c){
+  return `<div class="card"><h3>سجل الموظفين</h3>${entryForm('employee', c, '', 'سجّل الموظف ومرتبه الشهري مرة واحدة. الرصيد الموجب = مرتب مستحق لم يُصرف، والسالب = سلفة مصروفة زيادة.')}
+  ${table([['اسم الموظف', r => T(r.name)], ['الوظيفة', r => T(r.job)], ['المرتب الشهري (ج)', r => num(r.salary), 'n'], ['عدد الأشهر', r => r.months, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n'], ['ملاحظات', r => T(r.notes)]], c.employees,
+    {actions: 1, foot: [null, null, null, null, sum(c.employees, r => r.due), sum(c.employees, r => r.paid), sum(c.employees, r => r.bal)]})}</div>${paysBlock('employee', c, 'السلف والمرتبات المصروفة تُسجّل هنا.')}`;
+}
+function pSalary(c){
+  const rows = byDate(c.salary);
+  return `<div class="card"><h3>رواتب الموظفين</h3>${entryForm('salary', c, '', 'سجّل كل شهر لكل موظف، والمرتب الأساسي يُسحب تلقائيًا ويُحسب الصافي.')}
+  ${table([['الشهر', r => esc(r.date ? monthName(r.date) : '')], ['الموظف', r => T(r.employee)], ['المرتب الأساسي (ج)', r => r.base, 'n'], ['حوافز / بدلات (ج)', r => num(r.bonus), 'n'], ['خصومات / غياب (ج)', r => num(r.deduct), 'n'], ['الصافي المستحق (ج)', r => r.net, 'n'], ['ملاحظات', r => T(r.notes)]], rows,
+    {actions: 1, foot: [null, null, sum(rows, r => r.base), sum(rows, r => r.bonus), sum(rows, r => r.deduct), sum(rows, r => r.net)]})}</div>`;
 }
 
-function claimTotals(pid){
-  const type = val('c_type') || 'client', sub = val('c_sub');
-  const items = boqOf(pid), last = lastOf(pid, type, sub);
-  let cum = 0;
-  const lines = items.map(b => {
-    const q = num(val('q_' + b.id)); const v = q * num(b.rate); cum += v;
-    return {boqId: b.id, code: b.code || '', desc: b.desc || '', unit: b.unit || '', rate: num(b.rate), qty: q, value: v};
-  });
-  const prev = last ? num(last.cum) : 0, current = cum - prev, retPct = num(val('c_ret'));
-  const retention = current * retPct / 100;
-  return {type, sub, lines, cum, prev, current, retPct, retention, net: current - retention, no: claimsOf(pid, type, sub).length + 1};
+/* ================= daily reports ================= */
+function repRow(r){
+  const d = new Date(r.created_at);
+  return `<div class="rep ${openReport === r.id ? 'on' : ''}" data-act="openReport" data-id="${esc(r.id)}"><div><b>${esc(r.subject || 'تقرير الموقع')}</b><div class="meta n">${esc(r.stamp || iso(d))}${r.items ? ' · ' + r.items + ' حركة' : ''}</div></div></div>`;
+}
+function vReports(){
+  let h = `<div class="row spread"><div><h2>التقرير اليومي</h2><p class="lead">كل حركة تُسجَّل من نموذج الموقع تظهر هنا تلقائيًا بنفس شكل التقرير المرسل على البريد الإلكتروني.</p></div>
+    <a class="btn amber" href="${esc(CFG.formUrl)}" target="_blank" rel="noopener">+ تسجيل حركة من الموقع</a></div>`;
+  if (!S.reports.length) return h + `<div class="card empty"><b>لا توجد تقارير بعد</b>أول تقرير سيظهر هنا فور إرسال النموذج.</div>`;
+  h += `<div class="acc"><div class="side" style="max-height:78vh;overflow:auto">${S.reports.map(repRow).join('')}</div><div>`;
+  if (!openReport) h += `<div class="card empty"><b>اختر تقريرًا</b>اضغط على أي تقرير من القائمة لعرضه.</div>`;
+  else if (reportHtml[openReport] == null) h += `<div class="card empty"><b>جارٍ تحميل التقرير…</b></div>`;
+  else h += `<div class="row spread" style="margin-bottom:8px"><span class="meta">${esc((S.reports.find(r => r.id === openReport) || {}).subject || '')}</span>
+      ${profile && profile.role === 'admin' ? `<button class="btn danger sm" data-act="delReport" data-id="${esc(openReport)}">حذف التقرير</button>` : ''}</div><iframe class="frame" id="repFrame" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>`;
+  return h + '</div></div>';
+}
+async function loadReport(id){
+  const {data, error} = await sb.from('site_reports').select('html').eq('id', id).maybeSingle();
+  reportHtml[id] = error || !data ? '<p style="font-family:sans-serif;padding:20px">تعذّر تحميل التقرير.</p>' : data.html;
+  render();
 }
 
-function claimCalc(){
-  const pid = claimProject; if (!pid || !document.getElementById('c_sum')) return;
-  const t = claimTotals(pid);
-  boqOf(pid).forEach(b => {
-    const pv = document.getElementById('prev_' + b.id); if (pv) pv.textContent = qfmt(prevQty(pid, t.type, t.sub, b.id));
-    const vv = document.getElementById('v_' + b.id); if (vv) vv.textContent = money(num(val('q_' + b.id)) * num(b.rate));
-  });
-  $('#c_sum').innerHTML = `<div><span>رقم المستخلص</span><b class="n">${t.no}</b></div>
-    <div><span>إجمالي الأعمال التراكمية</span><b class="n">${money(t.cum)}</b></div>
-    <div><span>المستخلصات السابقة</span><b class="n">${money(t.prev)}</b></div>
-    <div><span>قيمة المستخلص الحالي</span><b class="n">${money(t.current)}</b></div>
-    <div><span>المحتجز ${t.retPct}%</span><b class="n">${money(t.retention)}</b></div>
-    <div><span>الصافي المستحق</span><b class="n">${money(t.net)}</b></div>`;
-}
-
-function vClaims(){
-  let h = `<div class="row spread"><div><h2>المستخلصات</h2><p class="lead">مستخلصات العملاء ومقاولي الباطن بالكميات التراكمية.</p></div></div>`;
-  if (!S.projects.length) return h + noProjects();
-  claimProject = defaultProject(claimProject);
-  h += `<div class="card row spread"><label style="min-width:260px;flex:1;max-width:360px">المشروع<select id="c_proj" data-change="claimProject">${projectOptions(claimProject)}</select></label>
-    ${readOnly || showClaimForm ? '' : '<button class="btn amber" data-act="newClaim">+ مستخلص جديد</button>'}</div>`;
-  if (showClaimForm && !readOnly) h += claimForm(claimProject);
-  const list = claimsOf(claimProject).sort((a, b) => (a.type === b.type ? 0 : a.type === 'client' ? -1 : 1) || String(a.sub || '').localeCompare(String(b.sub || '')) || num(a.no) - num(b.no));
-  if (!list.length) return h + (showClaimForm ? '' : `<div class="card empty"><b>مفيش مستخلصات للمشروع ده</b>اضغط "مستخلص جديد" عشان تعمل أول واحد.</div>`);
-  h += `<div class="card"><h3>المستخلصات المسجلة</h3><div class="scroll"><table class="tbl"><thead><tr><th>رقم</th><th>النوع</th><th>التاريخ</th><th>الفترة</th><th>التراكمي</th><th>السابق</th><th>الحالي</th><th>المحتجز</th><th>الصافي</th>${readOnly ? '' : '<th></th>'}</tr></thead><tbody>`;
-  list.forEach(c => {
-    const open = openClaim === c.id;
-    h += `<tr class="click" data-act="toggleClaim" data-id="${esc(c.id)}"><td class="n"><b>${esc(c.no)}</b></td>
-      <td>${c.type === 'sub' ? `<span class="badge b-sub">باطن: ${esc(c.sub)}</span>` : '<span class="badge b-act">عميل</span>'}</td>
-      <td class="n">${esc(c.date)}</td><td>${esc(c.period)}</td><td class="n">${money(c.cum)}</td><td class="n">${money(c.prev)}</td>
-      <td class="n"><b>${money(c.current)}</b></td><td class="n">${money(c.retention)}</td><td class="n"><b>${money(c.net)}</b></td>
-      ${readOnly ? '' : `<td><button class="btn danger sm" data-act="delClaim" data-id="${esc(c.id)}">حذف</button></td>`}</tr>`;
-    if (open){
-      h += `<tr class="detail"><td colspan="${readOnly ? 9 : 10}"><table class="tbl"><thead><tr><th>البند</th><th>الوحدة</th><th>الكمية التراكمية</th><th>سعر الوحدة</th><th>القيمة</th></tr></thead><tbody>
-        ${(c.lines || []).filter(l => num(l.qty)).map(l => `<tr><td>${esc(l.code ? l.code + ' - ' : '')}${esc(l.desc)}</td><td>${esc(l.unit)}</td><td class="n">${qfmt(l.qty)}</td><td class="n">${money(l.rate)}</td><td class="n">${money(l.value)}</td></tr>`).join('') || '<tr><td colspan="5" class="meta">مفيش كميات</td></tr>'}
-        </tbody></table></td></tr>`;
-    }
-  });
-  const cl = list.filter(c => c.type === 'client');
-  h += `</tbody></table></div><p class="meta n" style="margin:12px 0 0">إجمالي المستخلص للعميل: ${money(sum(cl, c => c.current))} · المحتجز: ${money(sum(cl, c => c.retention))} · الصافي: ${money(sum(cl, c => c.net))}</p></div>`;
-  return h;
-}
-
-function vSetup(){
-  return `<div class="card login"><h3>النظام محتاج إعداد</h3><p>اكتب رابط مشروع Supabase والمفتاح العام (anon key) في ملف <b>config.js</b>، وبعدين ارفع الملفات تاني. الخطوات كلها في ملف دليل التشغيل.</p></div>`;
+/* ================= auth views (Modern Standard Arabic) ================= */
+const WORKS = [
+  ['طرق سريعة', 'رصف وتوسعة الطرق والمحاور', 'road'], ['حفر وردم', 'أعمال الحفر والردم والدمك', 'dig'], ['بنية تحتية', 'شبكات المياه والصرف والمرافق', 'infra'],
+  ['ميول طرق', 'تشكيل وحماية ميول الجسور', 'slope'], ['ميول قطارات', 'جسور السكك الحديدية والقطار السريع', 'rail'], ['كباري وأعمال صناعية', 'الخرسانات والأعمال الصناعية', 'bridge']
+];
+function art(k){
+  const sky = '<rect width="240" height="150" fill="#E8EEF5"/>';
+  const A = {
+    road: `${sky}<circle cx="200" cy="34" r="14" fill="#F6C9B8"/><polygon points="0,150 240,150 240,92 0,92" fill="#C9D3C0"/><polygon points="60,150 180,150 128,70 112,70" fill="#3B4656"/>
+      <polygon points="117,150 123,150 121,70 119,70" fill="none"/>${[0,1,2,3,4].map(i => { const y1 = 74 + i * 16, y2 = y1 + 9, w1 = 0.6 + i * 0.6, w2 = w1 + 0.4; return `<polygon points="${120 - w1},${y1} ${120 + w1},${y1} ${120 + w2},${y2} ${120 - w2},${y2}" fill="#E4572E"/>`; }).join('')}
+      <polygon points="60,150 66,150 115,70 112,70" fill="#fff"/><polygon points="174,150 180,150 128,70 125,70" fill="#fff"/>
+      <rect x="168" y="52" width="4" height="40" fill="#0B1F3A"/><rect x="150" y="44" width="42" height="16" rx="2" fill="#1f7a55"/><rect x="155" y="50" width="20" height="3" fill="#fff"/>`,
+    dig: `${sky}<rect y="96" width="240" height="54" fill="#B08868"/><path d="M0 96 H90 L104 128 H160 L172 96 H240 V150 H0Z" fill="#9A7458"/><path d="M90 96 L104 128 H160 L172 96" fill="#7C5B44"/>
+      <path d="M176 96 Q200 70 226 96Z" fill="#C79F7C"/><rect x="26" y="76" width="56" height="14" rx="4" fill="#0B1F3A"/><rect x="40" y="56" width="30" height="22" rx="3" fill="#E4572E"/><rect x="58" y="60" width="9" height="10" fill="#cfe0f0"/>
+      <rect x="22" y="88" width="64" height="9" rx="4.5" fill="#3B4656"/><path d="M68 60 L118 40 L134 82" stroke="#E4572E" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M128 82 l14 4 l-4 14 l-16 -6z" fill="#3B4656"/>`,
+    infra: `${sky}<rect y="70" width="240" height="80" fill="#B08868"/><rect y="64" width="240" height="8" fill="#8f9aa6"/><rect x="40" y="70" width="160" height="80" fill="#9A7458"/>
+      <rect x="40" y="104" width="160" height="22" fill="#0B1F3A"/><rect x="40" y="104" width="160" height="5" fill="#2a3b55"/><circle cx="120" cy="115" r="5" fill="#E4572E"/>
+      <rect x="54" y="128" width="132" height="10" rx="5" fill="#A2AAB4"/><rect x="104" y="40" width="32" height="64" fill="#cfd5dd"/><rect x="100" y="36" width="40" height="8" rx="2" fill="#3B4656"/>
+      <path d="M30 64 l10 -26 l10 26" fill="#E4572E"/><rect x="28" y="56" width="24" height="3" fill="#fff"/>`,
+    slope: `${sky}<rect y="128" width="240" height="22" fill="#B08868"/><polygon points="10,128 80,70 160,70 230,128" fill="#C79F7C"/>
+      <polygon points="10,128 80,70 92,70 26,128" fill="#8f9aa6"/><polygon points="230,128 160,70 148,70 214,128" fill="#8f9aa6"/>
+      ${[0,1,2,3,4].map(i => `<line x1="${18 + i * 13}" y1="${122 - i * 10.8}" x2="${30 + i * 13}" y2="${122 - i * 10.8}" stroke="#6b7684" stroke-width="2"/><line x1="${210 - i * 13}" y1="${122 - i * 10.8}" x2="${222 - i * 13}" y2="${122 - i * 10.8}" stroke="#6b7684" stroke-width="2"/>`).join('')}
+      <rect x="80" y="62" width="80" height="9" fill="#3B4656"/><rect x="80" y="70" width="80" height="4" fill="#A2AAB4"/>${[0,1,2,3].map(i => `<rect x="${86 + i * 19}" y="65.5" width="9" height="2" fill="#fff"/>`).join('')}
+      <text x="40" y="112" font-size="10" fill="#0B1F3A" font-family="Sora">1:2</text><text x="186" y="112" font-size="10" fill="#0B1F3A" font-family="Sora">1:2</text>`,
+    rail: `${sky}<rect y="128" width="240" height="22" fill="#B08868"/><polygon points="0,128 70,80 170,80 240,128" fill="#C79F7C"/><polygon points="0,128 70,80 80,80 14,128" fill="#7d8a5a"/><polygon points="240,128 170,80 160,80 226,128" fill="#7d8a5a"/>
+      <polygon points="70,80 170,80 162,70 78,70" fill="#8f9aa6"/>${[0,1,2,3,4,5,6,7].map(i => `<rect x="${82 + i * 10}" y="66" width="6" height="5" fill="#6b4f3a"/>`).join('')}
+      <rect x="78" y="64" width="84" height="2.5" fill="#3B4656"/><rect x="78" y="69" width="84" height="2.5" fill="#3B4656"/>
+      <rect x="96" y="36" width="70" height="26" rx="10" fill="#fff"/><rect x="96" y="54" width="70" height="5" fill="#E4572E"/><rect x="104" y="42" width="40" height="8" rx="2" fill="#0B1F3A"/><path d="M166 40 q14 6 14 22 h-14z" fill="#0B1F3A"/>`,
+    bridge: `${sky}<rect y="118" width="240" height="32" fill="#7FA6C9"/><rect x="0" y="58" width="240" height="12" fill="#A2AAB4"/><rect x="0" y="54" width="240" height="5" fill="#3B4656"/>
+      ${[40, 120, 200].map(x => `<rect x="${x - 7}" y="70" width="14" height="58" fill="#cfd5dd"/><rect x="${x - 13}" y="66" width="26" height="7" fill="#8f9aa6"/>`).join('')}
+      <path d="M0 70 Q40 96 80 70 Q120 96 160 70 Q200 96 240 70" fill="none" stroke="#8f9aa6" stroke-width="3"/>
+      <rect x="150" y="40" width="40" height="16" rx="3" fill="#E4572E"/><circle cx="160" cy="56" r="4" fill="#0B1F3A"/><circle cx="182" cy="56" r="4" fill="#0B1F3A"/>
+      <path d="M0 128 q30 -6 60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-opacity=".6" fill="none"/>`
+  };
+  return `<svg viewBox="0 0 240 150" role="img" aria-hidden="true">${A[k]}</svg>`;
 }
 function vLogin(){
-  return `<div class="card login"><h3>تسجيل الدخول</h3><div class="grid" style="grid-template-columns:1fr">
-    <label>الإيميل<input id="l_email" type="email" autocomplete="username"></label>
-    <label>كلمة السر<input id="l_pass" type="password" autocomplete="current-password"></label></div>
-    <div class="row" style="margin-top:14px"><button class="btn amber" data-act="login">دخول</button><button class="btn ghost" data-act="forgot">نسيت كلمة السر</button></div>
-    <p class="meta" style="margin:12px 0 0">الحسابات بيعملها مدير النظام بس. لو مالكش حساب كلّم المدير.</p></div>`;
+  return `<div class="lwrap"><div class="card login"><h3>تسجيل الدخول</h3><div class="grid" style="grid-template-columns:1fr">
+    <label>البريد الإلكتروني<input id="l_email" type="email" autocomplete="username"></label>
+    <label>كلمة المرور<input id="l_pass" type="password" autocomplete="current-password"></label></div>
+    <div class="row" style="margin-top:14px"><button class="btn amber" data-act="login">دخول</button><button class="btn ghost" data-act="forgot">نسيت كلمة المرور؟</button></div>
+    <p class="meta" style="margin:12px 0 0">تُنشأ الحسابات من قِبل مدير النظام فقط. إن لم يكن لديك حساب، يُرجى التواصل مع المدير.</p></div>
+  <div class="hero"><h2>نُنفّذ مشروعات الطرق والبنية التحتية بدقة والتزام</h2>
+    <p class="lead">نظام إدارة متكامل لمتابعة المشروعات والحسابات والتقارير اليومية للمواقع.</p>
+    <div class="works">${WORKS.map(([t, s, k]) => `<div class="work">${art(k)}<div><b>${t}</b><span>${s}</span></div></div>`).join('')}</div></div></div>`;
 }
 function vSetPassword(){
-  return `<div class="card login"><h3>اختار كلمة سر</h3><div class="grid" style="grid-template-columns:1fr">
-    <label>كلمة السر الجديدة (8 حروف على الأقل)<input id="n_pass1" type="password" autocomplete="new-password"></label>
-    <label>اكتبها تاني<input id="n_pass2" type="password" autocomplete="new-password"></label></div>
+  return `<div class="card login" style="max-width:420px;margin:30px auto"><h3>اختيار كلمة المرور</h3><div class="grid" style="grid-template-columns:1fr">
+    <label>كلمة المرور الجديدة (8 أحرف على الأقل)<input id="n_pass1" type="password" autocomplete="new-password"></label>
+    <label>أعد كتابة كلمة المرور<input id="n_pass2" type="password" autocomplete="new-password"></label></div>
     <div style="margin-top:14px"><button class="btn amber" data-act="setPass">حفظ ودخول</button></div></div>`;
 }
 function vUsers(){
-  if (!profile || profile.role !== 'admin') return `<div class="card empty"><b>الصفحة دي للمدير بس</b></div>`;
-  let h = `<h2>المستخدمين والصلاحيات</h2><p class="lead">إضافة مستخدم جديد بتتم من لوحة Supabase (دعوة بالإيميل)، وبعدين تحدد صلاحيته هنا.</p>
-  <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>الاسم</th><th>الإيميل</th><th>الصلاحية</th></tr></thead><tbody>`;
+  if (!profile || profile.role !== 'admin') return `<div class="card empty"><b>هذه الصفحة للمدير فقط</b></div>`;
+  let h = `<h2>المستخدمين والصلاحيات</h2><p class="lead">إضافة مستخدم جديد تتم من لوحة Supabase، ثم تُحدَّد صلاحيته هنا.</p><div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>الصلاحية</th></tr></thead><tbody>`;
   profiles.forEach(u => {
-    h += `<tr><td>${esc(u.full_name)}</td><td class="n" dir="ltr" style="text-align:right">${esc(u.email)}</td><td>
-      <select data-change="role" data-id="${esc(u.id)}" ${u.id === session.user.id ? 'disabled title="مش هتقدر تغيّر صلاحيتك"' : ''}>
+    h += `<tr><td>${esc(u.full_name)}</td><td class="n" dir="ltr" style="text-align:right">${esc(u.email)}</td><td><select data-change="role" data-id="${esc(u.id)}" ${u.id === session.user.id ? 'disabled' : ''}>
       ${Object.keys(ROLES).map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLES[r]}</option>`).join('')}</select></td></tr>`;
   });
-  return h + `</tbody></table></div></div>`;
+  return h + '</tbody></table></div></div>';
 }
 
-/* ---------- render (keeps what the user typed) ---------- */
+/* ================= render ================= */
 function render(){
   const app = $('#app');
-  const keep = {}; app.querySelectorAll('input[id],select[id],textarea[id]').forEach(el => keep[el.id] = el.value);
+  const keep = {}; app.querySelectorAll('input[id],select[id],textarea[id]').forEach(el => { if (el.type !== 'password') keep[el.id] = el.value; });
   const focus = document.activeElement && document.activeElement.id;
   let html;
-  if (mode === 'setup') html = vSetup();
-  else if (mode === 'login') html = vLogin();
+  if (mode === 'login') html = vLogin();
   else if (mode === 'password') html = vSetPassword();
-  else if (mode === 'loading') html = `<div class="card empty"><b>جاري التحميل…</b></div>`;
-  else html = (readOnly ? '<div class="note">عندك صلاحية عرض بس، مش هتقدر تضيف أو تعدل.</div>' : '') +
-    ({dash: vDash, projects: vProjects, daily: vDaily, claims: vClaims, users: vUsers}[view] || vDash)();
+  else if (mode === 'loading') html = `<div class="card empty"><b>جارٍ التحميل…</b></div>`;
+  else html = (readOnly ? '<div class="note">لديك صلاحية عرض فقط.</div>' : '') + ({dash: vDash, projects: vProjects, accounts: vAccounts, reports: vReports, users: vUsers}[view] || vDash)();
   app.innerHTML = html;
-  Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el) el.value = keep[id]; });
-  if (document.getElementById('c_type')) { $('#c_subWrap').style.display = val('c_type') === 'sub' ? '' : 'none'; claimCalc(); }
+  Object.keys(keep).forEach(id => { const el = document.getElementById(id); if (el && !el.dataset.change) el.value = keep[id]; });
   if (focus) { const f = document.getElementById(focus); if (f) f.focus(); }
+  const fr = document.getElementById('repFrame'); if (fr && openReport) fr.srcdoc = '<base target="_blank">' + (reportHtml[openReport] || '');
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
-  $('#tabs').hidden = mode !== 'db';
+  $('#tabs').hidden = mode !== 'db'; $('#top').classList.toggle('solo', mode !== 'db');
   $('#usersTab').hidden = !(profile && profile.role === 'admin');
-  const ub = $('#userBox');
-  ub.innerHTML = session && mode !== 'password' ? `<span>${esc((profile && profile.full_name) || session.user.email)} · ${esc(ROLES[profile && profile.role] || '')}</span><button data-act="logout">خروج</button>` : '';
+  $('#xlsBtn').hidden = !(mode === 'db' && S.projects.length);
+  $('#userBox').innerHTML = session && mode !== 'password' ? `<span>${esc((profile && profile.full_name) || session.user.email)} · ${esc(ROLES[profile && profile.role] || '')}</span><button data-act="logout">خروج</button>` : '';
 }
-function go(v){ view = v; window.scrollTo(0, 0); render(); }
+function go(v){ view = v; editId = null; $('#app').innerHTML = ''; window.scrollTo(0, 0); render(); }
+function clearForm(){ document.querySelectorAll('#app .formcard input, #app .formcard select').forEach(el => { if (el.id) el.remove(); }); }
 
-/* ---------- events ---------- */
+/* ================= Excel export ================= */
+function loadXlsx(){
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+}
+async function exportXlsx(){
+  const pid = (view === 'projects' && curProject) ? curProject : pickProject(accProject);
+  const p = proj(pid); if (!p) { toast('اختر مشروعًا أولًا'); return; }
+  toast('جارٍ تجهيز ملف Excel…');
+  try { await loadXlsx(); } catch(e){ toast('تعذّر تحميل أداة Excel، تأكد من الاتصال'); return; }
+  const c = calc(pid), wb = XLSX.utils.book_new(), i = p.info || {};
+  const add = (name, rows, widths) => { const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = (widths || []).map(w => ({wch: w})); XLSX.utils.book_append_sheet(wb, ws, name); };
+  const n = v => Math.round(num(v) * 100) / 100;
+  const pc = v => v == null ? '' : Math.round(v * 10000) / 100 + '%';
+  add('معلومات المشروع', [['معلومات المشروع'], [], ['اسم المشروع', p.name], ['جهة الإسناد / المالك', p.client], ['الموقع', p.location], ['نوع الأعمال', i.workType || ''], ['رقم العقد', i.contractNo || ''],
+    ['المقاول الرئيسي', i.mainContractor || ''], ['الاستشاري', i.consultant || ''], ['من محطة', st(i.fromSt)], ['إلى محطة', st(i.toSt)], ['قيمة التعاقد', n(p.value)], ['تاريخ البداية', p.start], ['تاريخ النهاية', p.end],
+    ['مهندس الموقع', i.engineer || ''], ['وصف الأعمال', i.desc || ''], ['ملاحظات', i.notes || ''], [], ['تاريخ التصدير', today()]], [26, 50]);
+  add('لوحة المتابعة', [['لوحة متابعة المصروفات ونسبة الإنجاز'], ['حتى تاريخ: ' + today()], [], ['أولًا: المصروفات حسب البند'], ['البند', 'التكلفة المستحقة (ج)', 'المدفوع فعليًا (ج)', 'المتبقي علينا (ج)', '% من التكلفة'],
+    ...c.cats.map(x => [x.label, n(x.due), n(x.paid), n(x.rem), c.totalDue ? pc(x.due / c.totalDue) : '']), ['الإجمالي', n(c.totalDue), n(c.totalPaid), n(c.totalDue - c.totalPaid), ''], [],
+    ['ثانيًا: نسبة الإنجاز والربحية'], ['إجمالي قيمة التعاقد مع المقاولين', n(c.subContracts)], ['نسبة إنجاز المقاولين (مرجحة بالقيمة)', pc(c.subPct)], ['قيمة تعاقدي مع المقاول الرئيسي', n(c.contract)],
+    ['قيمة المنفذ حتى الآن', n(c.executed)], ['نسبة إنجازي', pc(c.myPct)], ['الربح التقديري حتى الآن', n(c.profit)], ['هامش الربح التقديري', pc(c.margin)], ['المستلم من المقاول الرئيسي', n(c.received)], ['صافي الموقف النقدي', n(c.cash)], [],
+    ['ثالثًا: المقاولين'], ['المقاول', 'البند', 'نسبة الإنجاز', 'قيمة المنفذ (ج)', 'المدفوع (ج)', 'الرصيد (ج)'], ...c.contractors.map(r => [r.name, r.item || '', pc(r.pct), n(r.execVal), n(r.paid), n(r.bal)])], [38, 20, 18, 18, 16, 16]);
+  { const D = closingData(c, closeStart), labels = CATS.map(x => x[1]);
+    const block = periods => { let cum = 0; return periods.map(([l, a, b]) => { const r = D.sumRange(a, b), t = sum(D.keys, k => r[k]); cum += t; return [l, a, b].concat(D.keys.map(k => n(r[k])), [n(t), n(cum)]); }); };
+    const hdr = ['الفترة', 'من', 'إلى'].concat(labels, ['إجمالي الفترة', 'التراكمي']);
+    add('تقفيل الحسابات', [['تقفيل الحسابات: المصروفات المدفوعة (شهري / أسبوعي)'], ['إجمالي المدفوع لكل المشروع', n(sum(c.cashOut, x => x.amount))], [], ['أولًا: التقفيل الشهري'], hdr, ...block(D.months), [],
+      ['ثانيًا: التقفيل الأسبوعي (من السبت إلى الجمعة)'], hdr, ...block(D.weeks)], [16, 12, 12, 16, 14, 14, 12, 12, 16, 18, 15, 15]); }
+  const paysRows = cat => { const rows = byDate(c.pays.filter(x => x.cat === cat)); return [[], ['المدفوعات'], ['م', 'الاسم', 'التاريخ', 'المبلغ (ج)', 'البيان', 'ملاحظات'], ...rows.map((r, k) => [k + 1, r.name, r.date, n(r.amount), r.stmt || '', r.notes || '']), ['إجمالي المدفوعات', '', '', n(sum(rows, r => r.amount))]]; };
+  const idx = (rows, f) => rows.map((r, k) => [k + 1].concat(f(r)));
+  add('المقاولين', [['سجل المقاولين من الباطن'], [], ['م', 'اسم المقاول', 'البند / نوع العمل', 'الوحدة', 'الكمية التعاقدية', 'سعر الوحدة (ج)', 'قيمة التعاقد (ج)', 'الكمية المنفذة', 'نسبة الإنجاز', 'قيمة المنفذ (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+    ...idx(c.contractors, r => [r.name, r.item || '', r.unit || '', n(r.qty), n(r.price), n(r.contractVal), n(r.exec), pc(r.pct), n(r.execVal), n(r.paid), n(r.bal), r.notes || '']),
+    ['الإجمالي', '', '', '', '', '', n(sum(c.contractors, r => r.contractVal)), '', pc(c.subPct), n(sum(c.contractors, r => r.execVal)), n(sum(c.contractors, r => r.paid)), n(sum(c.contractors, r => r.bal))], ...paysRows('contractor')], [5, 22, 18, 8, 14, 12, 15, 13, 11, 15, 14, 14, 20]);
+  add('أعمال المقاولين', [['سجل الأعمال المنفذة بواسطة المقاولين'], [], ['م', 'التاريخ', 'المقاول', 'من محطة', 'إلى محطة', 'الوحدة', 'الكمية المنفذة', 'القيمة (ج)', 'ملاحظات'],
+    ...idx(byDate(c.cwork), r => [r.date, r.contractor, st(r.from), st(r.to), r.unit, n(r.qty), n(r.value), r.notes || '']), ['إجمالي قيمة الأعمال', '', '', '', '', '', '', n(sum(c.cwork, r => r.value))]], [5, 12, 22, 11, 11, 8, 14, 14, 24]);
+  add('الموردين', [['سجل موردي الخرسانة'], [], ['م', 'المورد', 'البند / الرتبة', 'الوحدة', 'سعر المتر المسطح (ج/م2)', 'المساحة الموردة (م2)', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+    ...idx(c.suppliers, r => [r.name, r.grade || '', r.unit || 'م2', n(r.price), n(r.area), n(r.due), n(r.paid), n(r.bal), r.notes || '']), ['الإجمالي', '', '', '', '', n(sum(c.suppliers, r => r.area)), n(sum(c.suppliers, r => r.due)), n(sum(c.suppliers, r => r.paid)), n(sum(c.suppliers, r => r.bal))], ...paysRows('supplier')], [5, 22, 14, 8, 18, 16, 14, 14, 14, 20]);
+  add('توريد الخرسانة', [['توريد الخرسانة'], [], ['م', 'التاريخ', 'المورد', 'من محطة', 'إلى محطة', 'المساحة الموردة (م2)', 'سعر المتر (ج)', 'الإجمالي (ج)', 'رقم الإذن / ملاحظات'],
+    ...idx(byDate(c.concrete), r => [r.date, r.supplier, st(r.from), st(r.to), n(r.area), n(r.price), n(r.total), r.ref || '']), ['الإجمالي', '', '', '', '', n(sum(c.concrete, r => r.area)), '', n(sum(c.concrete, r => r.total))]], [5, 12, 22, 11, 11, 16, 12, 14, 22]);
+  add('العمال', [['سجل العمالة اليومية'], [], ['م', 'اسم العامل', 'المهنة', 'اليومية (ج)', 'عدد الأيام', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+    ...idx(c.workers, r => [r.name, r.trade || '', n(r.daily), n(r.days), n(r.due), n(r.paid), n(r.bal), r.notes || '']), ['الإجمالي', '', '', '', n(sum(c.workers, r => r.days)), n(sum(c.workers, r => r.due)), n(sum(c.workers, r => r.paid)), n(sum(c.workers, r => r.bal))], ...paysRows('worker')], [5, 20, 14, 12, 11, 14, 14, 14, 20]);
+  add('يوميات العمال', [['يوميات العمال'], [], ['م', 'التاريخ', 'العامل', 'عدد الأيام', 'اليومية (ج)', 'إضافي / مكافأة (ج)', 'الإجمالي (ج)', 'الموقع / ملاحظات'],
+    ...idx(byDate(c.wday), r => [r.date, r.worker, n(r.days), n(r.daily), n(r.extra), n(r.total), r.notes || '']), ['الإجمالي', '', '', n(sum(c.wday, r => r.days)), '', n(sum(c.wday, r => r.extra)), n(sum(c.wday, r => r.total))]], [5, 12, 20, 11, 12, 15, 14, 24]);
+  add('يوميات المساح', [['يوميات المساح'], [], ['م', 'التاريخ', 'المساح', 'من محطة', 'إلى محطة', 'عدد الأيام', 'اليومية (ج)', 'إضافي (ج)', 'الإجمالي (ج)', 'ملاحظات'],
+    ...idx(byDate(c.survey), r => [r.date, r.surveyor, st(r.from), st(r.to), n(r.days), n(r.daily), n(r.extra), n(r.total), r.notes || '']), ['الإجمالي', '', '', '', '', n(sum(c.survey, r => r.days)), '', n(sum(c.survey, r => r.extra)), n(sum(c.survey, r => r.total))], ...paysRows('survey')], [5, 12, 18, 11, 11, 10, 12, 12, 14, 26]);
+  add('المعدات', [['سجل المعدات'], [], ['م', 'اسم المعدة', 'المالك / المورد', 'الوحدة', 'السعر (ج)', 'الكمية المستخدمة', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+    ...idx(c.equipment, r => [r.name, r.owner || '', r.unit || '', n(r.price), n(r.used), n(r.due), n(r.paid), n(r.bal), r.notes || '']), ['الإجمالي', '', '', '', '', '', n(sum(c.equipment, r => r.due)), n(sum(c.equipment, r => r.paid)), n(sum(c.equipment, r => r.bal))], ...paysRows('equipment')], [5, 20, 18, 8, 12, 14, 14, 14, 14, 20]);
+  add('مراضيات ومجاملات', [['مراضيات ومجاملات'], [], ['م', 'التاريخ', 'البند', 'من محطة', 'إلى محطة', 'عدد الأيام', 'المبلغ', 'إضافي (ج)', 'الإجمالي (ج)', 'ملاحظات'],
+    ...idx(byDate(c.gift), r => [r.date, r.item, st(r.from), st(r.to), n(r.days), n(r.amount), n(r.extra), n(r.total), r.notes || '']), ['الإجمالي', '', '', '', '', '', '', n(sum(c.gift, r => r.extra)), n(sum(c.gift, r => r.total))]], [5, 12, 20, 11, 11, 10, 12, 12, 14, 26]);
+  add('يوميات المعدات', [['يوميات المعدات'], [], ['م', 'التاريخ', 'المعدة', 'الوحدة', 'الكمية', 'السعر (ج)', 'وقود / مصاريف إضافية (ج)', 'الإجمالي (ج)', 'الموقع / ملاحظات'],
+    ...idx(byDate(c.eday), r => [r.date, r.equipment, r.unit, n(r.qty), n(r.price), n(r.extra), n(r.total), r.notes || '']), ['الإجمالي', '', '', '', '', '', n(sum(c.eday, r => r.extra)), n(sum(c.eday, r => r.total))]], [5, 12, 20, 8, 10, 12, 20, 14, 24]);
+  add('الموظفين', [['سجل الموظفين'], [], ['م', 'اسم الموظف', 'الوظيفة', 'المرتب الشهري (ج)', 'عدد الأشهر', 'المستحق (ج)', 'المدفوع (ج)', 'الرصيد (ج)', 'ملاحظات'],
+    ...idx(c.employees, r => [r.name, r.job || '', n(r.salary), r.months, n(r.due), n(r.paid), n(r.bal), r.notes || '']), ['الإجمالي', '', '', '', '', n(sum(c.employees, r => r.due)), n(sum(c.employees, r => r.paid)), n(sum(c.employees, r => r.bal))], ...paysRows('employee')], [5, 20, 16, 16, 11, 14, 14, 14, 20]);
+  add('رواتب الموظفين', [['رواتب الموظفين'], [], ['م', 'الشهر', 'الموظف', 'المرتب الأساسي (ج)', 'حوافز / بدلات (ج)', 'خصومات / غياب (ج)', 'الصافي المستحق (ج)', 'ملاحظات'],
+    ...idx(byDate(c.salary), r => [r.date ? monthName(r.date) : '', r.employee, n(r.base), n(r.bonus), n(r.deduct), n(r.net), r.notes || '']), ['الإجمالي', '', '', n(sum(c.salary, r => r.base)), n(sum(c.salary, r => r.bonus)), n(sum(c.salary, r => r.deduct)), n(sum(c.salary, r => r.net))]], [5, 14, 20, 16, 16, 16, 16, 20]);
+  add('مستخلصات المقاول الرئيسي', [['مستخلصات المقاول الرئيسي'], [], ['م', 'رقم المستخلص', 'التاريخ', 'قيمة الأعمال التراكمية (ج)', 'قيمة المستخلص الحالي (ج)', 'المستلم (ج)', 'ملاحظات'],
+    ...idx(c.mclaim, (r) => { const k = c.mclaim.indexOf(r); return [n(r.no), r.date, n(r.cum), n(num(r.cum) - (k ? num(c.mclaim[k - 1].cum) : 0)), n(r.received), r.notes || '']; }), ['الإجمالي', '', '', n(c.executed), '', n(c.received)]], [5, 13, 12, 22, 20, 14, 24]);
+  wb.Workbook = {Views: [{RTL: true}]};
+  const safe = p.name.replace(/[\\/:*?"<>|]/g, '-');
+  XLSX.writeFile(wb, `أوان - ${safe} - ${today()}.xlsx`);
+  toast('تم تنزيل ملف Excel');
+}
+
+/* ================= events ================= */
 document.getElementById('tabs').addEventListener('click', e => {
   const b = e.target.closest('button[data-view]'); if (!b) return;
-  if (b.dataset.view === 'projects') curProject = null;
+  if (b.dataset.view === 'projects') { curProject = null; projForm = null; }
   go(b.dataset.view);
 });
-
 function confirmTwice(btn){
   if (btn.classList.contains('armed')) return true;
-  btn.classList.add('armed'); const old = btn.textContent; btn.textContent = 'متأكد؟ اضغط تاني';
+  btn.classList.add('armed'); const old = btn.textContent; btn.textContent = 'تأكيد الحذف؟';
   setTimeout(() => { if (btn.isConnected) { btn.classList.remove('armed'); btn.textContent = old; } }, 3000);
   return false;
 }
-
+function collect(kind){
+  const o = {};
+  for (const [k, l, t, opt] of KD[kind].f){
+    const el = document.getElementById('f_' + kind + '_' + k); let v = el && !el.disabled ? el.value.trim() : '';
+    if (t === 'month' && v) v = v + '-01';
+    if (t === 'num') v = v === '' ? '' : num(v);
+    if (opt && opt.req && (v === '' || v == null)) { toast('يُرجى إدخال: ' + l); if (el) el.focus(); return null; }
+    o[k] = v;
+  }
+  return o;
+}
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act, id = b.dataset.id;
-  if (b.tagName === 'BUTTON' && b.closest('tr.click') && act !== 'toggleClaim') e.stopPropagation();
+  if (b.tagName === 'BUTTON' && b.closest('.pcard,tr.click')) e.stopPropagation();
   switch (act){
     case 'login': {
       const email = val('l_email'), password = document.getElementById('l_pass').value;
-      if (!email || !password) { toast('اكتب الإيميل وكلمة السر'); return; }
-      b.disabled = true;
-      const {error} = await sb.auth.signInWithPassword({email, password});
-      b.disabled = false;
-      if (error) toast('الإيميل أو كلمة السر غلط'); break;
+      if (!email || !password) { toast('يُرجى إدخال البريد الإلكتروني وكلمة المرور'); return; }
+      b.disabled = true; const {error} = await sb.auth.signInWithPassword({email, password}); b.disabled = false;
+      if (error) toast('البريد الإلكتروني أو كلمة المرور غير صحيحة'); break;
     }
     case 'forgot': {
-      const email = val('l_email'); if (!email) { toast('اكتب الإيميل الأول'); return; }
+      const email = val('l_email'); if (!email) { toast('يُرجى كتابة البريد الإلكتروني أولًا'); return; }
       const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
-      toast(error ? 'مش قادر أبعت الإيميل دلوقتي' : 'اتبعتلك لينك على الإيميل'); break;
+      toast(error ? 'تعذّر إرسال الرسالة حاليًا، حاول لاحقًا' : 'أُرسل رابط إعادة التعيين إلى بريدك الإلكتروني'); break;
     }
     case 'setPass': {
       const p1 = document.getElementById('n_pass1').value, p2 = document.getElementById('n_pass2').value;
-      if (p1.length < 8) { toast('كلمة السر لازم تكون 8 حروف على الأقل'); return; }
-      if (p1 !== p2) { toast('الكلمتين مش زي بعض'); return; }
+      if (p1.length < 8) { toast('يجب ألا تقل كلمة المرور عن 8 أحرف'); return; }
+      if (p1 !== p2) { toast('كلمتا المرور غير متطابقتين'); return; }
       const {error} = await sb.auth.updateUser({password: p1});
-      if (error) { toast('مش قادر أحفظ كلمة السر، جرّب تاني'); return; }
-      needPassword = false; history.replaceState(null, '', location.pathname); toast('اتحفظت كلمة السر'); start(); break;
+      if (error) { toast('تعذّر حفظ كلمة المرور، حاول مرة أخرى'); return; }
+      needPassword = false; history.replaceState(null, '', location.pathname); toast('تم حفظ كلمة المرور'); start(); break;
     }
     case 'logout': await sb.auth.signOut(); break;
-    case 'goNewProject': curProject = null; showProjectForm = true; go('projects'); break;
-    case 'newProject': showProjectForm = true; render(); break;
-    case 'cancelProject': showProjectForm = false; render(); break;
+    case 'go': go(id); break;
+    case 'newProject': projForm = 'new'; curProject = null; go('projects'); break;
+    case 'editProject': projForm = id; go('projects'); break;
+    case 'cancelProject': projForm = null; render(); break;
     case 'saveProject': {
-      const name = val('p_name'); if (!name) { toast('اكتب اسم المشروع'); return; }
-      await add('projects', {name, client: val('p_client'), location: val('p_loc'), value: num(val('p_value')), start: val('p_start'), end: val('p_end'), status: 'active', created: Date.now()});
-      showProjectForm = false; ['p_name','p_client','p_loc','p_value','p_end'].forEach(i => { const el = document.getElementById(i); if (el) el.value = ''; });
-      toast('اتحفظ المشروع'); render(); break;
+      const name = val('p_name'); if (!name) { toast('يُرجى كتابة اسم المشروع'); return; }
+      const info = {}; INFO_FIELDS.forEach(([k]) => info[k] = val('pi_' + k)); info.desc = val('pi_desc'); info.notes = val('pi_notes');
+      const old = id && proj(id);
+      const data = {name, client: val('p_client'), location: val('p_loc'), value: val('p_value'), start: val('p_start'), end: val('p_end'), status: old ? old.status : 'active', info: Object.assign({}, old ? old.info : {}, info)};
+      const ok = await write(async () => {
+        if (old) { const {error} = await sb.from('projects').update(projToDb(data)).eq('id', id); if (error) throw error; }
+        else { const {data: r, error} = await sb.from('projects').insert(Object.assign(projToDb(data), {created: Date.now()})).select().single(); if (error) throw error; curProject = r.id; }
+        await loadProjects();
+      });
+      if (ok) { projForm = null; toast('تم حفظ المشروع'); go('projects'); }
+      break;
     }
-    case 'openProject': curProject = id; go('projects'); break;
+    case 'openProject': curProject = id; projForm = null; go('projects'); break;
     case 'backProjects': curProject = null; go('projects'); break;
-    case 'toggleStatus': { const p = proj(id); if (p) await upd('projects', id, {status: p.status === 'done' ? 'active' : 'done'}); break; }
+    case 'toggleStatus': { const p = proj(id); if (p) await write(async () => { const {error} = await sb.from('projects').update({status: p.status === 'done' ? 'active' : 'done'}).eq('id', id); if (error) throw error; await loadProjects(); }); break; }
     case 'delProject': {
       if (!confirmTwice(b)) return;
-      await del('projects', id); curProject = null; toast('اتحذف المشروع وكل بياناته'); go('projects'); break;
+      const ok = await write(async () => { const {error} = await sb.from('projects').delete().eq('id', id); if (error) throw error; await loadProjects(); await loadEntries(); });
+      if (ok) { curProject = null; toast('تم حذف المشروع وكل بياناته'); go('projects'); } break;
     }
-    case 'addBoq': {
-      const desc = val('b_desc'); if (!desc) { toast('اكتب وصف البند'); return; }
-      await add('boq', {projectId: id, code: val('b_code'), desc, unit: val('b_unit'), qty: num(val('b_qty')), rate: num(val('b_rate')), created: Date.now()});
-      ['b_code','b_desc','b_unit','b_qty','b_rate'].forEach(i => { const el = document.getElementById(i); if (el) el.value = ''; });
-      render(); const f = document.getElementById('b_code'); if (f) f.focus(); break;
+    case 'goAcc': accProject = id; accPage = 'dash'; go('accounts'); break;
+    case 'accPage': accPage = id; editId = null; $('#app').innerHTML = ''; render(); window.scrollTo(0, 0); break;
+    case 'editEntry': editId = id; clearForm(); render(); { const f = document.querySelector('.formcard.edit'); if (f) f.scrollIntoView({behavior: 'smooth', block: 'center'}); } break;
+    case 'cancelEdit': editId = null; clearForm(); render(); break;
+    case 'delEntry': if (confirmTwice(b)) { await delEntry(id); toast('تم الحذف'); } break;
+    case 'saveEntry': {
+      const kind = b.dataset.kind, ctx = b.dataset.ctx;
+      const o = collect(kind); if (!o) return;
+      if (kind === 'pay') o.cat = ctx;
+      const c = calc(accProject);
+      if (['contractor','supplier','worker','equipment','employee'].includes(kind)){
+        const dup = S.entries.find(x => x.projectId === accProject && x.kind === kind && x.name === o.name && x.id !== id);
+        if (dup) { toast('هذا الاسم مسجّل من قبل، استخدم اسمًا مميزًا'); return; }
+        if (id){ const old = S.entries.find(x => x.id === id); if (old && old.name !== o.name) { toast('لتغيير الاسم احذف السجل وأضفه من جديد، حفاظًا على ربط اليوميات والمدفوعات'); return; } }
+      }
+      b.disabled = true;
+      const ok = id ? await updEntry(id, kind, accProject, o) : await addEntry(kind, accProject, o);
+      b.disabled = false;
+      if (ok) { editId = null; clearForm(); render(); toast(id ? 'تم حفظ التعديل' : 'تمت الإضافة'); }
+      break;
     }
-    case 'delBoq': if (confirmTwice(b)) await del('boq', id); break;
-    case 'goDaily': dailyProject = id; go('daily'); break;
-    case 'goClaims': claimProject = id; showClaimForm = false; go('claims'); break;
-    case 'saveDaily': {
-      const work = val('d_work'); if (!work) { toast('اكتب الأعمال المنفذة'); return; }
-      await add('dailies', {projectId: dailyProject, date: val('d_date') || today(), workers: num(val('d_workers')) || '', equip: val('d_equip'), cost: num(val('d_cost')), work, notes: val('d_notes'), created: Date.now()});
-      ['d_workers','d_equip','d_cost','d_work','d_notes'].forEach(i => { const el = document.getElementById(i); if (el) el.value = ''; });
-      toast('اتحفظت اليومية'); render(); break;
+    case 'openReport': openReport = id; render(); if (reportHtml[id] == null) loadReport(id); break;
+    case 'delReport': {
+      if (!confirmTwice(b)) return;
+      const ok = await write(async () => { const {error} = await sb.from('site_reports').delete().eq('id', id); if (error) throw error; await loadReports(); });
+      if (ok) { openReport = null; toast('تم حذف التقرير'); render(); } break;
     }
-    case 'delDaily': if (confirmTwice(b)) await del('dailies', id); break;
-    case 'newClaim': showClaimForm = true; render(); break;
-    case 'cancelClaim': showClaimForm = false; render(); break;
-    case 'saveClaim': {
-      const t = claimTotals(id);
-      if (t.type === 'sub' && !t.sub) { toast('اكتب اسم مقاول الباطن'); return; }
-      if (!t.cum) { toast('اكتب كميات منفذة'); return; }
-      if (t.current < 0) { toast('التراكمي أقل من المستخلص السابق، راجع الكميات'); return; }
-      await add('claims', {projectId: id, type: t.type, sub: t.type === 'sub' ? t.sub : '', no: t.no, date: val('c_date') || today(), period: val('c_period'),
-        lines: t.lines, cum: t.cum, prev: t.prev, current: t.current, retPct: t.retPct, retention: t.retention, net: t.net, created: Date.now()});
-      showClaimForm = false; toast('اتحفظ المستخلص رقم ' + t.no); render(); break;
-    }
-    case 'toggleClaim': if (e.target.closest('button')) return; openClaim = openClaim === id ? null : id; render(); break;
-    case 'delClaim': if (confirmTwice(b)) await del('claims', id); break;
+    case 'exportXlsx': exportXlsx(); break;
   }
 });
-
 document.addEventListener('change', e => {
   const k = e.target.dataset && e.target.dataset.change; if (!k) return;
-  if (k === 'dailyProject') { dailyProject = e.target.value; render(); }
-  if (k === 'claimProject') { claimProject = e.target.value; showClaimForm = false; openClaim = null; render(); }
+  if (k === 'accProject') { accProject = e.target.value; editId = null; clearForm(); render(); }
+  if (k === 'closeStart') { closeStart = e.target.value; render(); }
   if (k === 'role') {
-    const id = e.target.dataset.id, role = e.target.value;
-    sb.from('profiles').update({role}).eq('id', id).then(({error}) => { toast(error ? 'مش قادر أغيّر الصلاحية' : 'اتغيرت الصلاحية'); loadProfiles().then(render); });
+    sb.from('profiles').update({role: e.target.value}).eq('id', e.target.dataset.id).then(({error}) => { toast(error ? 'تعذّر تغيير الصلاحية' : 'تم تغيير الصلاحية'); loadProfiles().then(render); });
   }
-  if (k === 'claimType') { $('#c_subWrap').style.display = e.target.value === 'sub' ? '' : 'none'; claimCalc(); }
 });
-document.addEventListener('input', e => {
-  if (e.target.dataset && e.target.dataset.input === 'claimCalc') claimCalc();
-  if (e.target.id === 'c_sub') claimCalc();
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.closest && e.target.closest('.login') && mode === 'login') { const b = document.querySelector('[data-act="login"]'); if (b) b.click(); }
 });
 
-/* ---------- Awan logo (A as a road) ---------- */
+/* ================= Awan logo (A as a road) ================= */
 (function(){
-  const leg = (fill, op) => `<g transform="translate(8,98) rotate(-68.39)">${fill}</g>`;
+  const leg = fill => `<g transform="translate(8,98) rotate(-68.39)">${fill}</g>`;
   const mirror = g => `<g transform="translate(100,0) scale(-1,1)">${g}</g>`;
   const edges = '<rect x="0" y="-7.3" width="114" height="2.8" fill="#FFFFFF" fill-opacity="0.38"/><rect x="0" y="4.5" width="114" height="2.8" fill="#FFFFFF" fill-opacity="0.38"/>';
   const road = '<rect x="0" y="-4.5" width="114" height="9" fill="#FFFFFF"/>';
@@ -606,22 +933,22 @@ document.addEventListener('input', e => {
     ${leg(road)}${mirror(leg(road))}<rect x="19.9" y="63.5" width="60.2" height="9" fill="#FFFFFF"/>${leg(dash)}${mirror(leg(dash))}${mid}</g>`;
 })();
 
-/* ---------- start ---------- */
+/* ================= start ================= */
 async function start(){
-  if (!session) { mode = 'login'; profile = null; readOnly = false; stopLive(); setNote('سجّل دخولك عشان تكمل'); render(); return; }
+  if (!session) { mode = 'login'; profile = null; readOnly = false; stopLive(); setNote('يُرجى تسجيل الدخول للمتابعة'); render(); return; }
   if (needPassword) { mode = 'password'; setNote('خطوة أخيرة'); render(); return; }
   mode = 'loading'; render();
   try {
     const {data: p} = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
     profile = p; readOnly = !p || p.role === 'viewer';
-    await loadAll();
+    await Promise.all([loadProjects(), loadEntries(), loadReports()]);
     if (p && p.role === 'admin') await loadProfiles();
-    mode = 'db'; setNote('متصل: كل الفريق شايف نفس البيانات'); startLive();
-  } catch(e){ mode = 'db'; setNote('مش قادر أوصل للبيانات، اتأكد من الإنترنت'); }
+    mode = 'db'; setNote('متصل · كل الفريق يرى البيانات نفسها لحظيًا'); startLive();
+  } catch(e){ mode = 'db'; setNote('تعذّر الوصول إلى البيانات، تأكد من الاتصال بالإنترنت'); }
   render();
 }
 render();
-if (!sb) { mode = 'setup'; setNote('النظام محتاج إعداد'); render(); }
+if (!sb) { mode = 'login'; setNote('تعذّر تحميل النظام، تأكد من الاتصال بالإنترنت'); render(); }
 else {
   sb.auth.onAuthStateChange((event, s) => {
     if (event === 'PASSWORD_RECOVERY') needPassword = true;
