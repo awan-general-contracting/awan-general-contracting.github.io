@@ -113,6 +113,7 @@ nav[hidden],#tabs[hidden]{display:none}
 .tbox{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-inline-start:4px solid var(--amber);border-radius:10px;background:#fff}
 .tbox .thead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .tbox .tcalc{font-size:13px;color:var(--muted,#555)}
+.tbox .tcalc .amt{color:var(--orange,#E4572E)}
 .tbox .tcalc b{color:var(--navy,#0B1F3A)}
 .tbox .tcalc .ok{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--amber-soft);color:var(--navy,#0B1F3A)}
 .grid.t4{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
@@ -346,12 +347,13 @@ const KD = {
   cwork:      {t: 'عمل منفذ', f: [['date','التاريخ','date'], ['contractor','المقاول','ref:contractor',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['qty','الكمية المنفذة','num',{req:1}], ['notes','ملاحظات','text']]},
   supplier:   {t: 'مورد', f: [['name','المورد','text',{req:1}], ['grade','البند / الرتبة','text',{ph:'C25/30'}], ['unit','الوحدة','text',{ph:'م2'}], ['price','سعر المتر المسطح (ج/م2)','num'], ['notes','ملاحظات','text']]},
   concrete:   {t: 'توريدة', f: [['date','التاريخ','date'], ['supplier','المورد','ref:supplier',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['area','المساحة الموردة (م2)','num',{req:1}], ['ref','رقم الإذن / ملاحظات','text']]},
-  worker:     {t: 'عامل', f: [['name','اسم العامل','text',{req:1}], ['trade','المهنة','text'], ['daily','اليومية (ج)','num'], ['notes','ملاحظات','text']]},
-  wday:       {t: 'يومية عامل', f: [['date','التاريخ','date'], ['worker','العامل','ref:worker',{req:1}], ['days','عدد الأيام','num',{def:1,hint:'1 = يوم كامل، 0.5 = نصف يوم'}], ['extra','إضافي / مكافأة (ج)','num'], ['notes','الموقع / ملاحظات','text']]},
+  worker:     {t: 'عامل', f: [['name','اسم العامل','text',{req:1}], ['trade','المهنة','text'], ['daily','اليومية (ج)','num'], ['dayHrs','ساعات اليوم الكامل','num',{def:8}], ['notes','ملاحظات','text']]},
+  wday:       {t: 'يومية عامل', f: [['date','التاريخ','date'], ['worker','العامل','ref:worker',{req:1}], ['days','عدد الأيام','num',{def:1,hint:'1 = يوم كامل، 0.5 = نصف يوم. تُحسب تلقائيًا إذا أدخلت الأوقات'}], ['extra','إضافي / مكافأة (ج)','num'],
+    ['t1','بداية العمل','time',{g:'time'}], ['t2','وقت التوقف','time',{g:'time'}], ['t3','وقت الاستئناف','time',{g:'time'}], ['t4','نهاية العمل','time',{g:'time'}], ['stopWhy','سبب التوقف','stopwhy',{g:'time'}], ['notes','الموقع / ملاحظات','text']]},
   survey:     {t: 'يومية مساح', f: [['date','التاريخ','date'], ['surveyor','المساح','list:surveyor',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['days','عدد الأيام','num',{def:1}], ['daily','اليومية (ج)','num'], ['extra','إضافي (ج)','num'], ['notes','ملاحظات','text']]},
-  equipment:  {t: 'معدة', f: [['name','اسم المعدة','text',{req:1}], ['owner','المالك / المورد','text'], ['unit','الوحدة','opt',{o:['يوم','ساعة','رحلة','شهر']}], ['price','السعر (ج)','num'], ['notes','ملاحظات','text']]},
+  equipment:  {t: 'معدة', f: [['name','اسم المعدة','text',{req:1}], ['owner','المالك / المورد','text'], ['unit','الوحدة','opt',{o:['يوم','ساعة','رحلة','شهر']}], ['price','السعر (ج)','num'], ['dayHrs','ساعات اليوم الكامل (لوحدة يوم)','num',{def:8}], ['notes','ملاحظات','text']]},
   eday:       {t: 'يومية معدة', f: [['date','التاريخ','date'], ['equipment','المعدة','ref:equipment',{req:1}], ['job','نوع التشغيل / البند','list:ejob',{ph:'سيركي'}],
-    ['t1','بداية العمل','time',{g:'time'}], ['t2','وقت التوقف','time',{g:'time'}], ['t3','وقت الاستئناف','time',{g:'time'}], ['t4','نهاية العمل','time',{g:'time'}], ['stopWhy','سبب التوقف','text',{g:'time',ph:'راحة / عطل / انتظار'}],
+    ['t1','بداية العمل','time',{g:'time'}], ['t2','وقت التوقف','time',{g:'time'}], ['t3','وقت الاستئناف','time',{g:'time'}], ['t4','نهاية العمل','time',{g:'time'}], ['stopWhy','سبب التوقف','stopwhy',{g:'time'}],
     ['qty','الكمية (أيام / رحلات)','num',{hint:'عند اختيار معدة وحدتها «ساعة» تُحسب الكمية تلقائيًا من الأوقات'}], ['extra','وقود / مصاريف إضافية (ج)','num'], ['notes','الموقع / ملاحظات','text']]},
   gift:       {t: 'مصروف نثريات', f: [['date','التاريخ','date',{req:1}], ['ntype','نوع النثريات','list:ntype',{req:1,ph:'اكتب النوع بحرية'}], ['item','البيان / التفاصيل','text'], ['amount','المبلغ (ج)','num',{req:1}], ['to_whom','المستلم / الجهة','text'], ['notes','ملاحظات','text']]},
   claim:      {t: 'بند أعمال منفذة', f: [['inv','رقم المستخلص','num',{req:1,def:1}], ['date','التاريخ','date'], ['from','من محطة','num'], ['to','إلى محطة','num'], ['q1','الكمية 1','num'], ['q2','الكمية 2','num'], ['notes','ملاحظات','text']]},
@@ -370,6 +372,22 @@ function workMins(d){
   return tspan(d.t1, d.t4);
 }
 const stopMins = d => (d && d.t2 && d.t3) ? tspan(d.t2, d.t3) : 0;
+// stop reasons: 1 = the stop is paid (not the operator's fault), 0 = not paid. Free text from older entries counts as not paid.
+const STOP_REASONS = [['راحة / صلاة', 0], ['عطل / صيانة', 0], ['تموين وقود', 0], ['ظروف جوية', 0], ['انتظار المقاول الرئيسي', 1], ['تعطيل من الموقع (لا يوجد عمل متاح)', 1], ['أخرى', 0]];
+const isPaidStop = why => { const r = STOP_REASONS.find(x => x[0] === why); return r ? r[1] === 1 : false; };
+const payMins = d => workMins(d) + (isPaidStop(d && d.stopWhy) ? stopMins(d) : 0);
+const r2 = x => Math.round(x * 100) / 100;
+// billable quantity of an equipment day: by hour = paid hours; by day = paid hours / hours of a full day
+function edayCalc(d, q){
+  const mins = workMins(d), pmins = payMins(d), hrs = r2(pmins / 60), dh = num(q.dayHrs) || 8; let qty = num(d.qty), auto = false;
+  if (pmins > 0 && q.unit === 'ساعة') { qty = hrs; auto = true; } else if (pmins > 0 && q.unit === 'يوم') { qty = Math.round(pmins / 60 / dh * 1000) / 1000; auto = true; }
+  return {mins, pmins, hrs, qty, auto};
+}
+function wdayCalc(d, w){
+  const mins = workMins(d), pmins = payMins(d), hrs = r2(pmins / 60), dh = num(w.dayHrs) || 8;
+  return {mins, pmins, hrs, days: pmins > 0 ? Math.round(pmins / 60 / dh * 1000) / 1000 : num(d.days), auto: pmins > 0};
+}
+const stopRulesHint = 'قواعد التوقف: تُحتسب (' + STOP_REASONS.filter(x => x[1]).map(x => x[0]).join('، ') + ')، ولا تُحتسب (' + STOP_REASONS.filter(x => !x[1]).map(x => x[0]).join('، ') + ').';
 const hm = m => m > 0 ? [Math.floor(m / 60) ? Math.floor(m / 60) + ' س' : '', m % 60 ? (m % 60) + ' د' : ''].filter(Boolean).join(' ') : '';
 const tfmt = t => { const m = tmin(t); if (m == null) return ''; const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return `${h % 12 || 12}:${mm} ${h < 12 ? 'ص' : 'م'}`; };
 function calc(pid){
@@ -391,7 +409,7 @@ function calc(pid){
     return Object.assign({}, s, {area: sum(rows, r => r.area), due, paid, bal: due - paid}); });
   // workers
   const wks = E('worker'), wkBy = by(wks, 'name');
-  R.wday = E('wday').map(d => { const w = wkBy[d.worker] || {}; return Object.assign({}, d, {daily: num(w.daily), total: num(d.days) * num(w.daily) + num(d.extra)}); });
+  R.wday = E('wday').map(d => { const w = wkBy[d.worker] || {}, k = wdayCalc(d, w); return Object.assign({}, d, {daily: num(w.daily), mins: k.mins, pmins: k.pmins, hrs: k.hrs, days: k.days, auto: k.auto, total: k.days * num(w.daily) + num(d.extra)}); });
   R.workers = wks.map(w => { const rows = R.wday.filter(d => d.worker === w.name), due = sum(rows, r => r.total), paid = paidOf('worker', w.name);
     return Object.assign({}, w, {days: sum(rows, r => r.days), due, paid, bal: due - paid}); });
   // surveyor
@@ -401,8 +419,8 @@ function calc(pid){
     return {name: n, days: sum(rows, r => r.days), due, paid, bal: due - paid}; });
   // equipment
   const eqs = E('equipment'), eqBy = by(eqs, 'name');
-  R.eday = E('eday').map(d => { const q = eqBy[d.equipment] || {}, mins = workMins(d), hrs = Math.round(mins / 60 * 100) / 100, byHrs = q.unit === 'ساعة' && mins > 0, qty = byHrs ? hrs : num(d.qty);
-    return Object.assign({}, d, {unit: q.unit || '', price: num(q.price), mins, hrs, qty, auto: byHrs, total: qty * num(q.price) + num(d.extra)}); });
+  R.eday = E('eday').map(d => { const q = eqBy[d.equipment] || {}, k = edayCalc(d, q);
+    return Object.assign({}, d, {unit: q.unit || '', price: num(q.price), mins: k.mins, pmins: k.pmins, hrs: k.hrs, qty: k.qty, auto: k.auto, total: k.qty * num(q.price) + num(d.extra)}); });
   R.equipment = eqs.map(q => { const rows = R.eday.filter(d => d.equipment === q.name), due = sum(rows, r => r.total), paid = paidOf('equipment', q.name);
     return Object.assign({}, q, {used: sum(rows, r => r.qty), due, paid, bal: due - paid}); });
   // petty expenses (نثريات): paid in cash on the spot, so due = paid
@@ -636,6 +654,7 @@ function fieldHtml(kind, f, cur, c, ctx){
   if (t === 'num') return `<label>${lab}<input id="${id}" type="number" step="any" inputmode="decimal" value="${esc(v)}" ${opt.hint ? `title="${esc(opt.hint)}"` : ''}></label>`;
   if (t === 'date') return `<label>${lab}<input id="${id}" type="date" value="${esc(v)}"></label>`;
   if (t === 'time') return `<label>${lab}<input id="${id}" type="time" value="${esc(v)}"></label>`;
+  if (t === 'stopwhy'){ const list = STOP_REASONS.map(x => x[0]); if (v && !list.includes(v)) list.push(v); return `<label>${lab}<select id="${id}"><option value=""></option>${list.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`; }
   if (t === 'list:ejob') return `<label>${lab}<input id="${id}" list="dl_ejob" value="${esc(v)}" ${opt.ph ? `placeholder="${esc(opt.ph)}"` : ''}><datalist id="dl_ejob">${[...new Set(['سيركي'].concat(c.eday.map(d => d.job).filter(Boolean)))].map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>`;
   if (t === 'month') return `<label>${lab}<input id="${id}" type="month" value="${esc(String(v).slice(0, 7) || today().slice(0, 7))}"></label>`;
   if (t === 'opt') return `<label>${lab}<select id="${id}">${opt.o.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`;
@@ -658,11 +677,11 @@ function entryForm(kind, c, ctx, hint){
   if (readOnly) return '';
   const editing = editId && S.entries.find(e => e.id === editId && e.kind === kind && (kind !== 'pay' || e.cat === ctx));
   const fs = KD[kind].f;
-  if (kind === 'eday'){
-    const main = fs.filter(f => !(f[3] && f[3].g)), tf = fs.filter(f => f[3] && f[3].g), top = main.slice(0, 3), rest = main.slice(3);
+  if (kind === 'eday' || kind === 'wday'){
+    const main = fs.filter(f => !(f[3] && f[3].g)), tf = fs.filter(f => f[3] && f[3].g), n = kind === 'eday' ? 3 : 2, top = main.slice(0, n), rest = main.slice(n);
     return `<div class="formcard ${editing ? 'edit' : ''}"><div class="row spread" style="margin-bottom:8px"><b>${editing ? 'تعديل ' : 'إضافة '}${KD[kind].t}</b>${editing ? '<button class="btn ghost sm" data-act="cancelEdit">إلغاء التعديل</button>' : ''}</div>
     <div class="grid">${top.map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div>
-    <div class="tbox"><div class="thead"><b>أوقات التشغيل</b><span class="tcalc" id="eday_calc"></span></div>
+    <div class="tbox"><div class="thead"><b>أوقات التشغيل</b><span class="tcalc" id="tcalc" data-kind="${kind}"></span></div>
       <div class="grid t4">${tf.slice(0, 4).map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div>
       <div class="grid" style="margin-top:10px">${tf.slice(4).map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div></div>
     <div class="grid">${rest.map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div>
@@ -787,9 +806,10 @@ function pWorkers(c){
     table([['اسم العامل', r => T(r.name)], ['المهنة', r => T(r.trade)], ['اليومية (ج)', r => num(r.daily), 'n'], ['عدد الأيام', r => r.days, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n'], ['ملاحظات', r => T(r.notes)]], L,
       {actions: 1, foot: [null, null, null, sum(L, r => r.days), sum(L, r => r.due), sum(L, r => r.paid), sum(L, r => r.bal)], empty: 'لا يوجد عمال مسجلون.'}))
   + personBar(L, {due: 'due', qty: 'days', qtyLabel: 'عدد الأيام'})
-  + card('ثانيًا: يوميات العمال', entryForm('wday', c, '', 'عدد الأيام: 1 = يوم كامل، 0.5 = نصف يوم. اليومية تُسحب تلقائيًا من سجل العمال، وأي فرق يُكتب في خانة الإضافي.') +
-    table([dateCol, ['العامل', r => T(r.worker)], ['عدد الأيام', r => num(r.days), 'n q'], ['اليومية (ج)', r => r.daily, 'n'], ['إضافي / مكافأة (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['الموقع / ملاحظات', r => T(r.notes)]], rows,
-      {actions: 1, foot: [null, null, sum(rows, r => r.days), null, sum(rows, r => r.extra), sum(rows, r => r.total)], empty: 'لا توجد يوميات مسجلة.'}))
+  + card('ثانيًا: يوميات العمال', entryForm('wday', c, '', 'اكتب الأوقات فيحسب النظام الأيام والمبلغ تلقائيًا (ساعات اليوم الكامل من سجل العامل). وإن لم تكتب أوقاتًا فاكتب عدد الأيام: 1 = يوم كامل، 0.5 = نصف يوم. ' + stopRulesHint) +
+    table([dateCol, ['العامل', r => T(r.worker)], ['بداية', r => `<span class="n">${tfmt(r.t1)}</span>`], ['توقف', r => `<span class="n">${tfmt(r.t2)}</span>`], ['استئناف', r => `<span class="n">${tfmt(r.t3)}</span>`], ['نهاية', r => `<span class="n">${tfmt(r.t4)}</span>`],
+      ['الساعات المحتسبة', r => r.pmins ? `<b>${hm(r.pmins)}</b>${stopMins(r) ? `<br><span class="meta">توقف ${hm(stopMins(r))}${r.stopWhy ? ' · ' + T(r.stopWhy) : ''} · ${isPaidStop(r.stopWhy) ? 'محتسب' : 'غير محتسب'}</span>` : ''}` : ''], ['عدد الأيام', r => num(r.days), 'n q'], ['اليومية (ج)', r => r.daily, 'n'], ['إضافي / مكافأة (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['الموقع / ملاحظات', r => T(r.notes)]], rows,
+      {actions: 1, foot: [null, null, null, null, null, null, sum(rows, r => r.days), null, sum(rows, r => r.extra), sum(rows, r => r.total)], empty: 'لا توجد يوميات مسجلة.'}))
   + paysBlock('worker', c, '', 'ثالثًا: المدفوعات للعمال');
 }
 function pSurvey(c){
@@ -808,11 +828,12 @@ function pEquipment(c){
     table([['اسم المعدة', r => T(r.name)], ['المالك / المورد', r => T(r.owner)], ['الوحدة', r => T(r.unit)], ['السعر (ج)', r => num(r.price), 'n'], ['الكمية المستخدمة', r => r.used, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n'], ['ملاحظات', r => T(r.notes)]], L,
       {actions: 1, foot: [null, null, null, null, null, sum(L, r => r.due), sum(L, r => r.paid), sum(L, r => r.bal)], empty: 'لا توجد معدات مسجلة.'}))
   + personBar(L, {due: 'due', qty: 'used', qtyLabel: 'الكمية المستخدمة'})
-  + card('ثانيًا: يوميات المعدات', entryForm('eday', c, '', 'سجّل بداية العمل ووقت التوقف والاستئناف ونهاية العمل، وتُحسب ساعات التشغيل تلقائيًا (بدون فترة التوقف). إذا كانت وحدة المعدة «ساعة» تصبح الكمية = ساعات التشغيل، وإلا اكتب الكمية (أيام / رحلات) يدويًا. السعر يُسحب من سجل المعدات.') +
+  + card('ثانيًا: يوميات المعدات', entryForm('eday', c, '', 'سجّل بداية العمل ووقت التوقف والاستئناف ونهاية العمل، فيحسب النظام الساعات المحتسبة والمبلغ تلقائيًا. وحدة «ساعة»: الكمية = الساعات المحتسبة. وحدة «يوم»: الكمية = الساعات ÷ ساعات اليوم الكامل. غير ذلك اكتب الكمية يدويًا. ' + stopRulesHint) +
     table([dateCol, ['المعدة', r => T(r.equipment)], ['نوع التشغيل', r => T(r.job)], ['بداية', r => `<span class="n">${tfmt(r.t1)}</span>`], ['توقف', r => `<span class="n">${tfmt(r.t2)}</span>`], ['استئناف', r => `<span class="n">${tfmt(r.t3)}</span>`], ['نهاية', r => `<span class="n">${tfmt(r.t4)}</span>`],
-      ['ساعات التشغيل', r => r.mins ? `<b>${hm(r.mins)}</b>${stopMins(r) ? `<br><span class="meta">توقف ${hm(stopMins(r))}${r.stopWhy ? ' · ' + T(r.stopWhy) : ''}</span>` : ''}` : ''],
+      ['ساعات التشغيل', r => r.mins ? `<b>${hm(r.mins)}</b>${stopMins(r) ? `<br><span class="meta">توقف ${hm(stopMins(r))}${r.stopWhy ? ' · ' + T(r.stopWhy) : ''} · ${isPaidStop(r.stopWhy) ? 'محتسب' : 'غير محتسب'}</span>` : ''}` : ''],
+      ['الساعات المحتسبة', r => r.pmins ? `<b>${hm(r.pmins)}</b>` : ''],
       ['الوحدة', r => T(r.unit)], ['الكمية', r => num(r.qty), 'n q'], ['السعر (ج)', r => r.price, 'n'], ['وقود / مصاريف (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['الموقع / ملاحظات', r => T(r.notes)]], rows,
-      {actions: 1, foot: [null, null, null, null, null, null, null, hm(sum(rows, r => r.mins)) || null, null, null, null, sum(rows, r => r.extra), sum(rows, r => r.total)], empty: 'لا توجد يوميات مسجلة.'}))
+      {actions: 1, foot: [null, null, null, null, null, null, null, hm(sum(rows, r => r.mins)) || null, hm(sum(rows, r => r.pmins)) || null, null, null, null, null, sum(rows, r => r.extra), sum(rows, r => r.total)], empty: 'لا توجد يوميات مسجلة.'}))
   + paysBlock('equipment', c, '', 'ثالثًا: المدفوعات للمعدات');
 }
 function pEmployees(c){
@@ -988,12 +1009,25 @@ function render(){
 }
 function go(v){ view = v; editId = null; $('#app').innerHTML = ''; window.scrollTo(0, 0); render(); }
 function updEdayCalc(){
-  const el = document.getElementById('eday_calc'); if (!el) return;
-  const g = k => { const i = document.getElementById('f_eday_' + k); return i ? i.value : ''; };
-  const d = {t1: g('t1'), t2: g('t2'), t3: g('t3'), t4: g('t4')}, m = workMins(d), st = stopMins(d);
-  el.innerHTML = m ? `<span class="ok">ساعات التشغيل: <b>${hm(m)}</b>${st ? ` · التوقف: ${hm(st)}` : ''}</span>` : 'تُحسب الساعات تلقائيًا بعد إدخال الأوقات';
+  const el = document.getElementById('tcalc'); if (!el) return;
+  const kind = el.dataset.kind, g = k => { const i = document.getElementById('f_' + kind + '_' + k); return i ? i.value : ''; };
+  const d = {t1: g('t1'), t2: g('t2'), t3: g('t3'), t4: g('t4'), stopWhy: g('stopWhy'), qty: g('qty'), days: g('days')}, m = workMins(d), st = stopMins(d);
+  if (!m) { el.textContent = 'تُحسب الساعات والمبلغ تلقائيًا بعد إدخال الأوقات'; return; }
+  const c = calc(accProject), paidStop = st && isPaidStop(d.stopWhy), pm = payMins(d);
+  let txt = `ساعات التشغيل: <b>${hm(m)}</b>` + (st ? ` · التوقف: ${hm(st)} (${paidStop ? 'محتسب' : 'غير محتسب'})` : '') + ` · المحتسب: <b>${hm(pm)}</b>`;
+  const x = parseFloat(g('extra')) || 0;
+  if (kind === 'eday'){
+    const q = c.equipment.find(e => e.name === g('equipment'));
+    if (q && (q.unit === 'ساعة' || q.unit === 'يوم')){ const k = edayCalc(d, q); txt += ` · <b class="amt">المستحق: ${money(k.qty * num(q.price) + x)} ج</b> (${qfmt(k.qty)} ${q.unit} × ${money(num(q.price))})`; }
+    else if (q) txt += ' · وحدة هذه المعدة ' + (q.unit || '') + '، اكتب الكمية يدويًا';
+  } else {
+    const w = c.workers.find(e => e.name === g('worker'));
+    if (w){ const k = wdayCalc(d, w); txt += ` · <b class="amt">المستحق: ${money(k.days * num(w.daily) + x)} ج</b> (${qfmt(k.days)} يوم × ${money(num(w.daily))})`; }
+  }
+  el.innerHTML = `<span class="ok">${txt}</span>`;
 }
-document.addEventListener('input', e => { if (e.target && /^f_eday_t[1-4]$/.test(e.target.id)) updEdayCalc(); });
+document.addEventListener('input', e => { if (e.target && /^f_(eday|wday)_(t[1-4]|extra|qty|days)$/.test(e.target.id)) updEdayCalc(); });
+document.addEventListener('change', e => { if (e.target && /^f_(eday|wday)_(equipment|worker|stopWhy)$/.test(e.target.id)) updEdayCalc(); });
 function clearForm(){ document.querySelectorAll('#app .formcard input, #app .formcard select').forEach(el => { if (el.id) el.remove(); }); }
 
 /* ================= Excel export: formal Awan report kit ================= */
@@ -1337,7 +1371,7 @@ function buildAwanXlsx(ExcelJS, c, p, opt){
       {id: 'job', h: 'نوع التشغيل', k: 'text', c: 1, v: x => x.job || ''},
       {id: 't1', h: 'بداية العمل', k: 'text', c: 1, v: x => tfmt(x.t1)}, {id: 't2', h: 'وقت التوقف', k: 'text', c: 1, v: x => tfmt(x.t2)},
       {id: 't3', h: 'وقت الاستئناف', k: 'text', c: 1, v: x => tfmt(x.t3)}, {id: 't4', h: 'نهاية العمل', k: 'text', c: 1, v: x => tfmt(x.t4)},
-      {id: 'hrs', h: 'ساعات التشغيل', k: 'qty', v: x => nv(x.hrs)},
+      {id: 'hrs', h: 'ساعات محتسبة', k: 'qty', v: x => nv(x.hrs)},
       {id: 'unit', h: 'الوحدة', k: 'text', c: 1, f: (r, S) => lk(R, 'unit', 'name', r, S, '""'), res: x => x.unit}, {id: 'qty', h: 'الكمية', k: 'qty', v: x => nv(x.qty)},
       {id: 'price', h: 'السعر (ج)', k: 'money', f: (r, S) => lk(R, 'price', 'name', r, S, 0), res: x => x.price}, {id: 'extra', h: 'وقود / مصاريف (ج)', k: 'money', v: x => nv(x.extra)},
       {id: 'tot', h: 'الإجمالي (ج)', k: 'money', b: 1, f: (r, S) => `N(${S.L.qty}${r})*N(${S.L.price}${r})+N(${S.L.extra}${r})`, res: x => x.total}, NOTES('notes', 'الموقع / ملاحظات')];
