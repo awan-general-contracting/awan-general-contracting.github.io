@@ -110,6 +110,12 @@ nav[hidden],#tabs[hidden]{display:none}
 .side button.on{background:var(--navy);color:#fff}
 .formcard{background:#fcfbf8;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 .formcard.edit{border-color:var(--amber);background:var(--amber-soft)}
+.tbox{margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-inline-start:4px solid var(--amber);border-radius:10px;background:#fff}
+.tbox .thead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.tbox .tcalc{font-size:13px;color:var(--muted,#555)}
+.tbox .tcalc b{color:var(--navy,#0B1F3A)}
+.tbox .tcalc .ok{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--amber-soft);color:var(--navy,#0B1F3A)}
+.grid.t4{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .actions{white-space:nowrap}
 .btn.green{background:#1f7a55}
 .fbar{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;padding:12px 18px;border-inline-start:4px solid var(--amber)}
@@ -344,7 +350,9 @@ const KD = {
   wday:       {t: 'يومية عامل', f: [['date','التاريخ','date'], ['worker','العامل','ref:worker',{req:1}], ['days','عدد الأيام','num',{def:1,hint:'1 = يوم كامل، 0.5 = نصف يوم'}], ['extra','إضافي / مكافأة (ج)','num'], ['notes','الموقع / ملاحظات','text']]},
   survey:     {t: 'يومية مساح', f: [['date','التاريخ','date'], ['surveyor','المساح','list:surveyor',{req:1}], ['from','من محطة','num'], ['to','إلى محطة','num'], ['days','عدد الأيام','num',{def:1}], ['daily','اليومية (ج)','num'], ['extra','إضافي (ج)','num'], ['notes','ملاحظات','text']]},
   equipment:  {t: 'معدة', f: [['name','اسم المعدة','text',{req:1}], ['owner','المالك / المورد','text'], ['unit','الوحدة','opt',{o:['يوم','ساعة','رحلة','شهر']}], ['price','السعر (ج)','num'], ['notes','ملاحظات','text']]},
-  eday:       {t: 'يومية معدة', f: [['date','التاريخ','date'], ['equipment','المعدة','ref:equipment',{req:1}], ['qty','الكمية','num',{req:1}], ['extra','وقود / مصاريف إضافية (ج)','num'], ['notes','الموقع / ملاحظات','text']]},
+  eday:       {t: 'يومية معدة', f: [['date','التاريخ','date'], ['equipment','المعدة','ref:equipment',{req:1}], ['job','نوع التشغيل / البند','list:ejob',{ph:'سيركي'}],
+    ['t1','بداية العمل','time',{g:'time'}], ['t2','وقت التوقف','time',{g:'time'}], ['t3','وقت الاستئناف','time',{g:'time'}], ['t4','نهاية العمل','time',{g:'time'}], ['stopWhy','سبب التوقف','text',{g:'time',ph:'راحة / عطل / انتظار'}],
+    ['qty','الكمية (أيام / رحلات)','num',{hint:'عند اختيار معدة وحدتها «ساعة» تُحسب الكمية تلقائيًا من الأوقات'}], ['extra','وقود / مصاريف إضافية (ج)','num'], ['notes','الموقع / ملاحظات','text']]},
   gift:       {t: 'مصروف نثريات', f: [['date','التاريخ','date',{req:1}], ['ntype','نوع النثريات','list:ntype',{req:1,ph:'اكتب النوع بحرية'}], ['item','البيان / التفاصيل','text'], ['amount','المبلغ (ج)','num',{req:1}], ['to_whom','المستلم / الجهة','text'], ['notes','ملاحظات','text']]},
   claim:      {t: 'بند أعمال منفذة', f: [['inv','رقم المستخلص','num',{req:1,def:1}], ['date','التاريخ','date'], ['from','من محطة','num'], ['to','إلى محطة','num'], ['q1','الكمية 1','num'], ['q2','الكمية 2','num'], ['notes','ملاحظات','text']]},
   cpay:       {t: 'دفعة مستلمة', f: [['date','التاريخ','date',{req:1}], ['inv','رقم المستخلص (اختياري)','num'], ['stmt','البيان','text',{ph:'دفعة تحت الحساب'}], ['amount','المبلغ المستلم (ج)','num',{req:1}], ['method','طريقة الدفع / المرجع','text',{ph:'شيك / تحويل بنكي'}]]},
@@ -353,6 +361,17 @@ const KD = {
   pay:        {t: 'دفعة', f: [['name','الاسم','payname',{req:1}], ['date','التاريخ','date',{req:1}], ['amount','المبلغ (ج)','num',{req:1}], ['stmt','البيان','text',{ph:'دفعة / سلفة'}], ['notes','ملاحظات','text']]}
 };
 
+// excavator hours: (start→stop) + (resume→end); without a stop it is start→end; crossing midnight is handled
+const tmin = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
+const tspan = (a, b) => { a = tmin(a); b = tmin(b); return a == null || b == null ? 0 : (b >= a ? b - a : b - a + 1440); };
+function workMins(d){
+  if (!d || !d.t1) return 0;
+  if (d.t2) return tspan(d.t1, d.t2) + (d.t3 && d.t4 ? tspan(d.t3, d.t4) : 0);
+  return tspan(d.t1, d.t4);
+}
+const stopMins = d => (d && d.t2 && d.t3) ? tspan(d.t2, d.t3) : 0;
+const hm = m => m > 0 ? [Math.floor(m / 60) ? Math.floor(m / 60) + ' س' : '', m % 60 ? (m % 60) + ' د' : ''].filter(Boolean).join(' ') : '';
+const tfmt = t => { const m = tmin(t); if (m == null) return ''; const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return `${h % 12 || 12}:${mm} ${h < 12 ? 'ص' : 'م'}`; };
 function calc(pid){
   const p = proj(pid) || {};
   const E = k => S.entries.filter(e => e.projectId === pid && e.kind === k);
@@ -382,7 +401,8 @@ function calc(pid){
     return {name: n, days: sum(rows, r => r.days), due, paid, bal: due - paid}; });
   // equipment
   const eqs = E('equipment'), eqBy = by(eqs, 'name');
-  R.eday = E('eday').map(d => { const q = eqBy[d.equipment] || {}; return Object.assign({}, d, {unit: q.unit || '', price: num(q.price), total: num(d.qty) * num(q.price) + num(d.extra)}); });
+  R.eday = E('eday').map(d => { const q = eqBy[d.equipment] || {}, mins = workMins(d), hrs = Math.round(mins / 60 * 100) / 100, byHrs = q.unit === 'ساعة' && mins > 0, qty = byHrs ? hrs : num(d.qty);
+    return Object.assign({}, d, {unit: q.unit || '', price: num(q.price), mins, hrs, qty, auto: byHrs, total: qty * num(q.price) + num(d.extra)}); });
   R.equipment = eqs.map(q => { const rows = R.eday.filter(d => d.equipment === q.name), due = sum(rows, r => r.total), paid = paidOf('equipment', q.name);
     return Object.assign({}, q, {used: sum(rows, r => r.qty), due, paid, bal: due - paid}); });
   // petty expenses (نثريات): paid in cash on the spot, so due = paid
@@ -615,6 +635,8 @@ function fieldHtml(kind, f, cur, c, ctx){
   const lab = l + (opt.req ? ' *' : '');
   if (t === 'num') return `<label>${lab}<input id="${id}" type="number" step="any" inputmode="decimal" value="${esc(v)}" ${opt.hint ? `title="${esc(opt.hint)}"` : ''}></label>`;
   if (t === 'date') return `<label>${lab}<input id="${id}" type="date" value="${esc(v)}"></label>`;
+  if (t === 'time') return `<label>${lab}<input id="${id}" type="time" value="${esc(v)}"></label>`;
+  if (t === 'list:ejob') return `<label>${lab}<input id="${id}" list="dl_ejob" value="${esc(v)}" ${opt.ph ? `placeholder="${esc(opt.ph)}"` : ''}><datalist id="dl_ejob">${[...new Set(['سيركي'].concat(c.eday.map(d => d.job).filter(Boolean)))].map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>`;
   if (t === 'month') return `<label>${lab}<input id="${id}" type="month" value="${esc(String(v).slice(0, 7) || today().slice(0, 7))}"></label>`;
   if (t === 'opt') return `<label>${lab}<select id="${id}">${opt.o.map(x => `<option ${x === v ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`;
   if (t.startsWith('ref:')){
@@ -636,6 +658,17 @@ function entryForm(kind, c, ctx, hint){
   if (readOnly) return '';
   const editing = editId && S.entries.find(e => e.id === editId && e.kind === kind && (kind !== 'pay' || e.cat === ctx));
   const fs = KD[kind].f;
+  if (kind === 'eday'){
+    const main = fs.filter(f => !(f[3] && f[3].g)), tf = fs.filter(f => f[3] && f[3].g), top = main.slice(0, 3), rest = main.slice(3);
+    return `<div class="formcard ${editing ? 'edit' : ''}"><div class="row spread" style="margin-bottom:8px"><b>${editing ? 'تعديل ' : 'إضافة '}${KD[kind].t}</b>${editing ? '<button class="btn ghost sm" data-act="cancelEdit">إلغاء التعديل</button>' : ''}</div>
+    <div class="grid">${top.map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div>
+    <div class="tbox"><div class="thead"><b>أوقات التشغيل</b><span class="tcalc" id="eday_calc"></span></div>
+      <div class="grid t4">${tf.slice(0, 4).map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div>
+      <div class="grid" style="margin-top:10px">${tf.slice(4).map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div></div>
+    <div class="grid">${rest.map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div>
+    ${hint ? `<div class="hint">${hint}</div>` : ''}
+    <div style="margin-top:12px"><button class="btn amber" data-act="saveEntry" data-kind="${kind}" data-ctx="${esc(ctx || '')}" data-id="${editing ? esc(editing.id) : ''}">${editing ? 'حفظ التعديل' : 'إضافة'}</button></div></div>`;
+  }
   return `<div class="formcard ${editing ? 'edit' : ''}"><div class="row spread" style="margin-bottom:8px"><b>${editing ? 'تعديل ' : 'إضافة '}${KD[kind].t}</b>${editing ? '<button class="btn ghost sm" data-act="cancelEdit">إلغاء التعديل</button>' : ''}</div>
     <div class="grid">${fs.map(f => fieldHtml(kind, f, editing, c, ctx)).join('')}</div>
     ${hint ? `<div class="hint">${hint}</div>` : ''}
@@ -775,9 +808,11 @@ function pEquipment(c){
     table([['اسم المعدة', r => T(r.name)], ['المالك / المورد', r => T(r.owner)], ['الوحدة', r => T(r.unit)], ['السعر (ج)', r => num(r.price), 'n'], ['الكمية المستخدمة', r => r.used, 'n q'], ['المستحق (ج)', r => r.due, 'n'], ['المدفوع (ج)', r => r.paid, 'n'], ['الرصيد (ج)', r => r.bal, 'n'], ['ملاحظات', r => T(r.notes)]], L,
       {actions: 1, foot: [null, null, null, null, null, sum(L, r => r.due), sum(L, r => r.paid), sum(L, r => r.bal)], empty: 'لا توجد معدات مسجلة.'}))
   + personBar(L, {due: 'due', qty: 'used', qtyLabel: 'الكمية المستخدمة'})
-  + card('ثانيًا: يوميات المعدات', entryForm('eday', c, '', 'اختر المعدة واكتب الكمية (أيام / ساعات / رحلات)، والسعر يُسحب تلقائيًا من سجل المعدات.') +
-    table([dateCol, ['المعدة', r => T(r.equipment)], ['الوحدة', r => T(r.unit)], ['الكمية', r => num(r.qty), 'n q'], ['السعر (ج)', r => r.price, 'n'], ['وقود / مصاريف (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['الموقع / ملاحظات', r => T(r.notes)]], rows,
-      {actions: 1, foot: [null, null, null, null, null, sum(rows, r => r.extra), sum(rows, r => r.total)], empty: 'لا توجد يوميات مسجلة.'}))
+  + card('ثانيًا: يوميات المعدات', entryForm('eday', c, '', 'سجّل بداية العمل ووقت التوقف والاستئناف ونهاية العمل، وتُحسب ساعات التشغيل تلقائيًا (بدون فترة التوقف). إذا كانت وحدة المعدة «ساعة» تصبح الكمية = ساعات التشغيل، وإلا اكتب الكمية (أيام / رحلات) يدويًا. السعر يُسحب من سجل المعدات.') +
+    table([dateCol, ['المعدة', r => T(r.equipment)], ['نوع التشغيل', r => T(r.job)], ['بداية', r => `<span class="n">${tfmt(r.t1)}</span>`], ['توقف', r => `<span class="n">${tfmt(r.t2)}</span>`], ['استئناف', r => `<span class="n">${tfmt(r.t3)}</span>`], ['نهاية', r => `<span class="n">${tfmt(r.t4)}</span>`],
+      ['ساعات التشغيل', r => r.mins ? `<b>${hm(r.mins)}</b>${stopMins(r) ? `<br><span class="meta">توقف ${hm(stopMins(r))}${r.stopWhy ? ' · ' + T(r.stopWhy) : ''}</span>` : ''}` : ''],
+      ['الوحدة', r => T(r.unit)], ['الكمية', r => num(r.qty), 'n q'], ['السعر (ج)', r => r.price, 'n'], ['وقود / مصاريف (ج)', r => num(r.extra), 'n'], ['الإجمالي (ج)', r => r.total, 'n'], ['الموقع / ملاحظات', r => T(r.notes)]], rows,
+      {actions: 1, foot: [null, null, null, null, null, null, null, hm(sum(rows, r => r.mins)) || null, null, null, null, sum(rows, r => r.extra), sum(rows, r => r.total)], empty: 'لا توجد يوميات مسجلة.'}))
   + paysBlock('equipment', c, '', 'ثالثًا: المدفوعات للمعدات');
 }
 function pEmployees(c){
@@ -947,10 +982,18 @@ function render(){
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   $('#tabs').hidden = mode !== 'db'; $('#top').classList.toggle('solo', mode !== 'db');
   $('#usersTab').hidden = !(profile && profile.role === 'admin');
+  updEdayCalc();
   $('#xlsBtn').hidden = !(mode === 'db' && S.projects.length);
   $('#userBox').innerHTML = session && mode !== 'password' ? `<span>${esc((profile && profile.full_name) || session.user.email)} · ${esc(ROLES[profile && profile.role] || '')}</span><button data-act="logout">خروج</button>` : '';
 }
 function go(v){ view = v; editId = null; $('#app').innerHTML = ''; window.scrollTo(0, 0); render(); }
+function updEdayCalc(){
+  const el = document.getElementById('eday_calc'); if (!el) return;
+  const g = k => { const i = document.getElementById('f_eday_' + k); return i ? i.value : ''; };
+  const d = {t1: g('t1'), t2: g('t2'), t3: g('t3'), t4: g('t4')}, m = workMins(d), st = stopMins(d);
+  el.innerHTML = m ? `<span class="ok">ساعات التشغيل: <b>${hm(m)}</b>${st ? ` · التوقف: ${hm(st)}` : ''}</span>` : 'تُحسب الساعات تلقائيًا بعد إدخال الأوقات';
+}
+document.addEventListener('input', e => { if (e.target && /^f_eday_t[1-4]$/.test(e.target.id)) updEdayCalc(); });
 function clearForm(){ document.querySelectorAll('#app .formcard input, #app .formcard select').forEach(el => { if (el.id) el.remove(); }); }
 
 /* ================= Excel export: formal Awan report kit ================= */
@@ -1278,7 +1321,7 @@ function buildAwanXlsx(ExcelJS, c, p, opt){
   }
   /* ---------- المعدات ---------- */
   {
-    const ws = X.sheet('المعدات', [6, 24, 20, 10, 13, 15, 16, 15, 15, 22], {landscape: 1});
+    const ws = X.sheet('المعدات', [6, 24, 18, 12, 11, 11, 11, 11, 14, 10, 12, 14, 15, 22], {landscape: 1});
     let r = X.letterhead(ws, 'سجل المعدات واليوميات', 'المعدات وساعات / أيام التشغيل والمستحقات والمدفوعات', info);
     const R = {title: 'أولًا: سجل المعدات وأرصدتها', items: c.equipment, empty: 'لا توجد معدات مسجلة'};
     const W = {title: 'ثانيًا: يوميات المعدات', items: byD(c.eday), empty: 'لا توجد يوميات مسجلة'};
@@ -1291,10 +1334,14 @@ function buildAwanXlsx(ExcelJS, c, p, opt){
       {id: 'bal', h: 'الرصيد (ج)', k: 'money', b: 1, f: (r, S) => `${S.L.due}${r}-${S.L.paid}${r}`, res: x => x.bal}, NOTES()];
     R.total = {upto: 'price', cells: {used: 'sum', due: 'sum', paid: 'sum', bal: 'sum'}};
     W.cols = [IDX, {id: 'name', h: 'المعدة', k: 'text', b: 1, v: x => x.equipment}, {id: 'date', h: 'التاريخ', k: 'date', v: x => dt(x.date)},
+      {id: 'job', h: 'نوع التشغيل', k: 'text', c: 1, v: x => x.job || ''},
+      {id: 't1', h: 'بداية العمل', k: 'text', c: 1, v: x => tfmt(x.t1)}, {id: 't2', h: 'وقت التوقف', k: 'text', c: 1, v: x => tfmt(x.t2)},
+      {id: 't3', h: 'وقت الاستئناف', k: 'text', c: 1, v: x => tfmt(x.t3)}, {id: 't4', h: 'نهاية العمل', k: 'text', c: 1, v: x => tfmt(x.t4)},
+      {id: 'hrs', h: 'ساعات التشغيل', k: 'qty', v: x => nv(x.hrs)},
       {id: 'unit', h: 'الوحدة', k: 'text', c: 1, f: (r, S) => lk(R, 'unit', 'name', r, S, '""'), res: x => x.unit}, {id: 'qty', h: 'الكمية', k: 'qty', v: x => nv(x.qty)},
       {id: 'price', h: 'السعر (ج)', k: 'money', f: (r, S) => lk(R, 'price', 'name', r, S, 0), res: x => x.price}, {id: 'extra', h: 'وقود / مصاريف (ج)', k: 'money', v: x => nv(x.extra)},
       {id: 'tot', h: 'الإجمالي (ج)', k: 'money', b: 1, f: (r, S) => `N(${S.L.qty}${r})*N(${S.L.price}${r})+N(${S.L.extra}${r})`, res: x => x.total}, NOTES('notes', 'الموقع / ملاحظات')];
-    W.total = {upto: 'unit', label: 'إجمالي اليوميات', cells: {qty: 'sum', extra: 'sum', tot: 'sum'}};
+    W.total = {upto: 'unit', label: 'إجمالي اليوميات', cells: {hrs: 'sum', qty: 'sum', extra: 'sum', tot: 'sum'}};
     r = X.plan(ws, [R, W, P], r); [R, W, P].forEach(S => X.writeTable(ws, S));
     X.neg(ws, `${R.L.bal}${R.a}:${R.L.bal}${R.T}`); X.dup(ws, R, 'name');
     if (c.equipment.length){ X.dvList(ws, W, 'name', rg(R, 'name')); X.dvList(ws, P, 'name', rg(R, 'name')); }
